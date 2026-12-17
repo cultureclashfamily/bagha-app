@@ -1,0 +1,46 @@
+# Builds an installable Android app (APK) and puts it on the repo's Releases page.
+# Runs when the app's native setup changes, or when started by hand from the Actions tab.
+name: Build Android app
+on:
+  push:
+    branches: [main]
+    paths:
+      - app.json
+      - package.json
+      - package-lock.json
+      - assets/icon.png
+      - .github/workflows/android.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm ci
+      - name: Generate the Android project
+        run: npx expo prebuild --platform android --no-install
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+      - name: Name the file
+        run: cp android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/Bagha.apk
+      - name: Publish to Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Bagha for Android (test build)
+          body: Download Bagha.apk below and open it on an Android phone. Updates arrive automatically after that.
+          make_latest: true
+          files: android/app/build/outputs/apk/release/Bagha.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

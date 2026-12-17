@@ -1,0 +1,20 @@
+# Every change pushed to main is sent straight to the installed Bagha app (over-the-air update).
+name: Send update to phones
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Publish update
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@latest update --channel preview --message "${{ github.event.head_commit.message || 'Manual update' }}" --non-interactive
