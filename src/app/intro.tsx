@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { playPhrase } from '../audio';
 import { startLesson } from '../lesson';
@@ -15,8 +15,9 @@ export default function Intro() {
   const { me, all, today } = app;
   const cNow = me ? cur(me, today) : null;
   const sadNow = !!cNow && (cNow.missed >= 2 || cNow.happy < 45);
-  // Bagha says "Kita khobor?" once as the page opens.
-  useEffect(() => { if (cNow && !sadNow) playPhrase('k1'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Bagha says "Kita khobor?" once as the page opens; his mouth moves only while it plays.
+  const [talking, setTalking] = useState(() => !!cNow && !sadNow);
+  useEffect(() => { if (cNow && !sadNow) playPhrase('k1', false, () => setTalking(false)); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!me) return null;
   const c = cur(me, today), les = nextLesson(me, today), sad = c.missed >= 2 || c.happy < 45;
   const chat = les.kind === 'chat';
@@ -29,7 +30,7 @@ export default function Intro() {
       </View>
       <View style={s.center}>
         <Bubble text={sad ? 'You came back!' : `Kita khobor, ${me.name}?`} />
-        <BaghaVideo mood={sad ? 'back' : 'talk'} size={210} />
+        <BaghaVideo mood={sad ? 'back' : talking ? 'talk' : 'happy'} size={210} />
         <View style={{ alignSelf: 'center' }}><Pill title={`+${c.doneToday ? 5 : sad ? 15 : 12}% happiness for Bagha`} /></View>
         <T kind="label" style={{ color: C.green }}>{c.doneToday ? 'BONUS ROUND' : `${chat ? 'CONVERSATION' : 'TODAY’S LESSON'} · DAY ${c.streak + 1}`}</T>
         <T kind="h1" style={{ textAlign: 'center' }}>{les.t}</T>
