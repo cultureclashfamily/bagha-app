@@ -1,5 +1,7 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { Text, View } from 'react-native';
+import { playPhrase } from '../audio';
 import { startLesson } from '../lesson';
 import { useApp } from '../state';
 import { cur, enOf, nextLesson } from '../store';
@@ -11,6 +13,10 @@ import { Avatar, Btn, Bubble, IconBtn, Pill, Screen, T, s } from '../ui';
 export default function Intro() {
   const app = useApp();
   const { me, all, today } = app;
+  const cNow = me ? cur(me, today) : null;
+  const sadNow = !!cNow && (cNow.missed >= 2 || cNow.happy < 45);
+  // Bagha says "Kita khobor?" once as the page opens.
+  useEffect(() => { if (cNow && !sadNow) playPhrase('k1'); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   if (!me) return null;
   const c = cur(me, today), les = nextLesson(me, today), sad = c.missed >= 2 || c.happy < 45;
   const chat = les.kind === 'chat';
