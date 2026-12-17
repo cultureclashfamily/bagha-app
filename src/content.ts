@@ -251,50 +251,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "k7",
             "k8"
           ]
-        },
-        {
-          "t": "Say hello to Nani",
-          "kind": "chat",
-          "who": "Nani",
-          "lines": [
-            [
-              "them",
-              "k1"
-            ],
-            [
-              "you",
-              "k2"
-            ],
-            [
-              "them",
-              "k5"
-            ],
-            [
-              "you",
-              "k6"
-            ],
-            [
-              "you",
-              "k3"
-            ],
-            [
-              "them",
-              "k4"
-            ],
-            [
-              "you",
-              "k7"
-            ]
-          ],
-          "ids": [
-            "k1",
-            "k2",
-            "k5",
-            "k6",
-            "k3",
-            "k4",
-            "k7"
-          ]
         }
       ]
     },
@@ -318,50 +274,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "k15",
             "k16"
           ]
-        },
-        {
-          "t": "Dinner at Nani’s",
-          "kind": "chat",
-          "who": "Nani",
-          "lines": [
-            [
-              "them",
-              "k19"
-            ],
-            [
-              "you",
-              "k8"
-            ],
-            [
-              "them",
-              "k20"
-            ],
-            [
-              "you",
-              "k15"
-            ],
-            [
-              "them",
-              "k13"
-            ],
-            [
-              "you",
-              "k16"
-            ],
-            [
-              "you",
-              "k14"
-            ]
-          ],
-          "ids": [
-            "k19",
-            "k8",
-            "k20",
-            "k15",
-            "k13",
-            "k16",
-            "k14"
-          ]
         }
       ]
     },
@@ -375,39 +287,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "k18",
             "k19",
             "k20"
-          ]
-        },
-        {
-          "t": "Goodnight, Nani",
-          "kind": "chat",
-          "who": "Nani",
-          "lines": [
-            [
-              "them",
-              "k1"
-            ],
-            [
-              "you",
-              "k17"
-            ],
-            [
-              "them",
-              "k18"
-            ],
-            [
-              "you",
-              "k18"
-            ],
-            [
-              "you",
-              "k7"
-            ]
-          ],
-          "ids": [
-            "k1",
-            "k17",
-            "k18",
-            "k7"
           ]
         }
       ]
@@ -434,50 +313,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "a8",
             "a14"
           ]
-        },
-        {
-          "t": "Nani on the phone",
-          "kind": "chat",
-          "who": "Nani",
-          "lines": [
-            [
-              "them",
-              "a1"
-            ],
-            [
-              "you",
-              "k4"
-            ],
-            [
-              "them",
-              "a2"
-            ],
-            [
-              "you",
-              "k6"
-            ],
-            [
-              "you",
-              "a8"
-            ],
-            [
-              "you",
-              "a7"
-            ],
-            [
-              "you",
-              "k7"
-            ]
-          ],
-          "ids": [
-            "a1",
-            "k4",
-            "a2",
-            "k6",
-            "a8",
-            "a7",
-            "k7"
-          ]
         }
       ]
     },
@@ -500,50 +335,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "a16",
             "a17",
             "a19"
-          ]
-        },
-        {
-          "t": "Dinner with the in-laws",
-          "kind": "chat",
-          "who": "Aunty",
-          "lines": [
-            [
-              "them",
-              "a9"
-            ],
-            [
-              "you",
-              "a10"
-            ],
-            [
-              "you",
-              "a11"
-            ],
-            [
-              "them",
-              "k13"
-            ],
-            [
-              "you",
-              "a12"
-            ],
-            [
-              "you",
-              "a15"
-            ],
-            [
-              "you",
-              "k7"
-            ]
-          ],
-          "ids": [
-            "a9",
-            "a10",
-            "a11",
-            "k13",
-            "a12",
-            "a15",
-            "k7"
           ]
         }
       ]
