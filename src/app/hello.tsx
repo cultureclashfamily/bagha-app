@@ -5,7 +5,8 @@ import { IMAGES } from '../images';
 import { scheduleDailyReminder } from '../reminders';
 import { useApp } from '../state';
 import { C } from '../theme';
-import { Btn, Card, Pet, Screen, T, s } from '../ui';
+import { Btn, Card, Screen, T, s } from '../ui';
+import { BaghaVideo } from '../BaghaVideo';
 
 export default function Hello() {
   const { me } = useApp();
@@ -18,7 +19,7 @@ export default function Hello() {
     <Screen footer={<><Btn kind="yellow" title="Start first lesson" onPress={() => router.replace('/intro')} />
       <Btn kind="ghost" title="Look around first" onPress={() => router.replace('/(tabs)')} /></>}>
       <View style={[s.center, { paddingTop: 10 }]}>
-        <Pet img="cheer" size={240} label="Bagha jumping for joy" />
+        <BaghaVideo mood="cheer" size={240} label="Bagha jumping for joy" />
         <T kind="h1" style={{ textAlign: 'center', fontSize: 36, lineHeight: 42 }}>Bagha can’t wait to learn with {me.name}!</T>
         <T kind="bold" style={{ textAlign: 'center', fontSize: 17, lineHeight: 24 }}>One 3-minute lesson a day keeps him happy. Bagha will send a reminder when it’s lesson time.</T>
       </View>

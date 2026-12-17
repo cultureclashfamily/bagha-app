@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useApp } from '../state';
-import { moodColor, pick } from '../store';
+import { moodColor } from '../store';
+import { BaghaVideo } from '../BaghaVideo';
 import { C, F } from '../theme';
-import { Bar, Btn, Card, Pet, Screen, T, s } from '../ui';
+import { Bar, Btn, Card, Screen, T, s } from '../ui';
 
 export default function Done() {
   const { result, me } = useApp();
@@ -12,7 +13,7 @@ export default function Done() {
   return (
     <Screen footer={<Btn kind="yellow" title="Finish" onPress={() => router.replace('/(tabs)')} />}>
       <View style={[s.center, { paddingTop: 10 }]}>
-        <Pet img={result.wasSad ? 'back' : pick('cheer')} size={220} label="Bagha celebrating" />
+        <BaghaVideo mood={result.wasSad ? 'back' : 'cheer'} size={220} label="Bagha celebrating" />
         <T kind="h1" style={{ textAlign: 'center' }}>{result.wasSad ? 'Bagha is smiling again!' : full ? 'Full marks!' : 'Lesson done!'}</T>
         <T kind="mute" style={{ textAlign: 'center' }}>{result.title}</T>
       </View>

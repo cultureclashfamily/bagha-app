@@ -32,7 +32,8 @@
         {
           "color": "#0B7A55"
         }
-      ]
+      ],
+      "expo-video"
     ],
     "scheme": "bagha"
   }

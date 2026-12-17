@@ -4,7 +4,8 @@ import { IMAGES } from '../../images';
 import { useApp } from '../../state';
 import { cur, mood, moodColor, moodName, nextLesson, pick } from '../../store';
 import { C, F } from '../../theme';
-import { Avatar, Bar, Btn, Card, Pet, Pill, Screen, T, s } from '../../ui';
+import { BaghaVideo } from '../../BaghaVideo';
+import { Avatar, Bar, Btn, Card, Pill, Screen, T, s } from '../../ui';
 
 const dayName = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 const dow = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' });
@@ -32,7 +33,7 @@ export default function Home() {
         </Pressable>
       </View>
 
-      <Pet img={pick(m.img)} size={200} label={`Bagha: ${m.t}`} />
+      <BaghaVideo mood={m.img} size={200} label={`Bagha: ${m.t}`} />
       <View style={s.center}><T kind="h2" style={{ textAlign: 'center' }}>{m.t}</T><T kind="mute" style={{ textAlign: 'center' }}>{m.m}</T></View>
 
       {c.doneToday ? (
