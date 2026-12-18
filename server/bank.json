@@ -1,0 +1,808 @@
+[
+ {
+  "id": "k1",
+  "en": "Hi! What’s new?",
+  "rom": "Kita khobor?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Greeting anyone"
+ },
+ {
+  "id": "k2",
+  "en": "All good!",
+  "rom": "Khoob bála",
+  "for": "Kids",
+  "status": "checked",
+  "note": "Replying to a greeting"
+ },
+ {
+  "id": "k3",
+  "en": "How are you?",
+  "rom": "Bála asoin ni?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Asking an elder"
+ },
+ {
+  "id": "k4",
+  "en": "I'm fine",
+  "rom": "Ami bála asi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Answering how you are"
+ },
+ {
+  "id": "k5",
+  "en": "What's your name?",
+  "rom": "Tumar nam kita?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Asking a friend"
+ },
+ {
+  "id": "k6",
+  "en": "My name is…",
+  "rom": "Amar nam…",
+  "for": "Kids",
+  "status": "app",
+  "note": "Saying your name"
+ },
+ {
+  "id": "k7",
+  "en": "Goodbye (I’m off now)",
+  "rom": "Zayram gi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Leaving"
+ },
+ {
+  "id": "k8",
+  "en": "Yes (politely)",
+  "rom": "Ji",
+  "for": "Kids",
+  "status": "app",
+  "note": "Answering a grown-up"
+ },
+ {
+  "id": "k9",
+  "en": "This is my Nani",
+  "rom": "Ita amar Nani",
+  "for": "Kids",
+  "status": "app",
+  "note": "Showing someone your family"
+ },
+ {
+  "id": "k10",
+  "en": "This is my brother",
+  "rom": "Ita amar bai",
+  "for": "Kids",
+  "status": "app",
+  "note": "Showing someone your family"
+ },
+ {
+  "id": "k11",
+  "en": "Big sister",
+  "rom": "Afa",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking to your older sister"
+ },
+ {
+  "id": "k12",
+  "en": "Dad’s mum",
+  "rom": "Dadi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking to your granny"
+ },
+ {
+  "id": "k13",
+  "en": "Rice",
+  "rom": "Bat",
+  "for": "Kids",
+  "status": "app",
+  "note": "At dinner"
+ },
+ {
+  "id": "k14",
+  "en": "Water",
+  "rom": "Fani",
+  "for": "Kids",
+  "status": "app",
+  "note": "When you’re thirsty"
+ },
+ {
+  "id": "k15",
+  "en": "I'm hungry",
+  "rom": "Amar bok lagse",
+  "for": "Kids",
+  "status": "app",
+  "note": "Before dinner"
+ },
+ {
+  "id": "k16",
+  "en": "Really tasty!",
+  "rom": "Khub mojja",
+  "for": "Kids",
+  "status": "app",
+  "note": "Saying thank you for food"
+ },
+ {
+  "id": "k17",
+  "en": "I'm going to sleep",
+  "rom": "Ami gum zairam",
+  "for": "Kids",
+  "status": "app",
+  "note": "At bedtime"
+ },
+ {
+  "id": "k18",
+  "en": "I love you",
+  "rom": "Ami tumare bala boshi",
+  "for": "Kids",
+  "status": "checked",
+  "note": "Hugging your family"
+ },
+ {
+  "id": "k19",
+  "en": "Come here",
+  "rom": "Onor ao",
+  "for": "Kids",
+  "status": "checked",
+  "note": "Calling someone over"
+ },
+ {
+  "id": "k20",
+  "en": "Sit down",
+  "rom": "Bo",
+  "for": "Kids",
+  "status": "app",
+  "note": "Giving someone a seat"
+ },
+ {
+  "id": "a1",
+  "en": "How are you? (respectful)",
+  "rom": "Afne bála asoin ni?",
+  "for": "Adults",
+  "status": "checked",
+  "note": "Asking an elder or in-law"
+ },
+ {
+  "id": "a2",
+  "en": "What is your name? (respectful)",
+  "rom": "Afnar nam kita?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Meeting an elder"
+ },
+ {
+  "id": "a4",
+  "en": "Father-in-law",
+  "rom": "Hor",
+  "for": "Adults",
+  "status": "checked",
+  "note": "Talking about your in-laws"
+ },
+ {
+  "id": "a5",
+  "en": "Mother-in-law",
+  "rom": "Hori",
+  "for": "Adults",
+  "status": "checked",
+  "note": "Talking about your in-laws"
+ },
+ {
+  "id": "a6",
+  "en": "I can't speak Sylheti very well",
+  "rom": "Ami bala kori Sylheti mattam fari na",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being honest while learning"
+ },
+ {
+  "id": "a7",
+  "en": "Please speak a bit slowly",
+  "rom": "Thura aste khoin",
+  "for": "Adults",
+  "status": "app",
+  "note": "On the phone to Nani"
+ },
+ {
+  "id": "a8",
+  "en": "I don't understand",
+  "rom": "Ami bujsi na",
+  "for": "Adults",
+  "status": "app",
+  "note": "When it all goes too fast"
+ },
+ {
+  "id": "a9",
+  "en": "Have you eaten? (respectful)",
+  "rom": "Bat khaisoin ni?",
+  "for": "Adults",
+  "status": "app",
+  "note": "The classic greeting at any visit"
+ },
+ {
+  "id": "a10",
+  "en": "Yes, I've eaten",
+  "rom": "Ji, khaisi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Answering an aunty"
+ },
+ {
+  "id": "a11",
+  "en": "It's really tasty",
+  "rom": "Khub mojja óise",
+  "for": "Adults",
+  "status": "app",
+  "note": "Praising the cook"
+ },
+ {
+  "id": "a12",
+  "en": "No more, I'm full!",
+  "rom": "Ar lagto na, fet bóri gese",
+  "for": "Adults",
+  "status": "app",
+  "note": "When the plate keeps getting refilled"
+ },
+ {
+  "id": "a14",
+  "en": "What did you say?",
+  "rom": "Afne kita khoila?",
+  "for": "Adults",
+  "status": "app",
+  "note": "When you missed a word"
+ },
+ {
+  "id": "a15",
+  "en": "I speak a little Sylheti",
+  "rom": "Ami ektu Sylheti mati",
+  "for": "Adults",
+  "status": "checked",
+  "note": "Surprising people"
+ },
+ {
+  "id": "a16",
+  "en": "I understand",
+  "rom": "Ami bujsi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Showing you followed"
+ },
+ {
+  "id": "a17",
+  "en": "Where is your family from?",
+  "rom": "Afnar bari khoi?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Getting to know someone"
+ },
+ {
+  "id": "a19",
+  "en": "My wife",
+  "rom": "Amar bou",
+  "for": "Adults",
+  "status": "app",
+  "note": "Introducing your wife"
+ },
+ {
+  "en": "How are you? (to a friend or child)",
+  "rom": "Bála aso ni?",
+  "for": "Both",
+  "status": "draft",
+  "note": "Informal form"
+ },
+ {
+  "en": "Goodbye",
+  "rom": "Biday",
+  "for": "Both",
+  "status": "draft",
+  "note": "More formal than Zayram gi"
+ },
+ {
+  "en": "See you later",
+  "rom": "Fore dekha oibo",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Come in, welcome (respectful)",
+  "rom": "Aukka",
+  "for": "Adults",
+  "status": "draft",
+  "note": "Said to guests"
+ },
+ {
+  "en": "Please sit down (respectful)",
+  "rom": "Boukka",
+  "for": "Adults",
+  "status": "draft",
+  "note": "To elders"
+ },
+ {
+  "en": "Yes (casual)",
+  "rom": "Oy",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "No",
+  "rom": "Na",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "No (politely)",
+  "rom": "Ji na",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Maybe",
+  "rom": "Oyto",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Please",
+  "rom": "Doya kori",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Thank you",
+  "rom": "Dhonnobad",
+  "for": "Both",
+  "status": "draft",
+  "note": "Formal; many families rarely say it"
+ },
+ {
+  "en": "Sorry / excuse me",
+  "rom": "Maf koroukka",
+  "for": "Adults",
+  "status": "draft",
+  "note": "'Maf' is a Persian/Arabic loanword"
+ },
+ {
+  "en": "Where are you from? (respectful)",
+  "rom": "Afne kuai táki aisoin?",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "I'm from England",
+  "rom": "Ami England táki aisi",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "How old are you?",
+  "rom": "Tumar boyosh koto?",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "I live in London",
+  "rom": "Ami London-o taki",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Please say it again",
+  "rom": "Arekbar khoin",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "What does this mean?",
+  "rom": "Itar mane kita?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "How do you say … in Sylheti?",
+  "rom": "… Sylheti-o kila khoy?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "I'm learning Sylheti",
+  "rom": "Ami Sylheti hikram",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Mum",
+  "rom": "Amma",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "Dad",
+  "rom": "Abba / Baba",
+  "for": "Kids",
+  "status": "draft",
+  "note": "'Abba' is Arabic; 'Baba' is the alternative"
+ },
+ {
+  "en": "Mum's mum (grandma)",
+  "rom": "Nani",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Mum's dad (grandad)",
+  "rom": "Nana",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Dad's dad",
+  "rom": "Dada",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Brother",
+  "rom": "Bai",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Sister",
+  "rom": "Bon",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Big brother",
+  "rom": "Boro bai",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Mum's brother / his wife",
+  "rom": "Mama / Mami",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Mum's sister / her husband",
+  "rom": "Khala / Khalu",
+  "for": "Both",
+  "status": "draft",
+  "note": "'Khala' is Arabic-origin"
+ },
+ {
+  "en": "Dad's sister / her husband",
+  "rom": "Fufu / Fufa",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Dad's brother / his wife",
+  "rom": "Sasa / Sasi",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Son-in-law",
+  "rom": "Zamai",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "Boy / girl",
+  "rom": "Fua / Furi",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Baby",
+  "rom": "Bassa",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "I miss you",
+  "rom": "Tumare mone kori",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "I'm thirsty",
+  "rom": "Amar fiyash lagse",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Fish",
+  "rom": "Mas",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Curry",
+  "rom": "Salon",
+  "for": "Both",
+  "status": "draft",
+  "note": "Some families say 'torkari'"
+ },
+ {
+  "en": "Chicken",
+  "rom": "Murgi",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Egg",
+  "rom": "Anda",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Lentils",
+  "rom": "Dal",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Milk",
+  "rom": "Dud",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Tea",
+  "rom": "Sa",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Roti",
+  "rom": "Ruti",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Spicy hot",
+  "rom": "Jal",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "A little more, please",
+  "rom": "Aro ektu dewkka",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "How much is this?",
+  "rom": "Iktar dam koto?",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "Sleep well",
+  "rom": "Bala kori gumao",
+  "for": "Kids",
+  "status": "draft",
+  "note": "Stands in for 'good night'"
+ },
+ {
+  "en": "Wake up!",
+  "rom": "Uto!",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "Come and eat",
+  "rom": "Khaito ao",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "Wash your hands",
+  "rom": "Hat dou",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "Brush your teeth",
+  "rom": "Dat mazo",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "Let's go",
+  "rom": "Sol zai",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Where is it?",
+  "rom": "Ita khoi?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Well done!",
+  "rom": "Shabash!",
+  "for": "Kids",
+  "status": "draft",
+  "note": "Persian-origin but very common"
+ },
+ {
+  "en": "One",
+  "rom": "Ek",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Two",
+  "rom": "Dui",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Three",
+  "rom": "Tin",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Four",
+  "rom": "Sair",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Five",
+  "rom": "Pas",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Six",
+  "rom": "Soy",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Seven",
+  "rom": "Hat",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Eight",
+  "rom": "At",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Nine",
+  "rom": "Noy",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Ten",
+  "rom": "Dosh",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "What is this?",
+  "rom": "Ita kita?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "What are you doing?",
+  "rom": "Kita koro?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Where are you going? (respectful)",
+  "rom": "Afne khoi zairain?",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "Who?",
+  "rom": "Ke?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Why?",
+  "rom": "Kene?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "When?",
+  "rom": "Kun shomoy?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Do you speak English? (respectful)",
+  "rom": "Afne English matta faroin ni?",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "Nani, how are you?",
+  "rom": "Nani, bála asoin ni?",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "We're all fine",
+  "rom": "Amra sob bála asi",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "When are you coming?",
+  "rom": "Kun shomoy aibain?",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "Nani, I love you",
+  "rom": "Nani, ami afnare bála fai",
+  "for": "Both",
+  "status": "draft",
+  "note": "Respectful 'you' for elders"
+ },
+ {
+  "en": "Talk later",
+  "rom": "Fore kotha khoimu",
+  "for": "Adults",
+  "status": "draft"
+ },
+ {
+  "en": "I'm happy",
+  "rom": "Ami khushi",
+  "for": "Both",
+  "status": "draft",
+  "note": "'Khushi' is Persian-origin"
+ },
+ {
+  "en": "I'm sad",
+  "rom": "Amar mon kharap",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "I'm tired",
+  "rom": "Ami thaki gesi",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "I'm scared",
+  "rom": "Amar dor lager",
+  "for": "Kids",
+  "status": "draft"
+ },
+ {
+  "en": "I'm cold",
+  "rom": "Amar thanda lager",
+  "for": "Both",
+  "status": "draft"
+ },
+ {
+  "en": "Stupid",
+  "rom": "Makhal",
+  "for": "Adults",
+  "status": "checked",
+  "note": "Playful insult; keep out of the kids' path"
+ }
+]

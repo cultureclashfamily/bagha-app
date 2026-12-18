@@ -1,0 +1,27 @@
+// Ask Bagha: sends a question to the Ask Bagha server, which holds the Claude key.
+// ASK_URL is filled in once the server is deployed (see server/README.md).
+import type { Track } from './store';
+
+export const ASK_URL: string = '';
+
+export type AskStatus = 'checked' | 'app' | 'draft' | 'guess' | 'unknown';
+export type AskAnswer = { intent: 'mean' | 'say' | 'other'; status: AskStatus; id: string | null; rom: string; en: string; note: string };
+export type AskError = 'not_set_up' | 'offline' | 'busy';
+
+export async function ask(q: string, track: Track): Promise<AskAnswer | { error: AskError }> {
+  if (!ASK_URL) return { error: 'not_set_up' };
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(ASK_URL.replace(/\/$/, '') + '/ask', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q, track }), signal: ctl.signal,
+    });
+    const body = await r.json().catch(() => null);
+    if (!r.ok || !body || body.error) return { error: body?.error === 'not_set_up' ? 'not_set_up' : 'busy' };
+    return body as AskAnswer;
+  } catch {
+    return { error: 'offline' };
+  } finally {
+    clearTimeout(timer);
+  }
+}

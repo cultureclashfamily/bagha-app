@@ -1,0 +1,6 @@
+# Ask Bagha server (Cloudflare Workers, free plan).
+# Deployed by .github/workflows/server.yml. The Claude API key is a secret, never in this file.
+name = "bagha-ask"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

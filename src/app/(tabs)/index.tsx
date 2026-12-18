@@ -64,6 +64,17 @@ export default function Home() {
         </>
       )}
 
+      <Pressable accessibilityRole="button" accessibilityLabel="Ask Bagha" onPress={() => router.push('/ask')}>
+        <Card style={[s.row, { gap: 12 }]}>
+          <View style={{ width: 56, height: 56, borderRadius: 28, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Image source={IMAGES[pick('talk', 5)]} style={{ width: 48, height: 48 }} /></View>
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ fontFamily: F.head, fontSize: 21, color: C.ink }}>Ask Bagha</Text>
+            <T kind="mute" style={{ fontSize: 13 }}>“What does it mean?” “How do I say…?”</T>
+          </View>
+          <Text style={{ fontSize: 24 }}>🎤</Text>
+        </Card>
+      </Pressable>
+
       <Pressable accessibilityRole="button" onPress={() => router.push('/streak')}>
         <Card style={[s.row, { alignItems: 'stretch', gap: 14 }]}>
           <View style={{ flex: 1, gap: 2 }}>

@@ -1,0 +1,33 @@
+name: Ask Bagha server
+on:
+  push:
+    branches: [main]
+    paths: ['server/**', 'src/content.ts', '.github/workflows/server.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      READY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - if: env.READY != 'true'
+        run: echo 'Ask Bagha server not set up yet (add the three secrets). Skipping.'
+      - if: env.READY == 'true'
+        uses: actions/checkout@v4
+      - if: env.READY == 'true'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: env.READY == 'true'
+        name: Rebuild the phrase list from the app's lessons and the catalogue
+        run: node server/build-bank.mjs
+      - if: env.READY == 'true'
+        name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: server
+          secrets: |
+            ANTHROPIC_API_KEY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
