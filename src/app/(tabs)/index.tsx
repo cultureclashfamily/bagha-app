@@ -65,23 +65,16 @@ export default function Home() {
       )}
 
       <Pressable accessibilityRole="button" accessibilityLabel="Ask Bagha: what does it mean, how do I say it" onPress={() => router.push('/ask')}
-        style={({ pressed }) => ({ borderRadius: 24, backgroundColor: '#04432E', paddingBottom: pressed ? 2 : 6, marginTop: pressed ? 4 : 0 })}>
-        <View style={{ borderRadius: 24, backgroundColor: '#0B7A55', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16 }}>
-          <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -80, width: 240, height: 240, borderRadius: 120, backgroundColor: 'rgba(255,200,69,0.10)' }} />
-          <View style={{ flex: 1, gap: 6 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Text style={{ fontFamily: F.head, fontSize: 22, lineHeight: 26, color: '#fff' }}>Ask Bagha</Text>
-              <View style={{ backgroundColor: C.yellow, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}><Text style={{ fontFamily: F.black, fontSize: 10, letterSpacing: 1, color: '#3A2600' }}>NEW</Text></View>
-            </View>
-            <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)', borderRadius: 14, borderBottomLeftRadius: 4, paddingHorizontal: 11, paddingVertical: 5 }}>
-              <Text style={{ fontFamily: F.bold, fontSize: 13, color: '#fff' }}>“What does <Text style={{ color: C.yellow, fontFamily: F.black }}>{me.track === 'kids' ? 'fani' : 'makhal'}</Text> mean?”</Text>
-            </View>
+        style={({ pressed }) => ({ borderRadius: 20, backgroundColor: pressed ? C.greenD : C.green, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 12 })}>
+        <Image source={require('../../../assets/img/ask-card.jpg')} style={{ width: 46, height: 46, borderRadius: 23, borderWidth: 2, borderColor: C.yellow }} />
+        <View style={{ flex: 1, gap: 1 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Text style={{ fontFamily: F.head, fontSize: 19, lineHeight: 22, color: '#fff' }}>Ask Bagha</Text>
+            <View style={{ backgroundColor: C.yellow, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2 }}><Text style={{ fontFamily: F.black, fontSize: 10, letterSpacing: 1, color: '#3A2600' }}>NEW</Text></View>
           </View>
-          <View style={{ width: 68, height: 68 }}>
-            <Image source={require('../../../assets/img/ask-card.jpg')} style={{ width: 68, height: 68, borderRadius: 34, borderWidth: 3, borderColor: C.yellow }} />
-            <View style={{ position: 'absolute', left: -8, bottom: -4, width: 30, height: 30, borderRadius: 15, backgroundColor: C.yellow, borderWidth: 2, borderColor: '#075C40', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 13 }}>🎤</Text></View>
-          </View>
+          <Text numberOfLines={1} style={{ fontFamily: F.bold, fontSize: 13, color: 'rgba(255,255,255,0.92)' }}>“What does <Text style={{ color: C.yellow, fontFamily: F.black }}>{me.track === 'kids' ? 'fani' : 'makhal'}</Text> mean?”</Text>
         </View>
+        <View style={{ width: 38, height: 38, borderRadius: 19, backgroundColor: C.yellow, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 16 }}>🎤</Text></View>
       </Pressable>
 
       <Pressable accessibilityRole="button" onPress={() => router.push('/streak')}>
