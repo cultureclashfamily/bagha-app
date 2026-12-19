@@ -288,6 +288,518 @@
   "note": "Introducing your wife"
  },
  {
+  "id": "k21",
+  "en": "I'm happy",
+  "rom": "Ami khushi",
+  "for": "Kids",
+  "status": "app",
+  "note": "When you're smiling"
+ },
+ {
+  "id": "k22",
+  "en": "I'm sad",
+  "rom": "Ami bezar",
+  "for": "Kids",
+  "status": "app",
+  "note": "When something goes wrong"
+ },
+ {
+  "id": "k23",
+  "en": "I'm tired",
+  "rom": "Ami hoiran",
+  "for": "Kids",
+  "status": "app",
+  "note": "After a long day"
+ },
+ {
+  "id": "k24",
+  "en": "I'm angry",
+  "rom": "Ami gusa",
+  "for": "Kids",
+  "status": "app",
+  "note": "When you're cross"
+ },
+ {
+  "id": "k25",
+  "en": "I'm thirsty",
+  "rom": "Amar fanir fiase dorse",
+  "for": "Kids",
+  "status": "app",
+  "note": "Asking for a drink"
+ },
+ {
+  "id": "k26",
+  "en": "I'm sleepy",
+  "rom": "Amar gum aise",
+  "for": "Kids",
+  "status": "app",
+  "note": "Before bed"
+ },
+ {
+  "id": "k27",
+  "en": "I'm cold",
+  "rom": "Amar thanda lager",
+  "for": "Kids",
+  "status": "app",
+  "note": "When it's chilly"
+ },
+ {
+  "id": "k28",
+  "en": "I'm poorly",
+  "rom": "Ami bemar",
+  "for": "Kids",
+  "status": "app",
+  "note": "When you don't feel well"
+ },
+ {
+  "id": "k29",
+  "en": "Red",
+  "rom": "Lal",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k30",
+  "en": "Blue",
+  "rom": "Nilua",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k31",
+  "en": "Green",
+  "rom": "Khosua",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k32",
+  "en": "Yellow",
+  "rom": "Oilda",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k33",
+  "en": "Cat",
+  "rom": "Bilai",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at animals"
+ },
+ {
+  "id": "k34",
+  "en": "Dog",
+  "rom": "Kutta",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at animals"
+ },
+ {
+  "id": "k35",
+  "en": "Bird",
+  "rom": "Faki",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at animals"
+ },
+ {
+  "id": "k36",
+  "en": "Elephant",
+  "rom": "Atti",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at animals"
+ },
+ {
+  "id": "k37",
+  "en": "One",
+  "rom": "Ek",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k38",
+  "en": "Two",
+  "rom": "Dui",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k39",
+  "en": "Three",
+  "rom": "Tin",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k40",
+  "en": "Four",
+  "rom": "Sair",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k41",
+  "en": "Five",
+  "rom": "Fas",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k42",
+  "en": "Six",
+  "rom": "Soe",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k43",
+  "en": "Seven",
+  "rom": "Shat",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k44",
+  "en": "Ten",
+  "rom": "Dosh",
+  "for": "Kids",
+  "status": "app",
+  "note": "Counting"
+ },
+ {
+  "id": "k45",
+  "en": "Wake up!",
+  "rom": "Uto!",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "k46",
+  "en": "Brush your teeth",
+  "rom": "Dat goshao",
+  "for": "Kids",
+  "status": "app",
+  "note": "Getting ready"
+ },
+ {
+  "id": "k47",
+  "en": "Wash your face",
+  "rom": "Muk dou",
+  "for": "Kids",
+  "status": "app",
+  "note": "Getting ready"
+ },
+ {
+  "id": "k48",
+  "en": "Eat up!",
+  "rom": "Khao",
+  "for": "Kids",
+  "status": "app",
+  "note": "At breakfast"
+ },
+ {
+  "id": "k49",
+  "en": "What is this?",
+  "rom": "Ita kita?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at something"
+ },
+ {
+  "id": "k50",
+  "en": "This is my book",
+  "rom": "Ita amar boi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Showing your things"
+ },
+ {
+  "id": "k51",
+  "en": "Look!",
+  "rom": "Dekho!",
+  "for": "Kids",
+  "status": "app",
+  "note": "Showing someone"
+ },
+ {
+  "id": "k52",
+  "en": "Give it to me",
+  "rom": "Amare deo",
+  "for": "Kids",
+  "status": "app",
+  "note": "Asking for something"
+ },
+ {
+  "id": "a20",
+  "en": "Where are you from? (respectful)",
+  "rom": "Afne kunanor taki aisoin?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Meeting an elder"
+ },
+ {
+  "id": "a21",
+  "en": "Where do you live? (respectful)",
+  "rom": "Afne kunano thakoin?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Getting to know someone"
+ },
+ {
+  "id": "a22",
+  "en": "I'm from England",
+  "rom": "Ami England taki aisi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yourself"
+ },
+ {
+  "id": "a23",
+  "en": "I live in London",
+  "rom": "Ami London thaki",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yourself"
+ },
+ {
+  "id": "a24",
+  "en": "What work do you do? (respectful)",
+  "rom": "Afne kita kam koroin?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Making conversation"
+ },
+ {
+  "id": "a25",
+  "en": "I work",
+  "rom": "Ami kam kori",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your job"
+ },
+ {
+  "id": "a26",
+  "en": "Teacher",
+  "rom": "Mastor",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about jobs"
+ },
+ {
+  "id": "a27",
+  "en": "Doctor",
+  "rom": "Daktor",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about jobs"
+ },
+ {
+  "id": "a28",
+  "en": "How are you feeling?",
+  "rom": "Tumar kila lagse?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Checking on someone"
+ },
+ {
+  "id": "a29",
+  "en": "I'm very happy",
+  "rom": "Ami zoto khushi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Sharing good news"
+ },
+ {
+  "id": "a30",
+  "en": "I'm tired",
+  "rom": "Ami hoiran",
+  "for": "Adults",
+  "status": "app",
+  "note": "After a long day"
+ },
+ {
+  "id": "a31",
+  "en": "I'm not well",
+  "rom": "Ami bemar",
+  "for": "Adults",
+  "status": "app",
+  "note": "When you're ill"
+ },
+ {
+  "id": "a32",
+  "en": "Parents",
+  "rom": "Ma-baf",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a33",
+  "en": "Husband",
+  "rom": "Zamai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a34",
+  "en": "Son / daughter",
+  "rom": "Fua / Furi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your children"
+ },
+ {
+  "id": "a35",
+  "en": "Children",
+  "rom": "Fua-furi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your children"
+ },
+ {
+  "id": "a36",
+  "en": "Mum's brother",
+  "rom": "Mama",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your uncles"
+ },
+ {
+  "id": "a37",
+  "en": "Dad's brother",
+  "rom": "Sasa",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your uncles"
+ },
+ {
+  "id": "a38",
+  "en": "Mum's sister",
+  "rom": "Moe",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your aunties"
+ },
+ {
+  "id": "a39",
+  "en": "Dad's sister",
+  "rom": "Fufu",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your aunties"
+ },
+ {
+  "id": "a40",
+  "en": "Today",
+  "rom": "Aiz",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about plans"
+ },
+ {
+  "id": "a41",
+  "en": "Yesterday",
+  "rom": "Goto khail",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about plans"
+ },
+ {
+  "id": "a42",
+  "en": "Tomorrow",
+  "rom": "Agami khail",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about plans"
+ },
+ {
+  "id": "a43",
+  "en": "Morning",
+  "rom": "Bian",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about plans"
+ },
+ {
+  "id": "a44",
+  "en": "I want to learn Sylheti",
+  "rom": "Ami Sylheti hikhtam sai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Telling the family"
+ },
+ {
+  "id": "a45",
+  "en": "Can you teach me Sylheti?",
+  "rom": "Tumi amare Sylheti hikaitae farbae ni?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking for help"
+ },
+ {
+  "id": "a46",
+  "en": "I like it",
+  "rom": "Amar bala lage",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being positive"
+ },
+ {
+  "id": "a47",
+  "en": "I know",
+  "rom": "Ami zani",
+  "for": "Adults",
+  "status": "app",
+  "note": "Showing you understood"
+ },
+ {
+  "id": "a48",
+  "en": "What is this?",
+  "rom": "Ita kita?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Pointing at something"
+ },
+ {
+  "id": "a49",
+  "en": "How much?",
+  "rom": "Koto?",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the shops"
+ },
+ {
+  "id": "a50",
+  "en": "Where?",
+  "rom": "Khoi?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Finding your way"
+ },
+ {
+  "id": "a51",
+  "en": "Why?",
+  "rom": "Kene?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking more"
+ },
+ {
   "en": "How are you? (to a friend or child)",
   "rom": "Bála aso ni?",
   "for": "Both",
@@ -488,18 +1000,6 @@
   "status": "draft"
  },
  {
-  "en": "Son-in-law",
-  "rom": "Zamai",
-  "for": "Adults",
-  "status": "draft"
- },
- {
-  "en": "Boy / girl",
-  "rom": "Fua / Furi",
-  "for": "Both",
-  "status": "draft"
- },
- {
   "en": "Baby",
   "rom": "Bassa",
   "for": "Both",
@@ -592,12 +1092,6 @@
   "note": "Stands in for 'good night'"
  },
  {
-  "en": "Wake up!",
-  "rom": "Uto!",
-  "for": "Kids",
-  "status": "draft"
- },
- {
   "en": "Come and eat",
   "rom": "Khaito ao",
   "for": "Kids",
@@ -635,30 +1129,6 @@
   "note": "Persian-origin but very common"
  },
  {
-  "en": "One",
-  "rom": "Ek",
-  "for": "Both",
-  "status": "draft"
- },
- {
-  "en": "Two",
-  "rom": "Dui",
-  "for": "Both",
-  "status": "draft"
- },
- {
-  "en": "Three",
-  "rom": "Tin",
-  "for": "Both",
-  "status": "draft"
- },
- {
-  "en": "Four",
-  "rom": "Sair",
-  "for": "Both",
-  "status": "draft"
- },
- {
   "en": "Five",
   "rom": "Pas",
   "for": "Both",
@@ -689,18 +1159,6 @@
   "status": "draft"
  },
  {
-  "en": "Ten",
-  "rom": "Dosh",
-  "for": "Both",
-  "status": "draft"
- },
- {
-  "en": "What is this?",
-  "rom": "Ita kita?",
-  "for": "Both",
-  "status": "draft"
- },
- {
   "en": "What are you doing?",
   "rom": "Kita koro?",
   "for": "Both",
@@ -715,12 +1173,6 @@
  {
   "en": "Who?",
   "rom": "Ke?",
-  "for": "Both",
-  "status": "draft"
- },
- {
-  "en": "Why?",
-  "rom": "Kene?",
   "for": "Both",
   "status": "draft"
  },
@@ -768,13 +1220,6 @@
   "status": "draft"
  },
  {
-  "en": "I'm happy",
-  "rom": "Ami khushi",
-  "for": "Both",
-  "status": "draft",
-  "note": "'Khushi' is Persian-origin"
- },
- {
   "en": "I'm sad",
   "rom": "Amar mon kharap",
   "for": "Both",
@@ -790,12 +1235,6 @@
   "en": "I'm scared",
   "rom": "Amar dor lager",
   "for": "Kids",
-  "status": "draft"
- },
- {
-  "en": "I'm cold",
-  "rom": "Amar thanda lager",
-  "for": "Both",
   "status": "draft"
  },
  {
