@@ -30,7 +30,7 @@ export default function Intro() {
         <T kind="mute">{les.ids.length} phrases · about 3 minutes</T>
       </View>
       <View style={{ gap: 8 }}>
-        <T kind="label">{chat ? `A REAL CHAT WITH ${(les.who || '').toUpperCase()} · YOU’LL SAY` : 'YOU’LL LEARN TO SAY'}</T>
+        <T kind="label">{chat ? `A REAL CHAT WITH ${(les.who || '').toUpperCase()} · YOU’LL SAY` : les.recap ? 'RECAP · YOU’LL PRACTISE' : 'YOU’LL LEARN TO SAY'}</T>
         {ids.map((id, i) => (
           <View key={id} style={[s.row, { backgroundColor: '#fff', borderRadius: 16, padding: 12 }]}>
             <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontFamily: F.black, color: C.green, fontSize: 14 }}>{i + 1}</Text></View>

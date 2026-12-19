@@ -1571,7 +1571,7 @@ export const PH: Record<string, Phrase> = {
 };
 
 export type Line = ["them" | "you", string];
-export type Item = {t: string; ids: string[]; kind?: "chat"; who?: string; lines?: Line[]};
+export type Item = {t: string; ids: string[]; kind?: "chat"; who?: string; lines?: Line[]; recap?: boolean};
 export type Unit = {t: string; items: Item[]};
 export const UNITS: Record<"kids" | "adults", Unit[]> = {
   "kids": [
@@ -1915,7 +1915,7 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
       ]
     },
     {
-      "t": "My family",
+      "t": "Family names",
       "items": [
         {
           "t": "Brothers and sisters",
@@ -2274,6 +2274,16 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
     }
   ]
 };
+
+// Recap at the end of each unit with two or more lessons: four phrases already learned in that unit,
+// one from each lesson in turn, so it reuses the family's recordings and needs nothing new.
+for (const tr of ['kids', 'adults'] as const) for (const u of UNITS[tr]) {
+  const ls = u.items.filter(it => !it.recap);
+  if (ls.length < 2 || u.items.some(it => it.recap)) continue;
+  const ids: string[] = [];
+  for (let i = 0; ids.length < 4 && i < 16; i++) { const l = ls[i % ls.length], id = l.ids[Math.floor(i / ls.length) % l.ids.length]; if (!ids.includes(id)) ids.push(id); }
+  u.items.push({t: u.t + ' recap', ids, recap: true});
+}
 
 export type Lesson = Item & {unit: number};
 export const LESSONS = {
