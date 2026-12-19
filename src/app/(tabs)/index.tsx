@@ -66,20 +66,20 @@ export default function Home() {
 
       <Pressable accessibilityRole="button" accessibilityLabel="Ask Bagha: what does it mean, how do I say it" onPress={() => router.push('/ask')}
         style={({ pressed }) => ({ borderRadius: 24, backgroundColor: '#04432E', paddingBottom: pressed ? 2 : 6, marginTop: pressed ? 4 : 0 })}>
-        <View style={{ borderRadius: 24, backgroundColor: '#0B7A55', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18, paddingLeft: 20 }}>
+        <View style={{ borderRadius: 24, backgroundColor: '#0B7A55', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, paddingLeft: 16 }}>
           <View pointerEvents="none" style={{ position: 'absolute', right: -60, top: -80, width: 240, height: 240, borderRadius: 120, backgroundColor: 'rgba(255,200,69,0.10)' }} />
-          <View style={{ flex: 1, gap: 8 }}>
-            <View style={{ alignSelf: 'flex-start', backgroundColor: C.yellow, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 3 }}><Text style={{ fontFamily: F.black, fontSize: 11, letterSpacing: 1, color: '#3A2600' }}>NEW</Text></View>
-            <Text style={{ fontFamily: F.head, fontSize: 28, lineHeight: 32, color: '#fff' }}>Ask Bagha</Text>
-            {(me.track === 'kids' ? [['fani', 'What does ', ' mean?'], ['I love you', 'How do I say ', '?']] : [['makhal', 'What does ', ' mean?'], ['water', 'How do I say ', '?']]).map(([w, a, b]) => (
-              <View key={w} style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)', borderRadius: 14, borderBottomLeftRadius: 4, paddingHorizontal: 11, paddingVertical: 5 }}>
-                <Text style={{ fontFamily: F.bold, fontSize: 13, color: '#fff' }}>“{a}<Text style={{ color: C.yellow, fontFamily: F.black }}>{w}</Text>{b}”</Text>
-              </View>
-            ))}
+          <View style={{ flex: 1, gap: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Text style={{ fontFamily: F.head, fontSize: 22, lineHeight: 26, color: '#fff' }}>Ask Bagha</Text>
+              <View style={{ backgroundColor: C.yellow, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2 }}><Text style={{ fontFamily: F.black, fontSize: 10, letterSpacing: 1, color: '#3A2600' }}>NEW</Text></View>
+            </View>
+            <View style={{ alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.25)', borderRadius: 14, borderBottomLeftRadius: 4, paddingHorizontal: 11, paddingVertical: 5 }}>
+              <Text style={{ fontFamily: F.bold, fontSize: 13, color: '#fff' }}>“What does <Text style={{ color: C.yellow, fontFamily: F.black }}>{me.track === 'kids' ? 'fani' : 'makhal'}</Text> mean?”</Text>
+            </View>
           </View>
-          <View style={{ width: 108, height: 108 }}>
-            <Image source={require('../../../assets/img/ask-card.jpg')} style={{ width: 108, height: 108, borderRadius: 54, borderWidth: 4, borderColor: C.yellow }} />
-            <View style={{ position: 'absolute', left: -6, bottom: -2, width: 42, height: 42, borderRadius: 21, backgroundColor: C.yellow, borderWidth: 3, borderColor: '#075C40', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 18 }}>🎤</Text></View>
+          <View style={{ width: 68, height: 68 }}>
+            <Image source={require('../../../assets/img/ask-card.jpg')} style={{ width: 68, height: 68, borderRadius: 34, borderWidth: 3, borderColor: C.yellow }} />
+            <View style={{ position: 'absolute', left: -8, bottom: -4, width: 30, height: 30, borderRadius: 15, backgroundColor: C.yellow, borderWidth: 2, borderColor: '#075C40', alignItems: 'center', justifyContent: 'center' }}><Text style={{ fontSize: 13 }}>🎤</Text></View>
           </View>
         </View>
       </Pressable>
