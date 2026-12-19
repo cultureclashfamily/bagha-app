@@ -1571,7 +1571,7 @@ export const PH: Record<string, Phrase> = {
 };
 
 export type Line = ["them" | "you", string];
-export type Item = {t: string; ids: string[]; kind?: "chat"; who?: string; lines?: Line[]; recap?: boolean};
+export type Item = {t: string; ids: string[]; kind?: "chat"; who?: string; lines?: Line[]; recap?: boolean; big?: boolean};
 export type Unit = {t: string; items: Item[]};
 export const UNITS: Record<"kids" | "adults", Unit[]> = {
   "kids": [
@@ -2275,14 +2275,39 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
   ]
 };
 
-// Recap at the end of each unit with two or more lessons: four phrases already learned in that unit,
-// one from each lesson in turn, so it reuses the family's recordings and needs nothing new.
-for (const tr of ['kids', 'adults'] as const) for (const u of UNITS[tr]) {
-  const ls = u.items.filter(it => !it.recap);
-  if (ls.length < 2 || u.items.some(it => it.recap)) continue;
-  const ids: string[] = [];
-  for (let i = 0; ids.length < 4 && i < 16; i++) { const l = ls[i % ls.length], id = l.ids[Math.floor(i / ls.length) % l.ids.length]; if (!ids.includes(id)) ids.push(id); }
-  u.items.push({t: u.t + ' recap', ids, recap: true});
+// Recaps reuse phrases already learned, so they need no new recordings.
+// - Halfway recap in units with 4+ lessons; end-of-unit recap in units with 2+ lessons.
+// - Big recap after every 3 units: mixes those units, leaning on the oldest (spaced repetition, interleaving).
+// - Each recap prefers phrases no earlier recap has used, so recaps don't feel like repeats.
+for (const tr of ['kids', 'adults'] as const) {
+  const units = UNITS[tr];
+  if (units.some(u => u.items.some(it => it.recap))) continue;
+  const used = new Set<string>();
+  const pick = (lessons: Item[], n: number): string[] => {
+    const out: string[] = [];
+    for (const allowUsed of [false, true]) for (let i = 0; out.length < n && i < 40; i++) {
+      const l = lessons[i % lessons.length], id = l.ids[Math.floor(i / lessons.length) % l.ids.length];
+      if (!out.includes(id) && (allowUsed || !used.has(id))) out.push(id);
+    }
+    out.forEach(id => used.add(id));
+    return out;
+  };
+  units.forEach((u, ui) => {
+    const ls = u.items.slice();
+    if (ls.length >= 4) {
+      const half = Math.ceil(ls.length / 2);
+      u.items.splice(half, 0, {t: u.t + ' halfway recap', ids: pick(ls.slice(0, half), 4), recap: true});
+      u.items.push({t: u.t + ' recap', ids: pick(ls.slice(half).concat(ls.slice(0, half)), 4), recap: true});
+    } else if (ls.length >= 2) {
+      u.items.push({t: u.t + ' recap', ids: pick(ls, 4), recap: true});
+    }
+    if ((ui + 1) % 3 === 0) {
+      const group = units.slice(ui - 2, ui + 1).map(x => x.items.filter(it => !it.recap));
+      // two from the oldest unit, one from each of the others
+      const ids = [...pick(group[0], 2), ...pick(group[1], 1), ...pick(group[2], 1)];
+      u.items.push({t: `Big recap: units ${ui - 1}–${ui + 1}`, ids, recap: true, big: true});
+    }
+  });
 }
 
 export type Lesson = Item & {unit: number};
