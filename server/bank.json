@@ -800,6 +800,1286 @@
   "note": "Asking more"
  },
  {
+  "id": "k53",
+  "en": "Stand up!",
+  "rom": "Ubao",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k54",
+  "en": "Sit down!",
+  "rom": "Boi thako",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k55",
+  "en": "Walk!",
+  "rom": "Ato",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k56",
+  "en": "Turn around!",
+  "rom": "Gurao",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k57",
+  "en": "Speak!",
+  "rom": "Mato",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k58",
+  "en": "Write!",
+  "rom": "Lekho",
+  "for": "Kids",
+  "status": "app",
+  "note": "At homework time"
+ },
+ {
+  "id": "k59",
+  "en": "Sleep!",
+  "rom": "Gumao",
+  "for": "Kids",
+  "status": "app",
+  "note": "At bedtime"
+ },
+ {
+  "id": "k60",
+  "en": "Touch your head!",
+  "rom": "Mata so",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playing Simon says"
+ },
+ {
+  "id": "k61",
+  "en": "Bag",
+  "rom": "Beg",
+  "for": "Kids",
+  "status": "app",
+  "note": "Packing for school"
+ },
+ {
+  "id": "k62",
+  "en": "Book",
+  "rom": "Boi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Packing for school"
+ },
+ {
+  "id": "k63",
+  "en": "Pen",
+  "rom": "Kholom",
+  "for": "Kids",
+  "status": "app",
+  "note": "Packing for school"
+ },
+ {
+  "id": "k64",
+  "en": "Paper",
+  "rom": "Khagoz",
+  "for": "Kids",
+  "status": "app",
+  "note": "Packing for school"
+ },
+ {
+  "id": "k65",
+  "en": "Hat",
+  "rom": "Toki",
+  "for": "Kids",
+  "status": "app",
+  "note": "Getting ready to go out"
+ },
+ {
+  "id": "k66",
+  "en": "Jumper",
+  "rom": "Gonji",
+  "for": "Kids",
+  "status": "app",
+  "note": "When it's cold"
+ },
+ {
+  "id": "k67",
+  "en": "Scarf",
+  "rom": "Unna",
+  "for": "Kids",
+  "status": "app",
+  "note": "When it's cold"
+ },
+ {
+  "id": "k68",
+  "en": "Glasses",
+  "rom": "Shoshma",
+  "for": "Kids",
+  "status": "app",
+  "note": "Finding Nani's glasses"
+ },
+ {
+  "id": "k69",
+  "en": "Key",
+  "rom": "Sabi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Locking the door"
+ },
+ {
+  "id": "k70",
+  "en": "Bottle",
+  "rom": "Butol",
+  "for": "Kids",
+  "status": "app",
+  "note": "Getting a drink"
+ },
+ {
+  "id": "k71",
+  "en": "Table",
+  "rom": "Tebil",
+  "for": "Kids",
+  "status": "app",
+  "note": "At dinner"
+ },
+ {
+  "id": "k72",
+  "en": "Watch",
+  "rom": "Gori",
+  "for": "Kids",
+  "status": "app",
+  "note": "Telling the time"
+ },
+ {
+  "id": "k73",
+  "en": "Whose is this?",
+  "rom": "Ita khar?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Finding the owner"
+ },
+ {
+  "id": "k74",
+  "en": "It's mine",
+  "rom": "Ita amar",
+  "for": "Kids",
+  "status": "app",
+  "note": "Claiming your things"
+ },
+ {
+  "id": "k75",
+  "en": "It's yours",
+  "rom": "Ita tumar",
+  "for": "Kids",
+  "status": "app",
+  "note": "Giving something back"
+ },
+ {
+  "id": "k76",
+  "en": "Here you go!",
+  "rom": "Doro!",
+  "for": "Kids",
+  "status": "app",
+  "note": "Handing something over"
+ },
+ {
+  "id": "k77",
+  "en": "Orange",
+  "rom": "Khomla",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k78",
+  "en": "Purple",
+  "rom": "Beguni",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k79",
+  "en": "Pink",
+  "rom": "Gulafi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k80",
+  "en": "Brown",
+  "rom": "Badami",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k81",
+  "en": "White",
+  "rom": "Dola",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k82",
+  "en": "Black",
+  "rom": "Khala",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours (sounds like the word for auntie!)"
+ },
+ {
+  "id": "k83",
+  "en": "Grey",
+  "rom": "Sai",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming colours"
+ },
+ {
+  "id": "k84",
+  "en": "Colourful",
+  "rom": "Rongila",
+  "for": "Kids",
+  "status": "app",
+  "note": "Describing a picture"
+ },
+ {
+  "id": "k85",
+  "en": "Circle",
+  "rom": "Gul",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming shapes"
+ },
+ {
+  "id": "k86",
+  "en": "Square",
+  "rom": "Sair kuna",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming shapes"
+ },
+ {
+  "id": "k87",
+  "en": "Triangle",
+  "rom": "Tin kuna",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming shapes"
+ },
+ {
+  "id": "k88",
+  "en": "Star",
+  "rom": "Tera",
+  "for": "Kids",
+  "status": "app",
+  "note": "Looking at the sky"
+ },
+ {
+  "id": "k89",
+  "en": "What colour is this?",
+  "rom": "Ita kun rong?",
+  "for": "Kids",
+  "status": "app",
+  "note": "Pointing at something"
+ },
+ {
+  "id": "k90",
+  "en": "Heart",
+  "rom": "Dil",
+  "for": "Kids",
+  "status": "app",
+  "note": "Naming shapes"
+ },
+ {
+  "id": "k91",
+  "en": "Moon",
+  "rom": "Sand",
+  "for": "Kids",
+  "status": "app",
+  "note": "Looking at the sky"
+ },
+ {
+  "id": "k92",
+  "en": "A red circle",
+  "rom": "Lal gul",
+  "for": "Kids",
+  "status": "app",
+  "note": "Describing a shape"
+ },
+ {
+  "id": "k93",
+  "en": "Monkey",
+  "rom": "Bandor",
+  "for": "Kids",
+  "status": "app",
+  "note": "At the zoo"
+ },
+ {
+  "id": "k94",
+  "en": "Squirrel",
+  "rom": "Khota",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the park"
+ },
+ {
+  "id": "k95",
+  "en": "Turtle",
+  "rom": "Khatua",
+  "for": "Kids",
+  "status": "app",
+  "note": "At the zoo"
+ },
+ {
+  "id": "k96",
+  "en": "Rhino",
+  "rom": "Gondar",
+  "for": "Kids",
+  "status": "app",
+  "note": "At the zoo"
+ },
+ {
+  "id": "k97",
+  "en": "Hen",
+  "rom": "Murgi",
+  "for": "Kids",
+  "status": "app",
+  "note": "On the farm"
+ },
+ {
+  "id": "k98",
+  "en": "Rooster",
+  "rom": "Murga",
+  "for": "Kids",
+  "status": "app",
+  "note": "Early in the morning"
+ },
+ {
+  "id": "k99",
+  "en": "Rat",
+  "rom": "Undur",
+  "for": "Kids",
+  "status": "app",
+  "note": "Spotting one!"
+ },
+ {
+  "id": "k100",
+  "en": "Snake",
+  "rom": "Haf",
+  "for": "Kids",
+  "status": "app",
+  "note": "Spotting one!"
+ },
+ {
+  "id": "k101",
+  "en": "Flying a kite",
+  "rom": "Guddi urani",
+  "for": "Kids",
+  "status": "app",
+  "note": "On a windy day"
+ },
+ {
+  "id": "k102",
+  "en": "Skipping",
+  "rom": "Dori fala",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the playground"
+ },
+ {
+  "id": "k103",
+  "en": "Playing with dolls",
+  "rom": "Futul dia khelani",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playtime"
+ },
+ {
+  "id": "k104",
+  "en": "Drawing",
+  "rom": "Sobi aka",
+  "for": "Kids",
+  "status": "app",
+  "note": "Playtime"
+ },
+ {
+  "id": "k105",
+  "en": "Watching TV",
+  "rom": "TV dekha",
+  "for": "Kids",
+  "status": "app",
+  "note": "After school"
+ },
+ {
+  "id": "k106",
+  "en": "Riding a bike",
+  "rom": "Saikel salani",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the park"
+ },
+ {
+  "id": "k107",
+  "en": "Running",
+  "rom": "Dora",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the park"
+ },
+ {
+  "id": "k108",
+  "en": "Reading books",
+  "rom": "Boi fora",
+  "for": "Kids",
+  "status": "app",
+  "note": "At bedtime"
+ },
+ {
+  "id": "k109",
+  "en": "I like football",
+  "rom": "Amar football bala lage",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking about what you like"
+ },
+ {
+  "id": "k110",
+  "en": "I like drawing",
+  "rom": "Amar sobi aka bala lage",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking about what you like"
+ },
+ {
+  "id": "k111",
+  "en": "Do you like chicken?",
+  "rom": "Tumi murgi khaitae bala fao ni?",
+  "for": "Kids",
+  "status": "app",
+  "note": "At dinner"
+ },
+ {
+  "id": "k112",
+  "en": "I can do it!",
+  "rom": "Ami kora fari",
+  "for": "Kids",
+  "status": "app",
+  "note": "Trying something new"
+ },
+ {
+  "id": "k113",
+  "en": "I washed my face",
+  "rom": "Ami muk doisilam",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "k114",
+  "en": "I combed my hair",
+  "rom": "Ami sul asraisi",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "k115",
+  "en": "I dried my hair",
+  "rom": "Ami sul hukaisi",
+  "for": "Kids",
+  "status": "app",
+  "note": "After a bath"
+ },
+ {
+  "id": "k116",
+  "en": "I made my bed",
+  "rom": "Ami bisna thik korsi",
+  "for": "Kids",
+  "status": "app",
+  "note": "Being helpful"
+ },
+ {
+  "id": "k117",
+  "en": "I'm going to school",
+  "rom": "Ami iskulo zairam",
+  "for": "Kids",
+  "status": "app",
+  "note": "Leaving the house"
+ },
+ {
+  "id": "k118",
+  "en": "I ate breakfast",
+  "rom": "Ami nasta khaisi",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "k119",
+  "en": "I got dressed",
+  "rom": "Ami kafor finsi",
+  "for": "Kids",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "k120",
+  "en": "I'm ready!",
+  "rom": "Ami tiyar",
+  "for": "Kids",
+  "status": "app",
+  "note": "Before leaving"
+ },
+ {
+  "id": "k121",
+  "en": "Feed the dog",
+  "rom": "Kuttare khani deo",
+  "for": "Kids",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "k122",
+  "en": "Sweep the room",
+  "rom": "Ghor huro",
+  "for": "Kids",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "k123",
+  "en": "Water the plants",
+  "rom": "Gas o fani deo",
+  "for": "Kids",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "k124",
+  "en": "Tidy up",
+  "rom": "Saf koro",
+  "for": "Kids",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "k125",
+  "en": "Big brother (what you call him)",
+  "rom": "Baia",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking to your older brother"
+ },
+ {
+  "id": "k126",
+  "en": "Little sister",
+  "rom": "Suto boin",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking about your sister"
+ },
+ {
+  "id": "k127",
+  "en": "Big sister",
+  "rom": "Boro boin",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking about your sister"
+ },
+ {
+  "id": "k128",
+  "en": "Cousin (what you call him)",
+  "rom": "Baisab",
+  "for": "Kids",
+  "status": "app",
+  "note": "Talking to your cousin"
+ },
+ {
+  "id": "k129",
+  "en": "Mum",
+  "rom": "Amma",
+  "for": "Kids",
+  "status": "app",
+  "note": "Calling your mum"
+ },
+ {
+  "id": "k130",
+  "en": "Dad",
+  "rom": "Baba",
+  "for": "Kids",
+  "status": "app",
+  "note": "Calling your dad"
+ },
+ {
+  "id": "k131",
+  "en": "Mum, I love you",
+  "rom": "Amma, ami tumare bala fai",
+  "for": "Kids",
+  "status": "app",
+  "note": "Hugging your mum"
+ },
+ {
+  "id": "k132",
+  "en": "Dad, come here",
+  "rom": "Baba, ao",
+  "for": "Kids",
+  "status": "app",
+  "note": "Calling your dad over"
+ },
+ {
+  "id": "a52",
+  "en": "I work as a nurse",
+  "rom": "Ami shebikar kam kori",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your job"
+ },
+ {
+  "id": "a53",
+  "en": "I work in a warehouse",
+  "rom": "Ami gudamo kam kori",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your job"
+ },
+ {
+  "id": "a54",
+  "en": "She's a teacher",
+  "rom": "Tai mastorni",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about someone's job"
+ },
+ {
+  "id": "a55",
+  "en": "He's a doctor",
+  "rom": "He daktor",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about someone's job"
+ },
+ {
+  "id": "a56",
+  "en": "Doctor (woman)",
+  "rom": "Daktorni",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the hospital"
+ },
+ {
+  "id": "a57",
+  "en": "Nurse",
+  "rom": "Shebika",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the hospital"
+ },
+ {
+  "id": "a58",
+  "en": "Pharmacist",
+  "rom": "Kompaundar",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the chemist"
+ },
+ {
+  "id": "a59",
+  "en": "Midwife",
+  "rom": "Donni beti",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about babies"
+ },
+ {
+  "id": "a60",
+  "en": "Police officer",
+  "rom": "Fulish ofisar",
+  "for": "Adults",
+  "status": "app",
+  "note": "Out and about"
+ },
+ {
+  "id": "a61",
+  "en": "Postman",
+  "rom": "Fion",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the door"
+ },
+ {
+  "id": "a62",
+  "en": "Bus driver",
+  "rom": "Bas salok",
+  "for": "Adults",
+  "status": "app",
+  "note": "Out and about"
+ },
+ {
+  "id": "a63",
+  "en": "Taxi driver",
+  "rom": "Teksi salok",
+  "for": "Adults",
+  "status": "app",
+  "note": "Out and about"
+ },
+ {
+  "id": "a64",
+  "en": "Builder",
+  "rom": "Tikadar",
+  "for": "Adults",
+  "status": "app",
+  "note": "Home repairs"
+ },
+ {
+  "id": "a65",
+  "en": "Mechanic",
+  "rom": "Meramot-kari",
+  "for": "Adults",
+  "status": "app",
+  "note": "Car trouble"
+ },
+ {
+  "id": "a66",
+  "en": "Tailor",
+  "rom": "Dorzi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Getting clothes made"
+ },
+ {
+  "id": "a67",
+  "en": "Shopkeeper",
+  "rom": "Dokandar",
+  "for": "Adults",
+  "status": "app",
+  "note": "At the shops"
+ },
+ {
+  "id": "a68",
+  "en": "Chef",
+  "rom": "Baburshi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about jobs"
+ },
+ {
+  "id": "a69",
+  "en": "Fisherman",
+  "rom": "Maimal",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about jobs"
+ },
+ {
+  "id": "a70",
+  "en": "Student (boy)",
+  "rom": "Satro",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about studies"
+ },
+ {
+  "id": "a71",
+  "en": "Student (girl)",
+  "rom": "Satri",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about studies"
+ },
+ {
+  "id": "a72",
+  "en": "Where do you work? (respectful)",
+  "rom": "Afne khoi kam koroin?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Making conversation"
+ },
+ {
+  "id": "a73",
+  "en": "What do you do? (to a friend)",
+  "rom": "Tumi kita kam koro?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Making conversation"
+ },
+ {
+  "id": "a74",
+  "en": "He works",
+  "rom": "He kam kore",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about someone"
+ },
+ {
+  "id": "a75",
+  "en": "I don't work",
+  "rom": "Ami kam kori na",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yourself"
+ },
+ {
+  "id": "a76",
+  "en": "Nephew (brother's son, said by a man)",
+  "rom": "Batiza",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a77",
+  "en": "Niece (brother's daughter, said by a man)",
+  "rom": "Batizi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a78",
+  "en": "Nephew (sister's son, said by a man)",
+  "rom": "Bagna",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a79",
+  "en": "Niece (sister's daughter, said by a man)",
+  "rom": "Bagni",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about family"
+ },
+ {
+  "id": "a80",
+  "en": "Cousin (mum's sister's son)",
+  "rom": "Moer goro bai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Explaining who's who"
+ },
+ {
+  "id": "a81",
+  "en": "Cousin (dad's brother's son)",
+  "rom": "Sasar goro bai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Explaining who's who"
+ },
+ {
+  "id": "a82",
+  "en": "Cousin (what you call him)",
+  "rom": "Baisab",
+  "for": "Adults",
+  "status": "app",
+  "note": "Greeting a cousin"
+ },
+ {
+  "id": "a83",
+  "en": "Brothers and sisters",
+  "rom": "Bai-boin",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about siblings"
+ },
+ {
+  "id": "a84",
+  "en": "Mum's brother's wife",
+  "rom": "Mami",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your aunties"
+ },
+ {
+  "id": "a85",
+  "en": "Dad's brother's wife",
+  "rom": "Sasi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your aunties"
+ },
+ {
+  "id": "a86",
+  "en": "Dad's sister's husband",
+  "rom": "Fufa",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your uncles"
+ },
+ {
+  "id": "a87",
+  "en": "Mum's sister's husband",
+  "rom": "Khalu",
+  "for": "Adults",
+  "status": "app",
+  "note": "Naming your uncles"
+ },
+ {
+  "id": "a88",
+  "en": "Who is this?",
+  "rom": "Ita ke?",
+  "for": "Adults",
+  "status": "app",
+  "note": "At a family gathering"
+ },
+ {
+  "id": "a89",
+  "en": "This is my husband",
+  "rom": "Ita amar zamai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Introducing your husband"
+ },
+ {
+  "id": "a90",
+  "en": "This is my daughter",
+  "rom": "Ita amar furi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Introducing your daughter"
+ },
+ {
+  "id": "a91",
+  "en": "These are my children",
+  "rom": "Ita amar fua-furi",
+  "for": "Adults",
+  "status": "app",
+  "note": "Introducing your children"
+ },
+ {
+  "id": "a92",
+  "en": "I like cooking",
+  "rom": "Amar randa bala lage",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about hobbies"
+ },
+ {
+  "id": "a93",
+  "en": "I don't like it",
+  "rom": "Amar bala lage na",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being honest"
+ },
+ {
+  "id": "a94",
+  "en": "Do you like it?",
+  "rom": "Tumar bala lage ni?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking someone"
+ },
+ {
+  "id": "a95",
+  "en": "I really love it",
+  "rom": "Amar khub bala lage",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being enthusiastic"
+ },
+ {
+  "id": "a96",
+  "en": "I can do it",
+  "rom": "Ami kora fari",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being confident"
+ },
+ {
+  "id": "a97",
+  "en": "I can't",
+  "rom": "Ami fari na",
+  "for": "Adults",
+  "status": "app",
+  "note": "Being honest"
+ },
+ {
+  "id": "a98",
+  "en": "Can you help me? (respectful)",
+  "rom": "Afne amare sahajjo korta faroin ni?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking an elder for help"
+ },
+ {
+  "id": "a99",
+  "en": "I can speak a little",
+  "rom": "Ami ektu mata fari",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about your Sylheti"
+ },
+ {
+  "id": "a100",
+  "en": "I want to do it",
+  "rom": "Ami kortam sai",
+  "for": "Adults",
+  "status": "app",
+  "note": "Saying what you want"
+ },
+ {
+  "id": "a101",
+  "en": "I want tea",
+  "rom": "Ami sa khaitam sai",
+  "for": "Adults",
+  "status": "app",
+  "note": "At someone's house"
+ },
+ {
+  "id": "a102",
+  "en": "What do you want?",
+  "rom": "Tumi kita sao?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Offering something"
+ },
+ {
+  "id": "a103",
+  "en": "I don't want it",
+  "rom": "Ami sai na",
+  "for": "Adults",
+  "status": "app",
+  "note": "Saying no politely"
+ },
+ {
+  "id": "a104",
+  "en": "I know how to cook",
+  "rom": "Ami randa zani",
+  "for": "Adults",
+  "status": "app",
+  "note": "Showing off a little"
+ },
+ {
+  "id": "a105",
+  "en": "I don't know",
+  "rom": "Ami zani na",
+  "for": "Adults",
+  "status": "app",
+  "note": "When you're not sure"
+ },
+ {
+  "id": "a106",
+  "en": "Do you know?",
+  "rom": "Tumi zano ni?",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking someone"
+ },
+ {
+  "id": "a107",
+  "en": "Teach me",
+  "rom": "Amare hikao",
+  "for": "Adults",
+  "status": "app",
+  "note": "Asking to learn"
+ },
+ {
+  "id": "a108",
+  "en": "I went to work",
+  "rom": "Ami kame gesilam",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yesterday"
+ },
+ {
+  "id": "a109",
+  "en": "I ate dinner",
+  "rom": "Ami raitkur khani khaisilam",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yesterday"
+ },
+ {
+  "id": "a110",
+  "en": "I slept well",
+  "rom": "Ami bala gumaisilam",
+  "for": "Adults",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "a111",
+  "en": "I went home",
+  "rom": "Ami barit gesilam",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about yesterday"
+ },
+ {
+  "id": "a112",
+  "en": "I'll do it tomorrow",
+  "rom": "Agami khail kormu",
+  "for": "Adults",
+  "status": "app",
+  "note": "Making plans"
+ },
+ {
+  "id": "a113",
+  "en": "I'll come tomorrow",
+  "rom": "Agami khail aimu",
+  "for": "Adults",
+  "status": "app",
+  "note": "Making plans"
+ },
+ {
+  "id": "a114",
+  "en": "I'll call you",
+  "rom": "Ami tumare fon dimu",
+  "for": "Adults",
+  "status": "app",
+  "note": "Before hanging up"
+ },
+ {
+  "id": "a115",
+  "en": "See you tomorrow",
+  "rom": "Agami khail dekha oibo",
+  "for": "Adults",
+  "status": "app",
+  "note": "Saying goodbye"
+ },
+ {
+  "id": "a116",
+  "en": "Midday",
+  "rom": "Madan",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about time"
+ },
+ {
+  "id": "a117",
+  "en": "Evening",
+  "rom": "Hainja",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about time"
+ },
+ {
+  "id": "a118",
+  "en": "Night",
+  "rom": "Rait",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about time"
+ },
+ {
+  "id": "a119",
+  "en": "Breakfast",
+  "rom": "Nasta",
+  "for": "Adults",
+  "status": "app",
+  "note": "In the morning"
+ },
+ {
+  "id": "a120",
+  "en": "House",
+  "rom": "Bari",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about home"
+ },
+ {
+  "id": "a121",
+  "en": "Kitchen",
+  "rom": "Pakghor",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about home"
+ },
+ {
+  "id": "a122",
+  "en": "Garden",
+  "rom": "Bagan",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about home"
+ },
+ {
+  "id": "a123",
+  "en": "Come home",
+  "rom": "Barit ao",
+  "for": "Adults",
+  "status": "app",
+  "note": "Calling someone home"
+ },
+ {
+  "id": "a124",
+  "en": "Wash the dishes",
+  "rom": "Basan dou",
+  "for": "Adults",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "a125",
+  "en": "Clean the room",
+  "rom": "Ghor saf koro",
+  "for": "Adults",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "a126",
+  "en": "Fold the clothes",
+  "rom": "Kafor forti koro",
+  "for": "Adults",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "a127",
+  "en": "Cut the grass",
+  "rom": "Gas kato",
+  "for": "Adults",
+  "status": "app",
+  "note": "Doing chores"
+ },
+ {
+  "id": "a128",
+  "en": "Cooking",
+  "rom": "Randa",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about hobbies"
+ },
+ {
+  "id": "a129",
+  "en": "Gardening",
+  "rom": "Bagano kam kora",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about hobbies"
+ },
+ {
+  "id": "a130",
+  "en": "Walking",
+  "rom": "Ata",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about hobbies"
+ },
+ {
+  "id": "a131",
+  "en": "Talking on the phone",
+  "rom": "Fon mata",
+  "for": "Adults",
+  "status": "app",
+  "note": "Talking about hobbies"
+ },
+ {
   "en": "How are you? (to a friend or child)",
   "rom": "Bála aso ni?",
   "for": "Both",
@@ -926,12 +2206,6 @@
   "status": "draft"
  },
  {
-  "en": "Mum",
-  "rom": "Amma",
-  "for": "Kids",
-  "status": "draft"
- },
- {
   "en": "Dad",
   "rom": "Abba / Baba",
   "for": "Kids",
@@ -1029,12 +2303,6 @@
   "for": "Both",
   "status": "draft",
   "note": "Some families say 'torkari'"
- },
- {
-  "en": "Chicken",
-  "rom": "Murgi",
-  "for": "Both",
-  "status": "draft"
  },
  {
   "en": "Egg",
