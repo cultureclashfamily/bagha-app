@@ -13,6 +13,7 @@ export default function TabsLayout() {
     }}>
       <Tabs.Screen name="index" options={{ title: 'Bagha', tabBarIcon: icon('🐯') }} />
       <Tabs.Screen name="path" options={{ title: 'Path', tabBarIcon: icon('🗺️') }} />
+      <Tabs.Screen name="ask" options={{ title: 'Ask', tabBarIcon: icon('💬') }} />
       <Tabs.Screen name="demo" options={{ title: 'Demo', tabBarIcon: icon('⏱️') }} />
     </Tabs>
   );

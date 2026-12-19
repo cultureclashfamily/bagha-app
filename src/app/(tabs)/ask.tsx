@@ -1,14 +1,13 @@
 // Ask Bagha: "What does X mean?" or "How do I say X?", typed or spoken with the keyboard's microphone.
-import { router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { ask, AskAnswer, AskError } from '../ask';
-import { hasAudio, playPhrase } from '../audio';
-import { BaghaVideo } from '../BaghaVideo';
-import { useApp } from '../state';
-import type { Pool } from '../store';
-import { C, F } from '../theme';
-import { Btn, Bubble, Card, IconBtn, Pill, Screen, T, s } from '../ui';
+import { ask, AskAnswer, AskError } from '../../ask';
+import { hasAudio, playPhrase } from '../../audio';
+import { BaghaVideo } from '../../BaghaVideo';
+import { useApp } from '../../state';
+import type { Pool } from '../../store';
+import { C, F } from '../../theme';
+import { Btn, Bubble, Card, Pill, Screen, T, s } from '../../ui';
 
 const EXAMPLES = ['What does kita khobor mean?', 'How do I say water?', 'How do I say I love you, mum and dad?'];
 const ERRORS: Record<AskError, string> = {
@@ -53,7 +52,7 @@ export default function Ask() {
 
   return (
     <Screen>
-      <View style={s.row}><IconBtn label="Back" glyph="‹" onPress={() => router.back()} /><T kind="h1" style={{ fontSize: 30 }}>Ask Bagha</T></View>
+      <T kind="h1" style={{ fontSize: 30 }}>Ask Bagha</T>
       {asked ? <T kind="mute" style={{ textAlign: 'center' }}>You asked: “{asked}”</T> : null}
       <BaghaVideo mood={pool} size={160} label="Bagha" />
       <Bubble text={bubble} />
