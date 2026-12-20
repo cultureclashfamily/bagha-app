@@ -21,6 +21,20 @@ jobs:
         name: Rebuild the phrase list from the app's lessons and the catalogue
         run: node server/build-bank.mjs
       - if: env.READY == 'true'
+        name: Make sure the account has its free workers.dev address (first deploy only)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/workers/subdomain"
+          have=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api" | jq -r '.result.subdomain // empty')
+          if [ -n "$have" ]; then echo "Address: $have.workers.dev"; exit 0; fi
+          for name in bagha baghaapp bagha-app cultureclash-bagha bagha-$(date +%s); do
+            ok=$(curl -s -X PUT -H "Authorization: Bearer $CF_TOKEN" -H 'Content-Type: application/json' --data "{\"subdomain\":\"$name\"}" "$api" | jq -r '.success')
+            if [ "$ok" = "true" ]; then echo "Registered: $name.workers.dev"; exit 0; fi
+          done
+          echo 'Could not register a workers.dev address'; exit 1
+      - if: env.READY == 'true'
         name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3
         with:
