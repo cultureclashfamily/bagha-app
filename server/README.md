@@ -1,5 +1,7 @@
 # Ask Bagha server
 
+<!-- Server switched on 20 Dec 2026, once the three GitHub secrets were added. -->
+
 A tiny Cloudflare Worker that answers Ask Bagha questions with Claude. The Claude key stays here, never in the app.
 
 - `bank.json` is every phrase Bagha may use, built from `src/content.ts` and `catalogue.json` by `build-bank.mjs`.
