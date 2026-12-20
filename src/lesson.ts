@@ -3,6 +3,18 @@ import { router } from 'expo-router';
 import { LESSONS, PH } from './content';
 import { lessonNo } from './store';
 import type { useApp, Step } from './state';
+import type { Learner } from './store';
+import type { Lesson } from './content';
+
+// Partner phrases follow the learner: men learn "My wife", women learn "This is my husband".
+// Only swaps between phrases already in the lessons; everyone else sees the lessons unchanged.
+const PARTNER: Record<string, Record<string, string>> = { man: { a89: 'a19' }, woman: { a19: 'a89' } };
+export function forLearner(lesson: Lesson, me: Learner): Lesson {
+  const swap = (me.gender && PARTNER[me.gender]) || {};
+  if (!Object.keys(swap).some(k => lesson.ids.includes(k) || (lesson.lines || []).some(l => l[1] === k))) return lesson;
+  const ids = [...new Set(lesson.ids.map(id => swap[id] || id))];
+  return { ...lesson, ids, lines: lesson.lines?.map(([who, id]) => [who, swap[id] || id] as typeof lesson.lines[number]) };
+}
 
 const shuffle = <T,>(a: T[]) => a.map(v => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
@@ -10,7 +22,7 @@ const shuffle = <T,>(a: T[]) => a.map(v => [Math.random(), v] as const).sort((x,
 // It counts as lesson 1. `handed` means a child is holding the phone (children's path).
 export function startTaster(app: ReturnType<typeof useApp>, handed: boolean) {
   const me = app.me; if (!me) return;
-  const lesson = LESSONS[me.track][0], ids = lesson.ids.slice(0, 3);
+  const lesson = forLearner(LESSONS[me.track][0], me), ids = lesson.ids.slice(0, 3);
   const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
   const others = (id: string) => shuffle(pool.filter(k => k !== id && PH[k].en !== PH[id].en)).slice(0, 2);
   const steps: Step[] = [];
@@ -23,7 +35,7 @@ export function startTaster(app: ReturnType<typeof useApp>, handed: boolean) {
 export function startLesson(app: ReturnType<typeof useApp>, idx?: number) {
   const me = app.me; if (!me) return;
   const practice = idx != null;
-  const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today), lesson = ls[n % ls.length];
+  const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today), lesson = forLearner(ls[n % ls.length], me);
   const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
   const others = (id: string, key: 'en' | 'rom') => shuffle(pool.filter(k => k !== id && PH[k][key] !== PH[id][key])).slice(0, 2);
   const steps: Step[] = [];

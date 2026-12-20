@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { Text, View } from 'react-native';
-import { startLesson } from '../lesson';
+import { forLearner, startLesson } from '../lesson';
 import { useApp } from '../state';
 import { cur, enOf, mood, nextLesson } from '../store';
 import { BaghaVideo } from '../BaghaVideo';
@@ -12,7 +12,7 @@ export default function Intro() {
   const app = useApp();
   const { me, all, today } = app;
   if (!me) return null;
-  const c = cur(me, today), les = nextLesson(me, today), sad = c.missed >= 2 || c.happy < 45;
+  const c = cur(me, today), les = forLearner(nextLesson(me, today), me), sad = c.missed >= 2 || c.happy < 45;
   const chat = les.kind === 'chat';
   const ids = chat ? [...new Set((les.lines || []).filter(l => l[0] === 'you').map(l => l[1]))] : les.ids;
   return (
