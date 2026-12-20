@@ -14,7 +14,7 @@ export type Learner = {
   // from onboarding
   gender?: Gender; why?: string[]; level?: string; goal?: string; remind?: string;
 };
-export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean };
+export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean; asks?: { day: number; n: number } };
 
 const KEY = 'bagha-v1';
 export const realDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
@@ -24,7 +24,7 @@ export async function load(): Promise<AppState> {
     const raw = await AsyncStorage.getItem(KEY);
     if (raw) {
       const v = JSON.parse(raw);
-      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles, pwSeen: !!v.pwSeen };
+      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles, pwSeen: !!v.pwSeen, asks: v.asks };
     }
   } catch {}
   return { offset: 0, active: null, profiles: [] };

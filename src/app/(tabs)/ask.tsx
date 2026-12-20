@@ -1,7 +1,7 @@
 // Ask Bagha: "What does X mean?" or "How do I say X?", typed or spoken with the keyboard's microphone.
 import { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
-import { ask, AskAnswer, AskError } from '../../ask';
+import { ask, AskAnswer, AskError, FREE_ASKS_PER_DAY } from '../../ask';
 import { hasAudio, playPhrase } from '../../audio';
 import { BaghaVideo } from '../../BaghaVideo';
 import { useApp } from '../../state';
@@ -22,7 +22,7 @@ const BADGE: Record<string, { t: string; bg: string; color: string } | undefined
 };
 
 export default function Ask() {
-  const { me } = useApp();
+  const { me, all, today, updateMe } = useApp();
   const [q, setQ] = useState('');
   const [asked, setAsked] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,19 +30,23 @@ export default function Ask() {
   const [err, setErr] = useState<AskError | null>(null);
   if (!me) return null;
   const named = (t: string) => (me.name ? t.replace(/\s*…/g, ' ' + me.name) : t);
+  // Free daily allowance, shared by everyone on this phone.
+  const used = all.asks && all.asks.day === today ? all.asks.n : 0;
+  const left = Math.max(0, FREE_ASKS_PER_DAY - used);
 
   async function go(text: string) {
     const question = text.trim();
-    if (!question || busy) return;
+    if (!question || busy || !left) return;
     setAsked(question); setBusy(true); setErr(null); setRes(null);
     const r = await ask(question, me!.track);
     setBusy(false);
-    if ('error' in r) setErr(r.error); else { setRes(r); setQ(''); }
+    if ('error' in r) setErr(r.error); else { setRes(r); setQ(''); updateMe(me!, { asks: { day: today, n: used + 1 } }); }
   }
 
   const known = res && res.status !== 'unknown' && res.rom;
   const pool: Pool = busy ? 'talk' : !res ? 'happy' : !known ? 'sad' : res.status === 'guess' ? 'waiting' : 'talk';
   const bubble = busy ? 'Hmm, let me think…'
+    : !left && !res ? `That’s your ${FREE_ASKS_PER_DAY} questions for today! Ask me more tomorrow.`
     : err ? ERRORS[err]
     : !res ? 'Ask me what a word means, or how to say something!'
     : !known ? (res.intent === 'other' ? 'I only know about Sylheti words!' : 'I don’t know that one yet! Try asking another way.')
@@ -72,8 +76,9 @@ export default function Ask() {
           placeholder="What does kita khobor mean?" placeholderTextColor={C.mute} accessibilityLabel="Your question"
           style={{ flex: 1, fontFamily: F.bold, fontSize: 17, color: C.ink, paddingVertical: 8, paddingLeft: 6 }}
         />
-        <Btn small title="Ask" disabled={!q.trim() || busy} onPress={() => go(q)} />
+        <Btn small title="Ask" disabled={!q.trim() || busy || !left} onPress={() => go(q)} />
       </Card>
+      <T kind="bold" style={{ textAlign: 'center', fontSize: 13, color: left ? C.mute : C.orange }}>{left ? `${left} of ${FREE_ASKS_PER_DAY} free questions left today` : 'No questions left today. More tomorrow!'}</T>
       <T kind="mute" style={{ textAlign: 'center', fontSize: 13 }}>🎤 To ask out loud, tap the microphone on your keyboard</T>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
         {EXAMPLES.map(x => (

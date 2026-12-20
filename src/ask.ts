@@ -2,7 +2,8 @@
 // ASK_URL is filled in once the server is deployed (see server/README.md).
 import type { Track } from './store';
 
-export const ASK_URL: string = '';
+export const ASK_URL: string = 'https://bagha-ask.cultureclashfamily.workers.dev';
+export const FREE_ASKS_PER_DAY = 5;
 
 export type AskStatus = 'checked' | 'app' | 'draft' | 'guess' | 'unknown';
 export type AskAnswer = { intent: 'mean' | 'say' | 'other'; status: AskStatus; id: string | null; rom: string; en: string; note: string };
