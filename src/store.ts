@@ -4,14 +4,17 @@ import { LESSONS, Lesson, PH } from './content';
 import type { ImgName } from './images';
 
 export type Track = 'kids' | 'adults';
+export type Gender = 'man' | 'woman' | 'boy' | 'girl';
 export type Score = { d: number; t: string; sc: number; of: number; bonus: boolean };
 export type Learner = {
   id: string; name: string; age: string; track: Track;
   startDay: number; lastDone: number | null; streak: number; best: number;
   happy: number; shields: number; done: number[]; scores: Score[];
   lessons: Record<Track, number>; lastScore?: number; lastQs?: number;
+  // from onboarding
+  gender?: Gender; why?: string[]; level?: string; goal?: string; remind?: string;
 };
-export type AppState = { offset: number; active: string | null; profiles: Learner[] };
+export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean };
 
 const KEY = 'bagha-v1';
 export const realDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
@@ -21,7 +24,7 @@ export async function load(): Promise<AppState> {
     const raw = await AsyncStorage.getItem(KEY);
     if (raw) {
       const v = JSON.parse(raw);
-      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles };
+      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles, pwSeen: !!v.pwSeen };
     }
   } catch {}
   return { offset: 0, active: null, profiles: [] };

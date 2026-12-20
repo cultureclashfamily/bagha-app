@@ -1,0 +1,118 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { Alert, Image, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { LESSONS } from '../content';
+import { Hero } from '../Hero';
+import { IMAGES } from '../images';
+import { PCOL } from '../onboarding';
+import { useApp } from '../state';
+import type { Gender } from '../store';
+import { C, F } from '../theme';
+import { Btn, IconBtn, T, s } from '../ui';
+
+type PlanId = 'year' | 'month';
+const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Math.random() * 5) });
+
+// The paywall at the end of onboarding, while Bagha is celebrating lesson 1.
+// Real payments come with RevenueCat; until then the buttons explain that.
+export default function Paywall() {
+  const { me, result } = useApp();
+  const { gate: gateParam } = useLocalSearchParams<{ gate?: string }>();
+  const [plan, setPlan] = useState<PlanId>('year');
+  const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(gateParam === 'entry' ? { ...sum(), entry: true } : null);
+  const [ans, setAns] = useState('');
+  const short = useWindowDimensions().height < 760; // small phones: skip the lesson strip so Bagha's face shows
+  if (!me) return null;
+  const ls = LESSONS[me.track], yr = plan === 'year';
+  const home = () => router.replace('/(tabs)');
+  const happier = result ? Math.max(0, result.after - result.before) : 12;
+
+  const gateOk = () => {
+    if (!gate) return;
+    if (Number(ans) !== gate.a * gate.b) { Alert.alert('Not quite', 'Ask a grown-up to help.'); return; }
+    const entry = gate.entry; setGate(null); setAns('');
+    if (!entry) Alert.alert('Coming soon', 'Subscriptions aren’t switched on yet. Everything is free while we test.', [{ text: 'OK', onPress: home }]);
+  };
+  const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
+    const on = plan === id;
+    return (
+      <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => setPlan(id)}
+        style={{ flex: 1, backgroundColor: on ? C.mint : '#fff', borderWidth: 3, borderColor: on ? C.green : C.line, borderRadius: 20, padding: 12, gap: 1 }}>
+        {badge && <View style={{ position: 'absolute', top: -11, right: 8, backgroundColor: C.orange, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
+          <Text style={{ color: '#fff', fontFamily: F.black, fontSize: 11, letterSpacing: 0.5 }}>{badge}</Text></View>}
+        <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink }}>{price}</Text>
+        <Text style={{ fontFamily: F.black, fontSize: 16, color: C.ink }}>{title}</Text>
+        <Text style={{ fontFamily: F.body, fontSize: 12.5, color: C.mute, lineHeight: 16 }}>{sub}</Text>
+      </Pressable>
+    );
+  };
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['bottom', 'left', 'right']}>
+      <Hero clip="adventure" label="Bagha waving in front of a sunny valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
+      <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
+        <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>
+      </SafeAreaView>
+      <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
+        <View style={s.center}>
+          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>LESSON 1 DONE · BAGHA IS {happier}% HAPPIER</T>
+          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>Join Bagha on a Sylheti adventure!</T>
+        </View>
+        {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
+          {ls.slice(0, 6).map((l, i) => (
+            <View key={i} style={{ width: 80, alignItems: 'center', gap: 4 }}>
+              <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#fff',
+                backgroundColor: i === 0 ? C.green : i === 1 ? C.yellow : '#E9EEEA', opacity: i > 1 ? 0.8 : 1 }}>
+                {i === 0 ? <Text style={{ color: '#fff', fontFamily: F.black, fontSize: 18 }}>✓</Text>
+                  : i === 1 ? <Image source={IMAGES.face} style={{ width: 30, height: 30 }} /> : <Text style={{ fontSize: 15 }}>🔒</Text>}
+              </View>
+              {!short && <Text numberOfLines={2} style={{ fontFamily: F.bold, fontSize: 11.5, lineHeight: 14, textAlign: 'center', color: i === 1 ? C.ink : C.mute }}>{l.t}</Text>}
+            </View>
+          ))}
+        </ScrollView>}
+        <T kind="mute" style={{ fontSize: 13, textAlign: 'center' }}>
+          {ls.length} lessons on {me.track === 'kids' ? `${me.name}’s` : 'your'} path, <Text style={{ color: C.green, fontFamily: F.black }}>plus new ones every week</Text>.
+        </T>
+        <View style={[s.row, { justifyContent: 'center', gap: 10 }]}>
+          <View style={{ flexDirection: 'row' }}>
+            {(['self', 'woman', 'man', 'girl', 'boy', 'woman'] as const).map((g, i) => (
+              <View key={i} style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 3, borderColor: '#fff', marginLeft: i ? -8 : 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
+                backgroundColor: g === 'self' ? PCOL[me.gender || 'boy'] : PCOL[g as Gender] }}>
+                {g === 'self' ? <Image source={IMAGES.face} style={{ width: 26, height: 26 }} /> : <Text style={{ fontFamily: F.black, color: C.mute }}>+</Text>}
+              </View>
+            ))}
+          </View>
+          <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
+          {planCard('year', 'Yearly', '£39.99', '7 days free, then £3.33 a month', 'BEST VALUE')}
+          {planCard('month', 'Monthly', '£5.99', 'No free trial')}
+        </View>
+      </View>
+      <View style={[s.footer, { gap: 8 }]}>
+        <Btn kind="yellow" title={yr ? 'Start 7-day free trial' : 'Subscribe for £5.99 a month'} style={{ minHeight: 60 }} onPress={() => setGate({ ...sum(), entry: false })} />
+        <T kind="mute" style={{ fontSize: 12, textAlign: 'center', lineHeight: 16 }}>
+          {yr ? 'Free for 7 days, then £39.99 a year.' : '£5.99 a month.'} Renews automatically until you cancel. Cancel any time in your phone’s subscription settings.
+        </T>
+        <View style={[s.row, { justifyContent: 'center', gap: 18 }]}>
+          {[['Restore purchases', 'No subscription found on this account.'], ['Terms', 'Terms page goes here.'], ['Privacy', 'Privacy policy goes here.']].map(([t, m]) => (
+            <Pressable key={t} accessibilityRole="link" onPress={() => Alert.alert(t, m)}><Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute, textDecorationLine: 'underline' }}>{t}</Text></Pressable>
+          ))}
+        </View>
+      </View>
+      <Modal visible={!!gate} transparent animationType="fade" onRequestClose={() => { if (gate?.entry) router.back(); else setGate(null); }}>
+        <View style={{ flex: 1, backgroundColor: 'rgba(20,40,30,.55)', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+          <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 20, gap: 12, width: '100%', maxWidth: 360 }}>
+            <T kind="label" style={{ color: C.green }}>GROWN-UPS ONLY</T>
+            <T kind="h2" style={{ fontSize: 26 }}>What is {gate?.a} × {gate?.b}?</T>
+            <T kind="mute" style={{ fontSize: 14 }}>{gate?.entry ? 'A quick check that you’re a grown-up before we talk about plans.' : 'So children can’t start a subscription by themselves.'}</T>
+            <TextInput value={ans} onChangeText={setAns} keyboardType="number-pad" autoFocus accessibilityLabel="Answer" onSubmitEditing={gateOk}
+              style={{ fontFamily: F.head, fontSize: 24, textAlign: 'center', padding: 12, borderRadius: 16, borderWidth: 3, borderColor: C.line, color: C.ink }} />
+            <Btn kind="yellow" title="Continue" onPress={gateOk} />
+            <Btn kind="ghost" title="Cancel" onPress={() => { setAns(''); if (gate?.entry) { setGate(null); router.back(); } else setGate(null); }} />
+          </View>
+        </View>
+      </Modal>
+    </SafeAreaView>
+  );
+}

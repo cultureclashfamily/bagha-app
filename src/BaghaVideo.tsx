@@ -5,7 +5,7 @@ import type { Pool } from './store';
 import { Pet, s } from './ui';
 import { pick } from './store';
 
-const CLIPS = {
+export const CLIPS = {
   happy: require('../assets/vid/happy.mp4'),
   sad: require('../assets/vid/sad.mp4'),
   crying: require('../assets/vid/crying.mp4'),
@@ -13,8 +13,10 @@ const CLIPS = {
   sleeping: require('../assets/vid/sleeping.mp4'),
   celebrate: require('../assets/vid/celebrate.mp4'),
   talking: require('../assets/vid/talking.mp4'),
+  cheer: require('../assets/vid/cheer.mp4'),
+  adventure: require('../assets/vid/adventure.mp4'),
 };
-type ClipName = keyof typeof CLIPS;
+export type ClipName = keyof typeof CLIPS;
 const BY_MOOD: Partial<Record<Pool, ClipName>> = {
   happy: 'happy', ready: 'happy', waiting: 'happy', sad: 'sad', tears: 'crying',
   back: 'welcome', sleepy: 'sleeping', cheer: 'celebrate', talk: 'talking',

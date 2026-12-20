@@ -63,8 +63,14 @@ export default function Lesson() {
   const next = () => {
     if (!last) { setI(i + 1); setTaps(0); setPick(null); return; }
     const { learner, result } = complete(me, today, session.lesson.t, score, session.qs, session.practice);
-    app.updateMe(learner);
     app.setResult({ ...result, score, qs: session.qs, title: session.lesson.t });
+    if (session.taster && !app.all.pwSeen) {
+      // Onboarding taster: a child hands the phone back first; then the paywall while Bagha celebrates.
+      app.updateMe(learner, { pwSeen: true });
+      router.replace(session.handed ? '/handback' : '/paywall');
+      return;
+    }
+    app.updateMe(learner);
     router.replace('/done');
   };
   const choose = (o: string) => { if (pickd) return; setPick(o); if (o === st.id) setScore(score + 1); };

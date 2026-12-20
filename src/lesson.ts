@@ -6,6 +6,20 @@ import type { useApp, Step } from './state';
 
 const shuffle = <T,>(a: T[]) => a.map(v => [Math.random(), v] as const).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 
+// Taster lesson at the end of onboarding: the first three phrases of the path, said aloud, then a quick quiz.
+// It counts as lesson 1. `handed` means a child is holding the phone (children's path).
+export function startTaster(app: ReturnType<typeof useApp>, handed: boolean) {
+  const me = app.me; if (!me) return;
+  const lesson = LESSONS[me.track][0], ids = lesson.ids.slice(0, 3);
+  const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
+  const others = (id: string) => shuffle(pool.filter(k => k !== id && PH[k].en !== PH[id].en)).slice(0, 2);
+  const steps: Step[] = [];
+  ids.forEach(id => steps.push({ k: 'listen', id }, { k: 'say', id }));
+  shuffle(ids).forEach(id => steps.push({ k: 'match', id, opts: shuffle([id, ...others(id)]) }));
+  app.setSession({ lesson: { ...lesson, ids }, steps, practice: false, qs: ids.length, taster: true, handed });
+  router.push('/lesson');
+}
+
 export function startLesson(app: ReturnType<typeof useApp>, idx?: number) {
   const me = app.me; if (!me) return;
   const practice = idx != null;
