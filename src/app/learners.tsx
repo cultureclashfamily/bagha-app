@@ -14,6 +14,7 @@ export default function Learners() {
       : <T kind="mute" style={{ textAlign: 'center' }}>That’s the most for one plan: you and 5 family members.</T>}>
       <View style={s.row}><IconBtn label="Back" glyph="‹" onPress={() => router.back()} /><T kind="h1" style={{ fontSize: 30 }}>Who’s learning?</T></View>
       <T kind="mute">Each learner has their own Bagha, streak and lessons.</T>
+      <Btn kind="ghost" title="📱 Family phones" onPress={() => router.push('/family')} />
       {all.profiles.map(p => {
         const c = cur(p, today), m = mood(c, p);
         return (

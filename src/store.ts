@@ -13,8 +13,9 @@ export type Learner = {
   lessons: Record<Track, number>; lastScore?: number; lastQs?: number;
   // from onboarding
   gender?: Gender; why?: string[]; level?: string; goal?: string; remind?: string;
+  upd?: number; // when this learner last changed (for syncing between phones)
 };
-export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean; asks?: { day: number; n: number } };
+export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean; asks?: { day: number; n: number }; fam?: string };
 
 const KEY = 'bagha-v1';
 export const realDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
@@ -24,7 +25,7 @@ export async function load(): Promise<AppState> {
     const raw = await AsyncStorage.getItem(KEY);
     if (raw) {
       const v = JSON.parse(raw);
-      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles, pwSeen: !!v.pwSeen, asks: v.asks };
+      if (v && Array.isArray(v.profiles)) return { offset: v.offset || 0, active: v.active || null, profiles: v.profiles, pwSeen: !!v.pwSeen, asks: v.asks, fam: v.fam };
     }
   } catch {}
   return { offset: 0, active: null, profiles: [] };
