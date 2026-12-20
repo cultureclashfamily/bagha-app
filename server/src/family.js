@@ -7,6 +7,7 @@ const ID_RE = /^[A-Za-z0-9_-]{24,40}$/;
 const CODE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, easy to read out
 const MAX_BYTES = 300_000;
 const MAX_LEARNERS = 6;
+const KEEP = { expirationTtl: 2 * 365 * 24 * 3600 }; // deleted after 2 years without a lesson (see the privacy policy)
 
 const rand = (n, abc) => {
   const b = crypto.getRandomValues(new Uint8Array(n));
@@ -45,7 +46,7 @@ export async function familyRoute(request, url, env, reply) {
   if (p === '/family/new') {
     const id = newId();
     const profiles = mergeLearners([], body.profiles);
-    await env.FAM.put('fam:' + id, JSON.stringify({ profiles, at: Date.now() }));
+    await env.FAM.put('fam:' + id, JSON.stringify({ profiles, at: Date.now() }), KEEP);
     return reply({ fam: id, profiles });
   }
 
@@ -76,7 +77,7 @@ export async function familyRoute(request, url, env, reply) {
   // Sync: merge this phone's learners in and send back the whole family. Only writes when something changed.
   const profiles = mergeLearners(fam.profiles, body.profiles);
   if (JSON.stringify(profiles) !== JSON.stringify(fam.profiles)) {
-    await env.FAM.put('fam:' + id, JSON.stringify({ profiles, at: Date.now() }));
+    await env.FAM.put('fam:' + id, JSON.stringify({ profiles, at: Date.now() }), KEEP);
   }
   return reply({ profiles });
 }
