@@ -2,6 +2,7 @@
 // The Claude API key lives only here, as a secret (ANTHROPIC_API_KEY). The app never sees it.
 // Bagha answers from the family's phrase list first, and says clearly when an answer is only a guess.
 import BANK from '../bank.json';
+import { familyRoute } from './family.js';
 
 const MODEL = 'claude-haiku-5-5';
 const MAX_QUESTION = 200;
@@ -80,7 +81,9 @@ export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(request.url);
-    if (request.method === 'GET' && url.pathname === '/') return reply({ ok: true, phrases: BANK.length });
+    if (request.method === 'GET' && url.pathname === '/') return reply({ ok: true, phrases: BANK.length, family: !!env.FAM });
+    const fam = await familyRoute(request, url, env, reply);
+    if (fam) return fam;
     if (request.method !== 'POST' || url.pathname !== '/ask') return reply({ error: 'not_found' }, 404);
     if (!env.ANTHROPIC_API_KEY) return reply({ error: 'not_set_up' }, 503);
 

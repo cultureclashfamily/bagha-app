@@ -4,3 +4,7 @@ name = "bagha-ask"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+# Family save (KV). The workflow fills in the namespace id on deploy.
+[[kv_namespaces]]
+binding = "FAM"
+id = "__FAM_KV_ID__"
