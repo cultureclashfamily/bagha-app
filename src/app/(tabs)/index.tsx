@@ -26,7 +26,7 @@ export default function Home() {
   return (
     <Screen>
       <View style={s.between}>
-        <View><T kind="h2">Hi {me.name}</T><T kind="mute" style={{ fontSize: 13 }}>{dayName(today)}{all.offset ? ' (test)' : ''}</T></View>
+        <Pressable onLongPress={() => router.push('/demo')} delayLongPress={1200} accessibilityHint="Tester tools"><T kind="h2">Hi {me.name}</T><T kind="mute" style={{ fontSize: 13 }}>{dayName(today)}{all.offset ? ' (test)' : ''}</T></Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Switch learner" onPress={() => router.push('/learners')} style={[s.row, { backgroundColor: '#fff', borderRadius: 999, padding: 4, paddingRight: 12, gap: 0 }]}>
           {all.profiles.slice(0, 3).map((p, i) => <View key={p.id} style={{ marginLeft: i ? -10 : 0, borderWidth: 2, borderColor: '#fff', borderRadius: 20 }}><Avatar p={p} all={all.profiles} size={30} /></View>)}
           <Text style={{ fontFamily: F.black, marginLeft: 6, color: C.ink }}>Switch</Text>

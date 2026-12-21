@@ -15,7 +15,8 @@ export default function TabsLayout() {
       <Tabs.Screen name="path" options={{ title: 'Path', tabBarIcon: icon('🗺️') }} />
       <Tabs.Screen name="league" options={{ title: 'League', tabBarIcon: icon('🏆') }} />
       <Tabs.Screen name="ask" options={{ title: 'Ask', tabBarIcon: icon('💬') }} />
-      <Tabs.Screen name="demo" options={{ title: 'Demo', tabBarIcon: icon('⏱️') }} />
+      {/* Tester tools: hidden from the tab bar. Press and hold "Hi …" on the home screen to open them. */}
+      <Tabs.Screen name="demo" options={{ href: null, title: 'Demo' }} />
     </Tabs>
   );
 }
