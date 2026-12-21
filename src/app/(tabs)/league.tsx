@@ -25,7 +25,7 @@ export default function League() {
         return (
           <View key={p.id} style={[s.row, { gap: 10, backgroundColor: mine ? C.mint : '#fff', borderRadius: 20, padding: 12, borderWidth: 3, borderColor: mine ? C.green : '#fff' }]}>
             <T kind="h3" style={{ width: 22, textAlign: 'center' }}>{i + 1}</T>
-            <Image source={IMAGES[m.img === 'talk' ? 'talk' : m.img]} style={{ width: 48, height: 48 }} accessibilityLabel={`${p.name}’s Bagha: ${m.t}`} />
+            <Image resizeMode="contain" source={IMAGES[m.img === 'talk' ? 'talk' : m.img]} style={{ width: 48, height: 48 }} accessibilityLabel={`${p.name}’s Bagha: ${m.t}`} />
             <View style={{ flex: 1, gap: 3 }}>
               <T kind="bold" style={{ fontSize: 17 }}>{p.name}{mine ? ' (you)' : ''}</T>
               <T kind="mute" style={{ fontSize: 12 }}>{c.streak ? `${c.streak}-day streak` : c.missed >= 2 ? `Missed ${c.missed} days · Bagha’s sad` : 'No streak yet'} · {c.happy}% happy</T>

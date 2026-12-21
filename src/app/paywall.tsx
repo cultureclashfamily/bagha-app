@@ -64,7 +64,7 @@ export default function Paywall() {
               <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: '#fff',
                 backgroundColor: i === 0 ? C.green : i === 1 ? C.yellow : '#E9EEEA', opacity: i > 1 ? 0.8 : 1 }}>
                 {i === 0 ? <Text style={{ color: '#fff', fontFamily: F.black, fontSize: 18 }}>✓</Text>
-                  : i === 1 ? <Image source={IMAGES.face} style={{ width: 30, height: 30 }} /> : <Text style={{ fontSize: 15 }}>🔒</Text>}
+                  : i === 1 ? <Image resizeMode="contain" source={IMAGES.face} style={{ width: 30, height: 30 }} /> : <Text style={{ fontSize: 15 }}>🔒</Text>}
               </View>
               {!short && <Text numberOfLines={2} style={{ fontFamily: F.bold, fontSize: 11.5, lineHeight: 14, textAlign: 'center', color: i === 1 ? C.ink : C.mute }}>{l.t}</Text>}
             </View>
@@ -78,7 +78,7 @@ export default function Paywall() {
             {(['self', 'woman', 'man', 'girl', 'boy', 'woman'] as const).map((g, i) => (
               <View key={i} style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 3, borderColor: '#fff', marginLeft: i ? -8 : 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
                 backgroundColor: g === 'self' ? PCOL[me.gender || 'boy'] : PCOL[g as Gender] }}>
-                {g === 'self' ? <Image source={IMAGES.face} style={{ width: 26, height: 26 }} /> : <Text style={{ fontFamily: F.black, color: C.mute }}>+</Text>}
+                {g === 'self' ? <Image resizeMode="contain" source={IMAGES.face} style={{ width: 26, height: 26 }} /> : <Text style={{ fontFamily: F.black, color: C.mute }}>+</Text>}
               </View>
             ))}
           </View>

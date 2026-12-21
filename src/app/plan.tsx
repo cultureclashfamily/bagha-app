@@ -41,7 +41,7 @@ export default function Plan() {
       <T kind="label">{kids ? `${name.toUpperCase()}’S REMINDER` : 'YOUR REMINDER'} · {(me.remind || '').toUpperCase()}</T>
       <View style={[s.row, { gap: 10, backgroundColor: 'rgba(255,255,255,.95)', borderRadius: 20, padding: short ? 9 : 12, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 3 }, elevation: 2 }]}>
         <View style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: C.yellow, alignItems: 'center', justifyContent: 'center' }}>
-          <Image source={IMAGES.face} style={{ width: 34, height: 34 }} />
+          <Image resizeMode="contain" source={IMAGES.face} style={{ width: 34, height: 34 }} />
         </View>
         <View style={{ flex: 1, gap: 1 }}>
           <View style={s.between}><T kind="label">BAGHA</T><T kind="label">now</T></View>
@@ -55,7 +55,7 @@ export default function Plan() {
           <View key={n} style={[s.row, { gap: 9, padding: short ? 3 : 6, borderRadius: 14, backgroundColor: mine ? C.mint : 'transparent' }]}>
             <Text style={{ fontFamily: F.black, width: 14, color: C.mute }}>{i + 1}</Text>
             <View style={{ width: short ? 32 : 38, height: short ? 32 : 38, borderRadius: 19, backgroundColor: PCOL[g], alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-              <Image source={IMAGES[img]} style={{ width: short ? 28 : 34, height: short ? 28 : 34 }} />
+              <Image resizeMode="contain" source={IMAGES[img]} style={{ width: short ? 28 : 34, height: short ? 28 : 34 }} />
             </View>
             <View style={{ flex: 1 }}><T kind="bold" style={{ fontSize: 15 }}>{n}</T><T kind="mute" style={{ fontSize: 12 }}>{sub}</T></View>
             <T kind="bold" style={{ color: C.green }}>{xp} XP</T>

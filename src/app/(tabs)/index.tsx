@@ -45,7 +45,7 @@ export default function Home() {
               <T kind="bold" style={{ fontSize: 14, color: '#3B2314' }}>{me.lastScore != null ? `Last time: ${me.lastScore} of ${me.lastQs || 4} right` : 'A quick replay of today’s words'}</T>
               <Pill title="+5% happiness for Bagha" bg={C.green} color="#fff" />
             </View>
-            <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image source={IMAGES[pick('cheer', 7)]} style={{ width: 88, height: 88 }} /></View>
+            <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES[pick('cheer', 7)]} style={{ width: 88, height: 88 }} /></View>
           </View>
           <Btn title="Play bonus round" onPress={() => router.push('/intro')} />
         </>
@@ -58,7 +58,7 @@ export default function Home() {
               <T kind="bold" style={{ fontSize: 14, color: '#E3F4EC' }}>{next.ids.length} phrases · 3 minutes</T>
               <Pill title={`+${sad ? 15 : 12}% happiness for Bagha`} bg={C.yellow} color="#3B2314" />
             </View>
-            <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image source={IMAGES[pick('talk', 3)]} style={{ width: 88, height: 88 }} /></View>
+            <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES[pick('talk', 3)]} style={{ width: 88, height: 88 }} /></View>
           </View>
           <Btn kind="yellow" title={sad ? 'Cheer him up' : 'Start lesson'} onPress={() => router.push('/intro')} />
         </>

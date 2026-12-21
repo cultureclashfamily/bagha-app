@@ -18,7 +18,7 @@ export default function Path() {
   return (
     <Screen>
       <Card style={[s.row, { gap: 14 }]}>
-        <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Image source={IMAGES[doneN ? 'happy' : 'ready']} style={{ width: 74, height: 74 }} /></View>
+        <View style={{ width: 84, height: 84, borderRadius: 42, backgroundColor: C.mint, alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES[doneN ? 'happy' : 'ready']} style={{ width: 74, height: 74 }} /></View>
         <View style={{ flex: 1, gap: 4 }}>
           <T kind="label">YOUR PATH</T><T kind="h2">{pctAll}% complete</T>
           <Bar pct={pctAll} h={8} />

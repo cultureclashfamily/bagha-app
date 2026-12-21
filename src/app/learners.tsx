@@ -26,7 +26,7 @@ export default function Learners() {
               <T kind="mute" style={{ fontSize: 13 }}>{p.track === 'kids' ? 'Child' : 'Grown-up'}{p.age ? ` · ${p.age}` : ''} · {c.streak}-day streak</T>
               <Bar pct={c.happy} color={moodColor(c.happy)} h={6} />
             </View>
-            <Image source={IMAGES[m.img === 'talk' ? 'talk' : m.img]} style={{ width: 54, height: 54 }} accessibilityLabel={`${p.name}’s Bagha: ${m.t}`} />
+            <Image resizeMode="contain" source={IMAGES[m.img === 'talk' ? 'talk' : m.img]} style={{ width: 54, height: 54 }} accessibilityLabel={`${p.name}’s Bagha: ${m.t}`} />
           </Pressable>
         );
       })}

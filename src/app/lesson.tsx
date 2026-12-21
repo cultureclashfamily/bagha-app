@@ -14,7 +14,7 @@ function HearBtn({ id, label = 'Play', slow, ghost }: { id: string; label?: stri
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`${label}: hear Bagha say it`} onPress={() => playPhrase(id, slow)}
       style={({ pressed }) => [s.row, { flex: 1, justifyContent: 'center', minHeight: 54, borderRadius: 18, backgroundColor: ghost ? '#fff' : C.green, borderWidth: ghost ? 3 : 0, borderColor: C.green, opacity: pressed ? 0.85 : 1 }]}>
-      <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image source={IMAGES.face} style={{ width: 29, height: 29 }} /></View>
+      <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES.face} style={{ width: 29, height: 29 }} /></View>
       <Text style={{ fontFamily: F.black, fontSize: 17, color: ghost ? C.green : '#fff' }}>🔊 {label}</Text>
     </Pressable>
   );
@@ -95,7 +95,7 @@ export default function Lesson() {
         {top}
         <T kind="label" style={{ color: C.green }}>LISTEN</T>
         <Card style={s.center}>
-          <Image source={IMAGES[pick('talk', i)]} style={{ width: 140, height: 140 }} />
+          <Image resizeMode="contain" source={IMAGES[pick('talk', i)]} style={{ width: 140, height: 140 }} />
           <T kind="rom">{sayOf(st.id, name)}</T>
           <T kind="bold" style={{ fontSize: 18, textAlign: 'center' }}>{enOf(st.id, name)}</T>
           <T kind="mute" style={{ fontSize: 14 }}>{p.when}</T>
