@@ -20,8 +20,8 @@ export default function Streak() {
     <Screen>
       <View style={s.row}><IconBtn label="Back" glyph="‹" onPress={() => router.back()} /><T kind="h1" style={{ fontSize: 30 }}>Streak & scores</T></View>
       <Card style={{ backgroundColor: C.rust }}>
-        <Text style={{ fontFamily: F.head, fontSize: 48, color: '#fff' }}>{c.streak} days</Text>
-        <T kind="bold" style={{ color: '#fff' }}>Your best: {me.best} days</T>
+        <Text style={{ fontFamily: F.head, fontSize: 48, color: '#fff' }}>{c.streak} day{c.streak === 1 ? '' : 's'}</Text>
+        <T kind="bold" style={{ color: '#fff' }}>Your best: {me.best} day{me.best === 1 ? '' : 's'}</T>
       </Card>
       <Card style={{ gap: 8 }}>
         <T kind="label">LAST 4 WEEKS</T>
