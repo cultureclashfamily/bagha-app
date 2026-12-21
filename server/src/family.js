@@ -34,6 +34,15 @@ async function getFam(env, id) {
 // Returns a Response, or null if the path isn't a family route.
 export async function familyRoute(request, url, env, reply) {
   const p = url.pathname;
+  if (p === '/report') {
+    // Someone flagged an Ask Bagha answer as wrong or not OK for children. Kept for a year for the family to review.
+    if (!env.FAM || request.method !== 'POST') return reply({ error: 'not_found' }, 404);
+    let b = {};
+    try { b = JSON.parse((await request.text()).slice(0, 4000)); } catch { return reply({ error: 'bad_request' }, 400); }
+    const keep = { q: String(b.q || '').slice(0, 300), why: String(b.why || '').slice(0, 20), rom: String(b.rom || '').slice(0, 200), en: String(b.en || '').slice(0, 200), note: String(b.note || '').slice(0, 400), status: String(b.status || '').slice(0, 20), at: new Date().toISOString() };
+    await env.FAM.put('report:' + Date.now() + ':' + rand(4, CODE_ABC), JSON.stringify(keep), { expirationTtl: 365 * 24 * 3600 });
+    return reply({ ok: true });
+  }
   if (!p.startsWith('/family') && p !== '/join') return null;
   if (!env.FAM) return reply({ error: 'not_set_up' }, 503);
   if (request.method !== 'POST') return reply({ error: 'not_found' }, 404);

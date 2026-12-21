@@ -1,7 +1,7 @@
 // Ask Bagha: "What does X mean?" or "How do I say X?", typed or spoken with the keyboard's microphone.
 import { useState } from 'react';
-import { Pressable, Text, TextInput, View } from 'react-native';
-import { ask, AskAnswer, AskError, FREE_ASKS_PER_DAY } from '../../ask';
+import { Alert, Pressable, Text, TextInput, View } from 'react-native';
+import { ask, AskAnswer, AskError, FREE_ASKS_PER_DAY, reportAnswer } from '../../ask';
 import { hasAudio, playPhrase } from '../../audio';
 import { BaghaVideo } from '../../BaghaVideo';
 import { useApp } from '../../state';
@@ -27,6 +27,7 @@ export default function Ask() {
   const [asked, setAsked] = useState('');
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<AskAnswer | null>(null);
+  const [reported, setReported] = useState(false);
   const [err, setErr] = useState<AskError | null>(null);
   if (!me) return null;
   const named = (t: string) => (me.name ? t.replace(/\s*…/g, ' ' + me.name) : t);
@@ -37,7 +38,7 @@ export default function Ask() {
   async function go(text: string) {
     const question = text.trim();
     if (!question || busy || !left) return;
-    setAsked(question); setBusy(true); setErr(null); setRes(null);
+    setAsked(question); setBusy(true); setErr(null); setRes(null); setReported(false);
     const r = await ask(question, me!.track);
     setBusy(false);
     if ('error' in r) setErr(r.error); else { setRes(r); setQ(''); updateMe(me!, { asks: { day: today, n: used + 1 } }); }
@@ -69,6 +70,16 @@ export default function Ask() {
           <Btn kind="ghost" title="🐢 Hear it slowly" onPress={() => playPhrase(res.id!, true)} />
         </View>
       ) : res && known ? <T kind="mute" style={{ textAlign: 'center', fontSize: 13 }}>No recording of this one yet</T> : null}
+      {res && known ? (
+        reported ? <T kind="mute" style={{ textAlign: 'center', fontSize: 13 }}>Thanks! The family will check this answer.</T>
+        : <Pressable accessibilityRole="button" onPress={() => Alert.alert('Report this answer', 'What’s wrong with it?', [
+            { text: 'It’s wrong', onPress: () => reportAnswer(asked, res, 'wrong').then(() => setReported(true)) },
+            { text: 'It’s not OK for children', onPress: () => reportAnswer(asked, res, 'not_ok').then(() => setReported(true)) },
+            { text: 'Cancel', style: 'cancel' },
+          ])} style={{ alignSelf: 'center', padding: 8 }}>
+            <T kind="mute" style={{ fontSize: 13, textDecorationLine: 'underline' }}>⚑ Report this answer</T>
+          </Pressable>
+      ) : null}
 
       <Card style={[s.row, { paddingVertical: 6, paddingRight: 6, borderRadius: 999, borderWidth: 3, borderColor: C.line }]}>
         <TextInput
