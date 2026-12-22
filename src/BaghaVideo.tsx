@@ -14,6 +14,7 @@ export const CLIPS = {
   celebrate: require('../assets/vid/celebrate.mp4'),
   talking: require('../assets/vid/talking.mp4'),
   cheer: require('../assets/vid/cheer.mp4'),
+  amazing: require('../assets/vid/amazing.mp4'),
   adventure: require('../assets/vid/adventure.mp4'),
 };
 export type ClipName = keyof typeof CLIPS;

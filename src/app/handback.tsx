@@ -8,7 +8,7 @@ export default function Handback() {
   const { me } = useApp(); if (!me) return null;
   return (
     <HeroPage bg="#E3F4EA" title="Amazing," em={me.name} after="!" text="You just spoke Sylheti with Bagha. Now give the phone back to a grown-up."
-      hero={<Hero clip="cheer" label="Bagha jumping for joy" fade="#E3F4EA" />}
+      hero={<Hero clip="amazing" label="Bagha cheering with his arms up" fade="#E3F4EA" />}
       buttons={[{ title: 'I’m the grown-up', onPress: () => router.push({ pathname: '/paywall', params: { gate: 'entry' } }) }]} />
   );
 }
