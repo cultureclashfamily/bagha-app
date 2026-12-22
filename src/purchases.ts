@@ -31,6 +31,21 @@ function setPro(v: boolean) {
   listeners.forEach(f => f());
 }
 
+/**
+ * One plan for the whole family: every phone in a family signs in to RevenueCat with the family's id,
+ * so a plan bought on any of them (iPhone or Android) unlocks all of them. A purchase made before the
+ * family existed moves across to the family when this runs.
+ */
+let linked: string | null = null;
+export function linkFamily(fam?: string | null) {
+  const P = lib();
+  if (!P || !ready || !fam || fam === linked) return;
+  linked = fam;
+  P.logIn(fam)
+    .then(({ customerInfo }) => setPro(!!customerInfo.entitlements.active[ENTITLEMENT]))
+    .catch(() => { linked = null; });
+}
+
 /** Whether this phone has an active plan right now. */
 export const isPro = () => pro;
 

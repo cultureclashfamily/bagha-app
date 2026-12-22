@@ -4,6 +4,7 @@ import { AppState as RNAppState } from 'react-native';
 import { createFamily, mergeLearners, syncFamily } from './family';
 import { AppState, Gender, Learner, Result, Track, load, newLearner, realDay, save } from './store';
 import type { Lesson } from './content';
+import { linkFamily } from './purchases';
 
 export type Step =
   | { k: 'listen' | 'say'; id: string }
@@ -40,6 +41,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Family save: push this phone's learners and pull everyone else's. Runs on open, when the app comes back,
   // and a moment after any change. Each learner keeps whichever copy changed last.
+  // Share the family plan across every phone in the family.
+  useEffect(() => { linkFamily(all.fam); }, [all.fam]);
   const allRef = useRef(all);
   useEffect(() => { allRef.current = all; }, [all]);
   const syncing = useRef(false);
