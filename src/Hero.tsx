@@ -7,8 +7,10 @@ import { C } from './theme';
 
 const FADE = require('../assets/img/fade.png');
 
-export function Hero({ clip, label, fade = C.bg, children, style }: {
+export function Hero({ clip, label, fade = C.bg, children, style, height }: {
   clip: ClipName; label: string; fade?: string; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
+  /** A set height (it can still shrink on short phones) instead of filling all the free space. */
+  height?: number;
 }) {
   const player = useVideoPlayer(CLIPS[clip], p => {
     p.muted = true;
@@ -22,7 +24,7 @@ export function Hero({ clip, label, fade = C.bg, children, style }: {
   const size = Math.min(Math.max(box.w, box.h), box.w * 1.15);
   const bottom = Math.min(size, box.h), fadeH = bottom * 0.38;
   return (
-    <View style={[{ flex: 1, minHeight: 120, overflow: 'hidden', backgroundColor: fade }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
+    <View style={[height ? { height, flexShrink: 1, minHeight: 120 } : { flex: 1, minHeight: 120 }, { overflow: 'hidden', backgroundColor: fade }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
       onLayout={e => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {size > 0 && (
         <VideoView player={player} style={{ position: 'absolute', top: 0, left: (box.w - size) / 2, width: size, height: size }}

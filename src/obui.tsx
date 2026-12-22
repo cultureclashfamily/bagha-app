@@ -12,7 +12,7 @@ export function HeroPage({ bg, hero, title, em, after = '', text, buttons }: {
 }) {
   const { width } = useWindowDimensions();
   // The video takes the height it needs (shrinking on short phones); any spare room goes around the words.
-  const sized = React.isValidElement<{ style?: object }>(hero) ? React.cloneElement(hero, { style: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto', height: width * 1.15 } }) : hero;
+  const sized = React.isValidElement<{ height?: number }>(hero) ? React.cloneElement(hero, { height: width * 1.15 }) : hero;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: bg }} edges={['bottom', 'left', 'right']}>
       {sized}
