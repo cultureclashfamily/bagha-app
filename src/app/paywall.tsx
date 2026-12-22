@@ -70,7 +70,7 @@ export default function Paywall() {
   };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['bottom', 'left', 'right']}>
-      <Hero clip="adventure" focus={0.75} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
+      <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
         <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>
       </SafeAreaView>
