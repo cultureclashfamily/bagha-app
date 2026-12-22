@@ -42,7 +42,7 @@ export default function Paywall() {
     setBusy(true);
     const r = await buy(plan);
     setBusy(false);
-    if (r === 'bought') Alert.alert('Welcome to the family plan!', 'Bagha is over the moon. Every lesson is now open for your whole family.' + (from === 'week' ? '' : ' Let’s keep going with a bonus round!'), [{ text: 'Later', style: 'cancel', onPress: home }, { text: from === 'week' ? 'Start the lesson' : 'Play bonus round', onPress: () => { router.replace('/(tabs)'); router.push('/intro'); } }]);
+    if (r === 'bought') Alert.alert('Welcome to the family plan!', 'Bagha is over the moon. Every lesson is now open for your whole family.', [{ text: 'Let’s go', onPress: home }]);
     else if (typeof r === 'object') Alert.alert('Payment didn’t go through', r.error);
   };
   const doRestore = async () => {
