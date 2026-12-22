@@ -1,0 +1,19 @@
+name: App Store countries
+on:
+  workflow_dispatch:
+    inputs:
+      codes: { description: 'Country codes, comma separated (e.g. USA,CAN)', required: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography
+      - name: Put the Apple key in place
+        run: printf '%s' "$ASC" > /home/runner/asc.p8
+        env: { ASC: '${{ secrets.ASC_API_KEY }}' }
+      - name: Add countries
+        run: python3 scripts/asc_territories.py "${{ github.event.inputs.codes }}"
+        env: { ASC_KEY_PATH: /home/runner/asc.p8, ASC_KEY_ID: UC8P94MBBQ, ASC_ISSUER: a2e8f2ee-48cf-483a-bc7e-799c62671c1f }
+      - if: always()
+        run: rm -f /home/runner/asc.p8
