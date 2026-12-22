@@ -7,10 +7,12 @@ import { C } from './theme';
 
 const FADE = require('../assets/img/fade.png');
 
-export function Hero({ clip, label, fade = C.bg, children, style, height }: {
+export function Hero({ clip, label, fade = C.bg, children, style, height, focus = 0 }: {
   clip: ClipName; label: string; fade?: string; children?: React.ReactNode; style?: StyleProp<ViewStyle>;
   /** A set height (it can still shrink on short phones) instead of filling all the free space. */
   height?: number;
+  /** When the video is taller than the space, which part to show: 0 = top (default), 1 = bottom. */
+  focus?: number;
 }) {
   const player = useVideoPlayer(CLIPS[clip], p => {
     p.muted = true;
@@ -27,7 +29,7 @@ export function Hero({ clip, label, fade = C.bg, children, style, height }: {
     <View style={[height ? { height, flexShrink: 1, minHeight: 120 } : { flex: 1, minHeight: 120 }, { overflow: 'hidden', backgroundColor: fade }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
       onLayout={e => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {size > 0 && (
-        <VideoView player={player} style={{ position: 'absolute', top: 0, left: (box.w - size) / 2, width: size, height: size }}
+        <VideoView player={player} style={{ position: 'absolute', top: -Math.max(0, size - box.h) * focus, left: (box.w - size) / 2, width: size, height: size }}
           contentFit="cover" nativeControls={false} allowsPictureInPicture={false} />
       )}
       {size > 0 && <Image source={FADE} resizeMode="stretch" style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + 1, width: '100%', height: fadeH, tintColor: fade }} />}
