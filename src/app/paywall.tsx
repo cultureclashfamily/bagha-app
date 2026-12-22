@@ -1,27 +1,30 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { Alert, Image, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Alert, Image, Linking, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LESSONS } from '../content';
 import { Hero } from '../Hero';
 import { IMAGES } from '../images';
 import { PCOL } from '../onboarding';
+import { buy, loadPrices, paymentsOn, PlanId, restore, StorePrices } from '../purchases';
 import { useApp } from '../state';
 import type { Gender } from '../store';
 import { C, F } from '../theme';
 import { Btn, IconBtn, T, s } from '../ui';
 
-type PlanId = 'year' | 'month';
 const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Math.random() * 5) });
 
 // The paywall at the end of onboarding, while Bagha is celebrating lesson 1.
-// Real payments come with RevenueCat; until then the buttons explain that.
+// Payments go through RevenueCat; prices show in the person's own currency once the store answers.
 export default function Paywall() {
   const { me, result } = useApp();
   const { gate: gateParam } = useLocalSearchParams<{ gate?: string }>();
   const [plan, setPlan] = useState<PlanId>('year');
   const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(gateParam === 'entry' ? { ...sum(), entry: true } : null);
   const [ans, setAns] = useState('');
+  const [prices, setPrices] = useState<StorePrices>({});
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { loadPrices().then(setPrices); }, []);
   const short = useWindowDimensions().height < 760; // small phones: skip the lesson strip so Bagha's face shows
   if (!me) return null;
   const ls = LESSONS[me.track], yr = plan === 'year';
@@ -32,8 +35,26 @@ export default function Paywall() {
     if (!gate) return;
     if (Number(ans) !== gate.a * gate.b) { Alert.alert('Not quite', 'Ask a grown-up to help.'); return; }
     const entry = gate.entry; setGate(null); setAns('');
-    if (!entry) Alert.alert('Coming soon', 'Subscriptions aren’t switched on yet. Everything is free while we test.', [{ text: 'OK', onPress: home }]);
+    if (!entry) purchase();
   };
+  const purchase = async () => {
+    if (!paymentsOn()) { Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet. Everything is free while we test.', [{ text: 'OK', onPress: home }]); return; }
+    setBusy(true);
+    const r = await buy(plan);
+    setBusy(false);
+    if (r === 'bought') Alert.alert('Welcome to the family plan!', 'Bagha is over the moon. Every lesson is now open for your whole family.', [{ text: 'Let’s go', onPress: home }]);
+    else if (typeof r === 'object') Alert.alert('Payment didn’t go through', r.error);
+  };
+  const doRestore = async () => {
+    setBusy(true);
+    const r = await restore();
+    setBusy(false);
+    if (r === 'found') Alert.alert('Plan restored', 'Your family plan is back on.', [{ text: 'OK', onPress: home }]);
+    else if (r === 'none') Alert.alert('Nothing to restore', 'We couldn’t find a Bagha plan on this Apple or Google account.');
+    else if (r === 'off') Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet.');
+    else Alert.alert('Couldn’t restore', r.error);
+  };
+  const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£5.99';
   const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
     const on = plan === id;
     return (
@@ -85,18 +106,19 @@ export default function Paywall() {
           <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
-          {planCard('year', 'Yearly', '£39.99', '7 days free, then £3.33 a month', 'BEST VALUE')}
-          {planCard('month', 'Monthly', '£5.99', 'No free trial')}
+          {planCard('year', 'Yearly', yearPrice, prices.year ? '7 days free, then billed yearly' : '7 days free, then £3.33 a month', 'BEST VALUE')}
+          {planCard('month', 'Monthly', monthPrice, 'No free trial')}
         </View>
       </View>
       <View style={[s.footer, { gap: 8 }]}>
-        <Btn kind="yellow" title={yr ? 'Start 7-day free trial' : 'Subscribe for £5.99 a month'} style={{ minHeight: 60 }} onPress={() => setGate({ ...sum(), entry: false })} />
+        {busy ? <View style={{ minHeight: 60, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator size="large" color={C.green} /></View>
+          : <Btn kind="yellow" title={yr ? 'Start 7-day free trial' : `Subscribe for ${monthPrice} a month`} style={{ minHeight: 60 }} onPress={() => setGate({ ...sum(), entry: false })} />}
         <T kind="mute" style={{ fontSize: 12, textAlign: 'center', lineHeight: 16 }}>
-          {yr ? 'Free for 7 days, then £39.99 a year.' : '£5.99 a month.'} Renews automatically until you cancel. Cancel any time in your phone’s subscription settings.
+          {yr ? `Free for 7 days, then ${yearPrice} a year.` : `${monthPrice} a month.`} Renews automatically until you cancel. Cancel any time in your phone’s subscription settings.
         </T>
         <View style={[s.row, { justifyContent: 'center', gap: 18 }]}>
-          {[['Restore purchases', 'No subscription found on this account.'], ['Terms', 'Terms page goes here.'], ['Privacy', 'Privacy policy goes here.']].map(([t, m]) => (
-            <Pressable key={t} accessibilityRole="link" onPress={() => Alert.alert(t, m)}><Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute, textDecorationLine: 'underline' }}>{t}</Text></Pressable>
+          {([['Restore purchases', doRestore], ['Terms', () => Linking.openURL('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/')], ['Privacy', () => Linking.openURL('https://meetbagha.com/privacy/')]] as const).map(([t, go]) => (
+            <Pressable key={t} accessibilityRole="link" disabled={busy} onPress={go}><Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute, textDecorationLine: 'underline' }}>{t}</Text></Pressable>
           ))}
         </View>
       </View>

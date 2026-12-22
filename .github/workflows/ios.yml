@@ -1,0 +1,32 @@
+# Builds the iPhone version of Bagha on Expo's servers and sends it to App Store Connect (TestFlight).
+# Start it by hand from the Actions tab. The Apple key lives only in the ASC_API_KEY GitHub secret.
+name: Build for iPhone (TestFlight)
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc.p8
+      EXPO_ASC_KEY_ID: X3LPNXMCPP
+      EXPO_ASC_ISSUER_ID: a2e8f2ee-48cf-483a-bc7e-799c62671c1f
+      EXPO_APPLE_TEAM_ID: 25N3BFH87T
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Put the Apple key in place (outside the project folder)
+        env:
+          ASC_API_KEY: ${{ secrets.ASC_API_KEY }}
+        run: printf '%s\n' "$ASC_API_KEY" > "$EXPO_ASC_API_KEY_PATH" && chmod 600 "$EXPO_ASC_API_KEY_PATH"
+      - name: Build the iPhone app and send it to TestFlight
+        run: npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --auto-submit
+      - name: Remove the key
+        if: always()
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"
