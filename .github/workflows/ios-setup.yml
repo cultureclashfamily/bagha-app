@@ -10,7 +10,7 @@ jobs:
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
       EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc.p8
-      EXPO_ASC_KEY_ID: X3LPNXMCPP
+      EXPO_ASC_KEY_ID: UC8P94MBBQ
       EXPO_ASC_ISSUER_ID: a2e8f2ee-48cf-483a-bc7e-799c62671c1f
       EXPO_APPLE_TEAM_ID: 25N3BFH87T
       EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
@@ -30,11 +30,13 @@ jobs:
         run: |
           sudo apt-get install -y expect >/dev/null
           cat > /tmp/run.exp <<'EXP'
-          set timeout 600
+          set timeout 120
           spawn eas credentials:configure-build --platform ios --profile production
           expect {
             -re {\(Y/n\)|\(y/N\)|\? .*›} { send "\r"; exp_continue }
             -re {Select|Choose} { send "\r"; exp_continue }
+            -re {Log in to your Apple|Apple ID:} { puts "\nStopping: the Apple key was not accepted"; exit 1 }
+            timeout { puts "\nStopping: no progress for 2 minutes"; exit 1 }
             eof
           }
           catch wait result
