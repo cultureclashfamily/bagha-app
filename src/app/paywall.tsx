@@ -54,7 +54,7 @@ export default function Paywall() {
     else if (r === 'off') Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet.');
     else Alert.alert('Couldn’t restore', r.error);
   };
-  const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£7.99';
+  const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£5.99';
   const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
     const on = plan === id;
     return (
