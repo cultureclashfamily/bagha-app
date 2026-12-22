@@ -17,16 +17,18 @@ export function Hero({ clip, label, fade = C.bg, children, style }: {
     p.play();
   });
   const [box, setBox] = useState({ w: 0, h: 0 });
-  // The clips are square: grow to cover the box, pinned to the top so Bagha's head never gets cut off.
-  const size = Math.max(box.w, box.h);
+  // The clips are square. Fit them to the screen width (zooming in at most 15%, so they stay sharp),
+  // pinned to the top so Bagha's head never gets cut off. Any space left below is the page colour.
+  const size = Math.min(Math.max(box.w, box.h), box.w * 1.15);
+  const bottom = Math.min(size, box.h), fadeH = bottom * 0.38;
   return (
-    <View style={[{ flex: 1, minHeight: 120, overflow: 'hidden' }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
+    <View style={[{ flex: 1, minHeight: 120, overflow: 'hidden', backgroundColor: fade }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
       onLayout={e => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {size > 0 && (
         <VideoView player={player} style={{ position: 'absolute', top: 0, left: (box.w - size) / 2, width: size, height: size }}
           contentFit="cover" nativeControls={false} allowsPictureInPicture={false} />
       )}
-      <Image source={FADE} resizeMode="stretch" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, width: '100%', height: '38%', tintColor: fade }} />
+      {size > 0 && <Image source={FADE} resizeMode="stretch" style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + 1, width: '100%', height: fadeH, tintColor: fade }} />}
       {children}
     </View>
   );

@@ -1,23 +1,26 @@
 // Building blocks for the onboarding screens.
 import React from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { C, F } from './theme';
-import { Btn, T, s } from './ui';
+import { Btn, s } from './ui';
 
 // Full-screen page with a big video of Bagha, a headline and buttons at the bottom. Never scrolls.
 export function HeroPage({ bg, hero, title, em, after = '', text, buttons }: {
   bg: string; hero: React.ReactNode; title: string; em?: string; after?: string; text: string;
   buttons: { title: string; onPress: () => void; ghost?: boolean }[];
 }) {
+  const { width } = useWindowDimensions();
+  // The video takes the height it needs (shrinking on short phones); any spare room goes around the words.
+  const sized = React.isValidElement<{ style?: object }>(hero) ? React.cloneElement(hero, { style: { flexGrow: 0, flexShrink: 1, flexBasis: 'auto', height: width * 1.15 } }) : hero;
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: bg }} edges={['bottom', 'left', 'right']}>
-      {hero}
-      <View style={{ paddingHorizontal: 22, gap: 8, marginTop: -6 }}>
-        <Text style={{ fontFamily: F.head, fontSize: 38, lineHeight: 44, color: C.ink, textAlign: 'center' }}>
+      {sized}
+      <View style={{ flexGrow: 1, flexShrink: 0, justifyContent: 'center', paddingHorizontal: 22, gap: 8, marginTop: -6 }}>
+        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7} style={{ fontFamily: F.head, fontSize: 38, lineHeight: 50, color: C.ink, textAlign: 'center' }}>
           {title}{em ? <Text style={{ color: C.green }}> {em}</Text> : null}{after}
         </Text>
-        <T kind="bold" style={{ fontSize: 17, lineHeight: 24, textAlign: 'center', color: C.mute }}>{text}</T>
+        <Text numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.8} style={{ fontFamily: F.bold, fontSize: 17, lineHeight: 25, textAlign: 'center', color: C.mute }}>{text}</Text>
       </View>
       <View style={[s.footer, { backgroundColor: bg, paddingTop: 16 }]}>
         {buttons.map(b => <Btn key={b.title} kind={b.ghost ? 'ghost' : 'yellow'} title={b.title} onPress={b.onPress} style={{ minHeight: 60 }} />)}
