@@ -71,7 +71,7 @@ export function mood(c: Cur, q: Learner): { img: Pool; t: string; m: string } {
   const hr = new Date().getHours(), night = hr >= 21 || hr < 6;
   if (c.doneToday && night) return { img: 'sleepy', t: 'Shh, Bagha is asleep', m: 'Lesson done. He’ll be up for tomorrow’s.' };
   if (c.doneToday && c.happy >= 90) return { img: 'cheer', t: 'Bagha is over the moon!', m: 'You learned today. Look at him go!' };
-  if (c.doneToday) return { img: 'happy', t: 'Bagha is happy', m: 'Lesson done. See you tomorrow!' };
+  if (c.doneToday) return { img: 'happy', t: 'Bagha is happy', m: 'Lesson done! Let’s try a bonus round.' };
   if (c.missed >= 4 || c.happy < 25) return { img: 'tears', t: 'Bagha is sad', m: 'No lesson for ' + c.missed + ' days. A quick one will cheer him up.' };
   if (c.missed >= 2 || c.happy < 45) return { img: 'sad', t: 'Bagha misses you', m: 'He hasn’t seen you for ' + c.missed + ' days.' };
   if (q.lastDone == null && c.missed === 0) return { img: 'ready', t: 'Bagha is ready', m: 'Do your first lesson to make him happy.' };
