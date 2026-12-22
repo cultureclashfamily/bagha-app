@@ -16,10 +16,11 @@ export const CLIPS = {
   cheer: require('../assets/vid/cheer.mp4'),
   amazing: require('../assets/vid/amazing.mp4'),
   adventure: require('../assets/vid/adventure.mp4'),
+  hello: require('../assets/vid/hello.mp4'),
 };
 export type ClipName = keyof typeof CLIPS;
 const BY_MOOD: Partial<Record<Pool, ClipName>> = {
-  happy: 'happy', ready: 'happy', waiting: 'happy', sad: 'sad', tears: 'crying',
+  happy: 'happy', ready: 'hello', waiting: 'happy', sad: 'sad', tears: 'crying',
   back: 'welcome', sleepy: 'sleeping', cheer: 'celebrate', talk: 'talking',
 };
 
