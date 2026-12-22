@@ -9,7 +9,7 @@ jobs:
     timeout-minutes: 20
     env:
       EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/../asc.p8
+      EXPO_ASC_API_KEY_PATH: /home/runner/work/bagha-app/asc.p8
       EXPO_ASC_KEY_ID: UC8P94MBBQ
       EXPO_ASC_ISSUER_ID: a2e8f2ee-48cf-483a-bc7e-799c62671c1f
       EXPO_APPLE_TEAM_ID: 25N3BFH87T

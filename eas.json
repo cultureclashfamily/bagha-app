@@ -23,7 +23,10 @@
     "production": {
       "ios": {
         "ascAppId": "6850563488",
-        "appleTeamId": "25N3BFH87T"
+        "appleTeamId": "25N3BFH87T",
+        "ascApiKeyPath": "/home/runner/work/bagha-app/asc.p8",
+        "ascApiKeyId": "UC8P94MBBQ",
+        "ascApiKeyIssuerId": "a2e8f2ee-48cf-483a-bc7e-799c62671c1f"
       }
     }
   }
