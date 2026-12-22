@@ -19,10 +19,10 @@ export function Hero({ clip, label, fade = C.bg, children, style, height }: {
     p.play();
   });
   const [box, setBox] = useState({ w: 0, h: 0 });
-  // The clips are square. Fit them to the screen width (zooming in at most 15%, so they stay sharp),
+  // The clips are square. Fit them to the screen width (zooming in at most 5%, so they stay sharp),
   // pinned to the top so Bagha's head never gets cut off. Any space left below is the page colour.
-  const size = Math.min(Math.max(box.w, box.h), box.w * 1.15);
-  const bottom = Math.min(size, box.h), fadeH = bottom * 0.38;
+  const size = Math.min(Math.max(box.w, box.h), box.w * 1.05);
+  const bottom = Math.min(size, box.h), fadeH = bottom * 0.45;
   return (
     <View style={[height ? { height, flexShrink: 1, minHeight: 120 } : { flex: 1, minHeight: 120 }, { overflow: 'hidden', backgroundColor: fade }, style]} accessible accessibilityRole="image" accessibilityLabel={label}
       onLayout={e => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
