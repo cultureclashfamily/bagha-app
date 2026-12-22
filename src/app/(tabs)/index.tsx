@@ -48,6 +48,7 @@ export default function Home() {
             <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES[pick('cheer', 7)]} style={{ width: 88, height: 88 }} /></View>
           </View>
           <Btn title="Play bonus round" onPress={() => router.push('/intro')} />
+          <Btn kind="ghost" title="Start tomorrow’s lesson early" onPress={() => router.push({ pathname: '/intro', params: { ahead: '1' } })} />
         </>
       ) : (
         <>

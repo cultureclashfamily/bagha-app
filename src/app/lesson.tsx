@@ -62,7 +62,7 @@ export default function Lesson() {
   const last = i === session.steps.length - 1;
   const next = () => {
     if (!last) { setI(i + 1); setTaps(0); setPick(null); return; }
-    const { learner, result } = complete(me, today, session.lesson.t, score, session.qs, session.practice);
+    const { learner, result } = complete(me, today, session.lesson.t, score, session.qs, session.practice, session.ahead);
     app.setResult({ ...result, score, qs: session.qs, title: session.lesson.t });
     if (session.taster && !app.all.pwSeen) {
       // Onboarding taster: a child hands the phone back first; then the paywall while Bagha celebrates.

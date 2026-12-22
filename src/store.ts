@@ -78,9 +78,9 @@ export function mood(c: Cur, q: Learner): { img: Pool; t: string; m: string } {
   return { img: 'waiting', t: 'Bagha is waiting', m: 'Today’s lesson will make him smile.' };
 }
 
-// Today's lesson; once it's done, the bonus round replays it.
-export const lessonNo = (q: Learner, today: number) => Math.max(0, (q.lessons[q.track] || 0) - (cur(q, today).doneToday ? 1 : 0));
-export const nextLesson = (q: Learner, today: number): Lesson => { const ls = LESSONS[q.track]; return ls[lessonNo(q, today) % ls.length]; };
+// Today's lesson; once it's done, the bonus round replays it. `ahead` = tomorrow's lesson, started early.
+export const lessonNo = (q: Learner, today: number, ahead = false) => Math.max(0, (q.lessons[q.track] || 0) - (!ahead && cur(q, today).doneToday ? 1 : 0));
+export const nextLesson = (q: Learner, today: number, ahead = false): Lesson => { const ls = LESSONS[q.track]; return ls[lessonNo(q, today, ahead) % ls.length]; };
 
 // In lessons, “…” becomes the learner's own name: “Amar nam Ibby”.
 export const withName = (t: string, name: string) => (name ? t.replace(/\s*…/g, ' ' + name) : t);
@@ -88,7 +88,7 @@ export const sayOf = (id: string, name: string) => withName(PH[id].rom, name);
 export const enOf = (id: string, name: string) => withName(PH[id].en, name);
 
 export type Result = { wasSad: boolean; usedShield: boolean; before: number; after: number };
-export function complete(q: Learner, today: number, title: string, score: number, qs: number, practice: boolean): { learner: Learner; result: Result } {
+export function complete(q: Learner, today: number, title: string, score: number, qs: number, practice: boolean, ahead = false): { learner: Learner; result: Result } {
   const c = cur(q, today);
   const s: Learner = { ...q, done: [...q.done], scores: [...q.scores], lessons: { ...q.lessons } };
   if (practice) {
@@ -97,8 +97,11 @@ export function complete(q: Learner, today: number, title: string, score: number
   }
   const wasSad = !c.doneToday && (c.happy < 45 || c.missed >= 2);
   let usedShield = false;
-  if (c.doneToday) s.happy = Math.min(100, c.happy + 5);
-  else {
+  if (c.doneToday) {
+    s.happy = Math.min(100, c.happy + 5);
+    // Tomorrow's lesson done early: moves the path on; the streak still counts one lesson a day.
+    if (ahead) s.lessons[s.track] = (s.lessons[s.track] || 0) + 1;
+  } else {
     let st: number;
     if (s.lastDone != null && c.gap === 1) st = s.streak + 1;
     else if (s.lastDone != null && c.gap === 2 && s.shields > 0) { s.shields--; usedShield = true; st = s.streak + 1; }
@@ -110,6 +113,6 @@ export function complete(q: Learner, today: number, title: string, score: number
     s.lessons[s.track] = (s.lessons[s.track] || 0) + 1;
   }
   s.lastScore = score; s.lastQs = qs;
-  s.scores.push({ d: today, t: title, sc: score, of: qs, bonus: c.doneToday });
+  s.scores.push({ d: today, t: title, sc: score, of: qs, bonus: c.doneToday && !ahead });
   return { learner: s, result: { wasSad, usedShield, before: c.happy, after: cur(s, today).happy } };
 }

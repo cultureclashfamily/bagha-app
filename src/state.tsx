@@ -10,7 +10,7 @@ export type Step =
   | { k: 'listen' | 'say'; id: string }
   | { k: 'match'; id: string; opts: string[] }
   | { k: 'chat'; who: 'them' | 'you'; id: string; opts?: string[] };
-export type Session = { lesson: Lesson; steps: Step[]; practice: boolean; qs: number; taster?: boolean; handed?: boolean };
+export type Session = { lesson: Lesson; steps: Step[]; practice: boolean; qs: number; taster?: boolean; handed?: boolean; ahead?: boolean };
 export type Onboarding = {
   track: Track | null; gender: Gender | null; age: string; name: string;
   why: string[]; level: string; goal: string; remind: string; pid?: string;

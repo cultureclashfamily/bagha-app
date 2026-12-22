@@ -33,10 +33,10 @@ export function startTaster(app: ReturnType<typeof useApp>, handed: boolean) {
   router.push('/lesson');
 }
 
-export function startLesson(app: ReturnType<typeof useApp>, idx?: number) {
+export function startLesson(app: ReturnType<typeof useApp>, idx?: number, ahead = false) {
   const me = app.me; if (!me) return;
   const practice = idx != null;
-  const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today), lesson = forLearner(ls[n % ls.length], me);
+  const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today, ahead), lesson = forLearner(ls[n % ls.length], me);
   // After the free week, new lessons need the family plan (practising old ones stays free).
   if (!practice && n >= FREE_LESSONS && paymentsOn() && !isPro()) { router.push({ pathname: '/paywall', params: { gate: 'entry', from: 'week' } }); return; }
   const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
@@ -49,6 +49,6 @@ export function startLesson(app: ReturnType<typeof useApp>, idx?: number) {
     shuffle(lesson.ids).forEach(id => steps.push({ k: 'match', id, opts: shuffle([id, ...others(id, 'en')]) }));
   }
   const qs = steps.filter(x => 'opts' in x && x.opts).length;
-  app.setSession({ lesson, steps, practice, qs });
+  app.setSession({ lesson, steps, practice, qs, ahead: !practice && ahead });
   router.push('/lesson');
 }
