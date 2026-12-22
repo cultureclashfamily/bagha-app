@@ -5,6 +5,8 @@ import { useSyncExternalStore } from 'react';
 import { NativeModules, Platform } from 'react-native';
 
 export const ENTITLEMENT = 'bagha_pro';
+/** The first week (one lesson a day) is free on every path. */
+export const FREE_LESSONS = 7;
 export type PlanId = 'year' | 'month';
 
 const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_APPLE_KEY : Platform.OS === 'android' ? process.env.EXPO_PUBLIC_RC_GOOGLE_KEY : undefined;
@@ -28,6 +30,9 @@ function setPro(v: boolean) {
   pro = v;
   listeners.forEach(f => f());
 }
+
+/** Whether this phone has an active plan right now. */
+export const isPro = () => pro;
 
 /** True once payments can work in this build (store keys set, native module present). */
 export const paymentsOn = () => !!lib();

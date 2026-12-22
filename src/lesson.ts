@@ -5,6 +5,7 @@ import { lessonNo } from './store';
 import type { useApp, Step } from './state';
 import type { Learner } from './store';
 import type { Lesson } from './content';
+import { FREE_LESSONS, isPro, paymentsOn } from './purchases';
 
 // Partner phrases follow the learner: men learn "My wife", women learn "This is my husband".
 // Only swaps between phrases already in the lessons; everyone else sees the lessons unchanged.
@@ -36,6 +37,8 @@ export function startLesson(app: ReturnType<typeof useApp>, idx?: number) {
   const me = app.me; if (!me) return;
   const practice = idx != null;
   const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today), lesson = forLearner(ls[n % ls.length], me);
+  // After the free week, new lessons need the family plan (practising old ones stays free).
+  if (!practice && n >= FREE_LESSONS && paymentsOn() && !isPro()) { router.push({ pathname: '/paywall', params: { gate: 'entry', from: 'week' } }); return; }
   const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
   const others = (id: string, key: 'en' | 'rom') => shuffle(pool.filter(k => k !== id && PH[k][key] !== PH[id][key])).slice(0, 2);
   const steps: Step[] = [];

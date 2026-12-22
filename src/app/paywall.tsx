@@ -18,7 +18,7 @@ const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Mat
 // Payments go through RevenueCat; prices show in the person's own currency once the store answers.
 export default function Paywall() {
   const { me, result } = useApp();
-  const { gate: gateParam } = useLocalSearchParams<{ gate?: string }>();
+  const { gate: gateParam, from } = useLocalSearchParams<{ gate?: string; from?: string }>();
   const [plan, setPlan] = useState<PlanId>('year');
   const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(gateParam === 'entry' ? { ...sum(), entry: true } : null);
   const [ans, setAns] = useState('');
@@ -76,8 +76,8 @@ export default function Paywall() {
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
-          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>LESSON 1 DONE · BAGHA IS {happier}% HAPPIER</T>
-          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>Join Bagha on a Sylheti adventure!</T>
+          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'week' ? 'YOUR FREE WEEK IS DONE' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
+          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : 'Join Bagha on a Sylheti adventure!'}</T>
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
           {ls.slice(0, 6).map((l, i) => (
