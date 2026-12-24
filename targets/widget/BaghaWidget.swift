@@ -72,6 +72,8 @@ struct Provider: TimelineProvider {
   }
   // One entry now and one at the top of each hour for the next day, so Bagha's mood changes on time.
   func getTimeline(in context: Context, completion: @escaping (Timeline<BaghaEntry>) -> Void) {
+    // Tells the app the widget is on a Home or Lock Screen, so it stops suggesting it.
+    UserDefaults(suiteName: appGroup)?.set(String(Int(Date().timeIntervalSince1970)), forKey: "widgetSeen")
     let b = BaghaData.load()
     let now = Date()
     var entries = [entry(for: b, at: now)]

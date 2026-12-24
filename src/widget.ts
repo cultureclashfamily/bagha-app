@@ -33,3 +33,12 @@ export function syncWidget(s: AppState) {
     ExtensionStorage.reloadWidget();
   } catch { /* the widget isn't in this build */ }
 }
+
+// True if the widget has been on the Home or Lock Screen in the last 2 weeks.
+export function widgetAdded(): boolean {
+  if (Platform.OS !== 'ios') return false;
+  try {
+    const v = Number(new ExtensionStorage(GROUP).get('widgetSeen') || 0);
+    return v > 0 && Date.now() / 1000 - v < 14 * 86400;
+  } catch { return false; }
+}

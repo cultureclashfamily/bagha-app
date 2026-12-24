@@ -6,6 +6,7 @@ import { cur, mood, moodColor, moodName, nextLesson, pick } from '../../store';
 import { C, F } from '../../theme';
 import { BaghaVideo } from '../../BaghaVideo';
 import { Avatar, Bar, Btn, Card, Pill, Screen, T, s } from '../../ui';
+import { WidgetCard } from '../../WidgetCard';
 
 const dayName = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 const dow = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' });
@@ -64,6 +65,8 @@ export default function Home() {
           <Btn kind="yellow" title={sad ? 'Cheer him up' : 'Start lesson'} onPress={() => router.push('/intro')} />
         </>
       )}
+
+      <WidgetCard streak={c.streak} started={me.lastDone != null} />
 
       <Pressable accessibilityRole="button" accessibilityLabel="Ask Bagha: what does it mean, how do I say it" onPress={() => router.push('/ask')}
         style={({ pressed }) => ({ borderRadius: 20, backgroundColor: pressed ? C.greenD : C.green, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, paddingHorizontal: 12 })}>
