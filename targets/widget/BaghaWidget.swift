@@ -214,12 +214,12 @@ struct SmallBackground: View {
 struct MediumBackground: View {
   let e: BaghaEntry
   var body: some View {
-    ZStack {
-      HStack(spacing: 0) {
-        Spacer(minLength: 0)
-        Image(e.image).resizable().scaledToFill().frame(width: 230).clipped()
-      }
-      LinearGradient(stops: [.init(color: shade.opacity(0.92), location: 0), .init(color: shade.opacity(0.78), location: 0.42), .init(color: shade.opacity(0), location: 0.72)], startPoint: .leading, endPoint: .trailing)
+    ZStack(alignment: .trailing) {
+      shade
+      // The picture's own left side fades out softly into the dark, so there's no visible edge.
+      Image(e.image).resizable().scaledToFill().frame(width: 250).clipped()
+        .mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black.opacity(0.35), location: 0.22), .init(color: .black, location: 0.6)], startPoint: .leading, endPoint: .trailing))
+      LinearGradient(stops: [.init(color: shade.opacity(0.85), location: 0), .init(color: shade.opacity(0.5), location: 0.45), .init(color: shade.opacity(0), location: 0.7)], startPoint: .leading, endPoint: .trailing)
     }
   }
 }
