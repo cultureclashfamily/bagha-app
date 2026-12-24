@@ -2,6 +2,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState } from 'react-native';
 import { createFamily, mergeLearners, syncFamily } from './family';
+import { syncWidget } from './widget';
 import { AppState, Gender, Learner, Result, Track, load, newLearner, realDay, save } from './store';
 import type { Lesson } from './content';
 import { linkFamily } from './purchases';
@@ -37,6 +38,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [result, setResult] = useState<Ctx['result']>(null);
 
   useEffect(() => { load().then(s => { setAll(s); setReady(true); }); }, []);
+  // Keep the Home Screen widget's streak and Bagha's mood up to date.
+  useEffect(() => { if (ready) syncWidget(all); }, [ready, all]);
   const commit = useCallback((s: AppState) => { setAll(s); save(s); }, []);
 
   // Family save: push this phone's learners and pull everyone else's. Runs on open, when the app comes back,

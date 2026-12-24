@@ -2,7 +2,7 @@
   "expo": {
     "name": "Bagha",
     "slug": "bhaga",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -11,6 +11,12 @@
       "bundleIdentifier": "com.cultureclashfamily.bagha",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
+      },
+      "appleTeamId": "25N3BFH87T",
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.cultureclashfamily.bagha"
+        ]
       }
     },
     "android": {
@@ -51,11 +57,12 @@
         }
       ],
       "expo-video",
-      "expo-asset"
+      "expo-asset",
+      "@bacons/apple-targets"
     ],
     "scheme": "bagha",
     "owner": "cultureclash",
-    "runtimeVersion": "1.1.0",
+    "runtimeVersion": "1.2.0",
     "updates": {
       "url": "https://u.expo.dev/a38253fa-1990-4432-b0f5-b563c82288cd",
       "requestHeaders": {
