@@ -2,6 +2,7 @@
 // The public SDK keys come from Expo environment variables, so they aren't written in the code.
 // On the web preview, or an older app build without the payments module, everything here quietly does nothing.
 import { useSyncExternalStore } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeModules, Platform } from 'react-native';
 
 export const ENTITLEMENT = 'bagha_pro';
@@ -25,11 +26,29 @@ function lib(): RC | null {
   return rc;
 }
 
+// A private code for app store reviewers, who can't pay. It opens every lesson on that one phone.
+// Only a hash is kept here, so the code itself isn't in the app.
+const REVIEW_HASH = 0x5add50cb;
+const REVIEW_KEY = 'bagha.review';
+let reviewer = false;
+const fnv = (t: string) => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(t)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h; };
+
 function setPro(v: boolean) {
+  v = v || reviewer;
   if (v === pro) return;
   pro = v;
   listeners.forEach(f => f());
 }
+
+/** Checks a reviewer code. If it's right, every lesson opens on this phone. */
+export function tryReviewCode(code: string): boolean {
+  if (fnv(code.trim().toUpperCase()) !== REVIEW_HASH) return false;
+  reviewer = true;
+  AsyncStorage.setItem(REVIEW_KEY, '1').catch(() => {});
+  setPro(true);
+  return true;
+}
+AsyncStorage.getItem(REVIEW_KEY).then(v => { if (v === '1') { reviewer = true; setPro(true); } }).catch(() => {});
 
 /**
  * One plan for the whole family: every phone in a family signs in to RevenueCat with the family's id,

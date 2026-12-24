@@ -6,7 +6,7 @@ import { LESSONS } from '../content';
 import { Hero } from '../Hero';
 import { IMAGES } from '../images';
 import { PCOL } from '../onboarding';
-import { buy, loadPrices, paymentsOn, PlanId, restore, StorePrices } from '../purchases';
+import { buy, loadPrices, paymentsOn, PlanId, restore, StorePrices, tryReviewCode } from '../purchases';
 import { useApp } from '../state';
 import type { Gender } from '../store';
 import { C, F } from '../theme';
@@ -24,6 +24,8 @@ export default function Paywall() {
   const [ans, setAns] = useState('');
   const [prices, setPrices] = useState<StorePrices>({});
   const [busy, setBusy] = useState(false);
+  const [codeOpen, setCodeOpen] = useState(false);
+  const [code, setCode] = useState('');
   useEffect(() => { loadPrices().then(setPrices); }, []);
   const short = useWindowDimensions().height < 760; // small phones: skip the lesson strip so Bagha's face shows
   if (!me) return null;
@@ -53,6 +55,11 @@ export default function Paywall() {
     else if (r === 'none') Alert.alert('Nothing to restore', 'We couldn’t find a Bagha plan on this Apple or Google account.');
     else if (r === 'off') Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet.');
     else Alert.alert('Couldn’t restore', r.error);
+  };
+  const useCode = () => {
+    if (!tryReviewCode(code)) { Alert.alert('Code not recognised', 'Please check the code and try again.'); return; }
+    setCodeOpen(false); setCode('');
+    Alert.alert('Code accepted', 'Every lesson is now open on this phone.', [{ text: 'Let’s go', onPress: home }]);
   };
   const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£5.99';
   const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
@@ -117,7 +124,7 @@ export default function Paywall() {
           {yr ? `Free for 7 days, then ${yearPrice} a year.` : `${monthPrice} a month.`} Renews automatically until you cancel. Cancel any time in your phone’s subscription settings.
         </T>
         <View style={[s.row, { justifyContent: 'center', gap: 18 }]}>
-          {([['Restore purchases', doRestore], ['Terms', () => Linking.openURL('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/')], ['Privacy', () => Linking.openURL('https://meetbagha.com/privacy/')]] as const).map(([t, go]) => (
+          {([['Restore purchases', doRestore], ['Terms', () => Linking.openURL('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/')], ['Privacy', () => Linking.openURL('https://meetbagha.com/privacy/')], ['Have a code?', () => setCodeOpen(true)]] as const).map(([t, go]) => (
             <Pressable key={t} accessibilityRole="link" disabled={busy} onPress={go}><Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute, textDecorationLine: 'underline' }}>{t}</Text></Pressable>
           ))}
         </View>
@@ -132,6 +139,17 @@ export default function Paywall() {
               style={{ fontFamily: F.head, fontSize: 24, textAlign: 'center', padding: 12, borderRadius: 16, borderWidth: 3, borderColor: C.line, color: C.ink }} />
             <Btn kind="yellow" title="Continue" onPress={gateOk} />
             <Btn kind="ghost" title="Cancel" onPress={() => { setAns(''); if (gate?.entry) { setGate(null); router.back(); } else setGate(null); }} />
+          </View>
+        </View>
+      </Modal>
+      <Modal visible={codeOpen} transparent animationType="fade" onRequestClose={() => setCodeOpen(false)}>
+        <View style={{ flex: 1, backgroundColor: 'rgba(20,40,30,.55)', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+          <View style={{ backgroundColor: '#fff', borderRadius: 24, padding: 20, gap: 12, width: '100%', maxWidth: 360 }}>
+            <T kind="h2" style={{ fontSize: 24 }}>Enter your code</T>
+            <TextInput value={code} onChangeText={setCode} autoCapitalize="characters" autoCorrect={false} autoFocus accessibilityLabel="Code" onSubmitEditing={useCode}
+              style={{ fontFamily: F.head, fontSize: 22, textAlign: 'center', padding: 12, borderRadius: 16, borderWidth: 3, borderColor: C.line, color: C.ink }} />
+            <Btn kind="yellow" title="Use code" onPress={useCode} />
+            <Btn kind="ghost" title="Cancel" onPress={() => { setCode(''); setCodeOpen(false); }} />
           </View>
         </View>
       </Modal>
