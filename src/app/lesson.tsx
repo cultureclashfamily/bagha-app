@@ -108,7 +108,7 @@ export default function Lesson() {
     <Screen footer={nextBtn(taps > 0)}>
       {top}
       <T kind="label" style={{ color: C.green }}>SAY IT</T>
-      <T kind="h2">Your turn! Say it out loud like Bagha.</T>
+      <T kind="h2">{['Say it 3 times', 'Say it again', 'One last time', 'Great! You said it 3 times'][taps]}</T>
       <Card style={s.center}><T kind="rom">{sayOf(st.id, name)}</T><T kind="mute">{enOf(st.id, name)}</T></Card>
       <View style={s.row}><HearBtn id={st.id} label="Hear Bagha say it" ghost /></View>
       <View style={[s.row, { justifyContent: 'center' }]}>{[0, 1, 2].map(n => <View key={n} style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: n < taps ? C.green : C.line }} />)}</View>
