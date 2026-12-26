@@ -4,6 +4,8 @@ import json, os, sys, time, urllib.request, urllib.error, jwt
 KEY = open(os.environ['ASC_KEY_PATH']).read()
 APP, PRODUCT, GBP = '6850563488', 'bagha_pro_monthly', '7.99'
 DRY = os.environ.get('DRY') == '1'
+import datetime
+START = (datetime.date.today() + datetime.timedelta(days=1)).isoformat()   # Apple needs a future date for a change
 def tok():
     return jwt.encode({'iss': os.environ['ASC_ISSUER'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'},
                       KEY, algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'})
@@ -37,7 +39,7 @@ for p in points:
 if DRY: sys.exit(0)
 ok = 0
 for p in points:
-    body = {'data': {'type': 'subscriptionPrices', 'attributes': {'preserveCurrentPrice': True},
+    body = {'data': {'type': 'subscriptionPrices', 'attributes': {'preserveCurrentPrice': True, 'startDate': START},
             'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sub}},
                               'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': p['id']}}}}}
     try: call('/v1/subscriptionPrices', body); ok += 1
