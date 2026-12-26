@@ -61,7 +61,7 @@ export default function Paywall() {
     setCodeOpen(false); setCode('');
     Alert.alert('Code accepted', 'Every lesson is now open on this phone.', [{ text: 'Let’s go', onPress: home }]);
   };
-  const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£5.99';
+  const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£7.99';
   const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
     const on = plan === id;
     return (
