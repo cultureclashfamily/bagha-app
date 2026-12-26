@@ -1,0 +1,17 @@
+name: App Store price
+on:
+  workflow_dispatch:
+    inputs:
+      dry: { default: '1' }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography
+      - run: printf '%s' "$ASC" > /home/runner/asc.p8
+        env: { ASC: '${{ secrets.ASC_API_KEY }}' }
+      - run: python3 scripts/asc_price.py
+        env: { ASC_KEY_PATH: /home/runner/asc.p8, DRY: '${{ inputs.dry }}', ASC_KEY_ID: UC8P94MBBQ, ASC_ISSUER: a2e8f2ee-48cf-483a-bc7e-799c62671c1f }
+      - if: always()
+        run: rm -f /home/runner/asc.p8
