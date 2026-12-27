@@ -24,7 +24,8 @@ export const PH: Record<string, Phrase> = {
     "track": "kids",
     "en": "I'm fine",
     "when": "Answering how you are",
-    "rom": "Ami bála asi"
+    "rom": "Ami bála aci",
+    "checked": true
   },
   "k5": {
     "track": "kids",
