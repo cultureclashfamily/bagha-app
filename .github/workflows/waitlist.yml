@@ -1,0 +1,26 @@
+name: Export Android waitlist
+on: workflow_dispatch
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the waitlist as CSV
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/storage/kv/namespaces"
+          kv=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api?per_page=100" | jq -r '.result[] | select(.title=="bagha-family") | .id' | head -1)
+          echo "email,signed_up,platform,source" > waitlist.csv
+          cursor=""
+          while :; do
+            page=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api/$kv/keys?prefix=wl:&limit=1000${cursor:+&cursor=$cursor}")
+            for k in $(echo "$page" | jq -r '.result[].name'); do
+              v=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api/$kv/values/$(jq -rn --arg k "$k" '$k|@uri')")
+              echo "${k#wl:},$(echo "$v" | jq -r '[.at,.platform,.src]|@csv')" >> waitlist.csv
+            done
+            cursor=$(echo "$page" | jq -r '.result_info.cursor // empty'); [ -z "$cursor" ] && break
+          done
+          echo "Signups: $(($(wc -l < waitlist.csv)-1))"
+      - uses: actions/upload-artifact@v4
+        with: { name: waitlist, path: waitlist.csv, retention-days: 3 }

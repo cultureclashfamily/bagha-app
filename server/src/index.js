@@ -1,6 +1,7 @@
 // Ask Bagha: answers "What does X mean?" and "How do I say X?" in Sylheti.
 // The Claude API key lives only here, as a secret (ANTHROPIC_API_KEY). The app never sees it.
 // Bagha answers from the family's phrase list first, and says clearly when an answer is only a guess.
+import { waitlistRoute } from './waitlist.js';
 import BANK from '../bank.json';
 import { familyRoute } from './family.js';
 
@@ -82,6 +83,8 @@ export default {
     if (request.method === 'OPTIONS') return new Response(null, { headers: CORS });
     const url = new URL(request.url);
     if (request.method === 'GET' && url.pathname === '/') return reply({ ok: true, phrases: BANK.length, family: !!env.FAM });
+    const wl = await waitlistRoute(request, url, env, reply);
+    if (wl) return wl;
     const fam = await familyRoute(request, url, env, reply);
     if (fam) return fam;
     if (request.method !== 'POST' || url.pathname !== '/ask') return reply({ error: 'not_found' }, 404);
