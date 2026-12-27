@@ -31,7 +31,6 @@ export const AUDIO: Record<string, number> = {
   k20: require("../assets/audio/k20.mp3"),
   k3: require("../assets/audio/k3.mp3"),
   k4: require("../assets/audio/k4.mp3"),
-  k5: require("../assets/audio/k5.mp3"),
   k6: require("../assets/audio/k6.mp3"),
   k7: require("../assets/audio/k7.mp3"),
   k8: require("../assets/audio/k8.mp3"),
