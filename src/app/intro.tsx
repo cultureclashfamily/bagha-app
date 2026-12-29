@@ -13,7 +13,7 @@ export default function Intro() {
   const { me, all, today } = app;
   const ahead = useLocalSearchParams<{ ahead?: string }>().ahead === '1';
   if (!me) return null;
-  const c = cur(me, today), early = ahead && c.doneToday, les = forLearner(nextLesson(me, today, early), me), sad = c.missed >= 2 || c.happy < 45;
+  const c = cur(me, today), early = ahead && c.doneToday && me.earlyDay !== today, les = forLearner(nextLesson(me, today, early), me), sad = c.missed >= 2 || c.happy < 45;
   const chat = les.kind === 'chat';
   const ids = chat ? [...new Set((les.lines || []).filter(l => l[0] === 'you').map(l => l[1]))] : les.ids;
   return (
