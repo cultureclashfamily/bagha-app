@@ -11,6 +11,8 @@ export type Learner = {
   startDay: number; lastDone: number | null; streak: number; best: number;
   happy: number; shields: number; done: number[]; scores: Score[];
   lessons: Record<Track, number>; lastScore?: number; lastQs?: number;
+  /** The day they last did tomorrow's lesson early: only one early lesson a day. */
+  earlyDay?: number;
   // from onboarding
   gender?: Gender; why?: string[]; level?: string; goal?: string; remind?: string;
   upd?: number; // when this learner last changed (for syncing between phones)
@@ -100,7 +102,7 @@ export function complete(q: Learner, today: number, title: string, score: number
   if (c.doneToday) {
     s.happy = Math.min(100, c.happy + 5);
     // Tomorrow's lesson done early: moves the path on; the streak still counts one lesson a day.
-    if (ahead) s.lessons[s.track] = (s.lessons[s.track] || 0) + 1;
+    if (ahead && q.earlyDay !== today) { s.lessons[s.track] = (s.lessons[s.track] || 0) + 1; s.earlyDay = today; }
   } else {
     let st: number;
     if (s.lastDone != null && c.gap === 1) st = s.streak + 1;
@@ -113,6 +115,6 @@ export function complete(q: Learner, today: number, title: string, score: number
     s.lessons[s.track] = (s.lessons[s.track] || 0) + 1;
   }
   s.lastScore = score; s.lastQs = qs;
-  s.scores.push({ d: today, t: title, sc: score, of: qs, bonus: c.doneToday && !ahead });
+  s.scores.push({ d: today, t: title, sc: score, of: qs, bonus: c.doneToday && !(ahead && q.earlyDay !== today) });
   return { learner: s, result: { wasSad, usedShield, before: c.happy, after: cur(s, today).happy } };
 }
