@@ -1,0 +1,40 @@
+name: Usage summary (counts only)
+on: workflow_dispatch
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Count lessons across all phones (no names or emails printed)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT/storage/kv/namespaces"
+          kv=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api?per_page=100" | jq -r '.result[] | select(.title=="bagha-family") | .id' | head -1)
+          mkdir -p fams; cursor=""; n=0
+          while :; do
+            page=$(curl -s -H "Authorization: Bearer $CF_TOKEN" "$api/$kv/keys?prefix=fam:&limit=1000${cursor:+&cursor=$cursor}")
+            for k in $(echo "$page" | jq -r '.result[].name'); do
+              n=$((n+1)); curl -s -H "Authorization: Bearer $CF_TOKEN" "$api/$kv/values/$(jq -rn --arg k "$k" '$k|@uri')" > fams/$n.json &
+              [ $((n % 20)) -eq 0 ] && wait
+            done; wait
+            cursor=$(echo "$page" | jq -r '.result_info.cursor // empty'); [ -z "$cursor" ] && break
+          done
+          python3 - <<'PY'
+          import json,glob,time,collections as C
+          today=int((time.time())//86400)  # UTC day, close enough for UK
+          fams=[json.load(open(f)) for f in glob.glob('fams/*.json')]
+          L=[p for f in fams for p in (f.get('profiles') or [])]
+          done=lambda p: len(set(p.get('done') or []))
+          print('Phones/families:',len(fams)); print('Learners:',len(L))
+          print('Kids track:',sum(p.get('track')=='kids' for p in L),' Adults track:',sum(p.get('track')=='adults' for p in L))
+          started=[p for p in L if done(p)>0]; print('Did at least 1 lesson:',len(started))
+          print('Lesson days per learner:',dict(sorted(C.Counter(min(done(p),10) for p in L).items())),'(10 = 10+)')
+          for d,lab in [(0,'today'),(1,'yesterday'),(2,'2 days ago')]:
+              print('Learned on',lab+':',sum(today-d in set(p.get('done') or []) for p in L))
+          print('Active in last 3 days:',sum(any(today-d in set(p.get('done') or []) for d in range(3)) for p in L))
+          print('Came back on a 2nd day:',sum(done(p)>=2 for p in L))
+          print('Total lessons (sum of lessons counters):',sum(sum((p.get('lessons') or {}).values()) for p in L))
+          print('Streak 3+:',sum((p.get('streak') or 0)>=3 for p in L))
+          fam_multi=sum(len(f.get('profiles') or [])>1 for f in fams); print('Families with 2+ learners:',fam_multi)
+          PY
