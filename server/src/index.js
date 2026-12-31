@@ -94,6 +94,14 @@ export default {
     try { body = await request.json(); } catch { return reply({ error: 'bad_request' }, 400); }
     const question = clip(body && body.q, MAX_QUESTION);
     if (!question) return reply({ error: 'empty' }, 400);
+    // Questions from the website (not the app) are capped per visitor per day, to keep AI costs down.
+    const origin = request.headers.get('Origin') || '';
+    if (env.FAM && /meetbagha\.com/.test(origin)) {
+      const ip = request.headers.get('CF-Connecting-IP') || 'x', rk = `askweb:${new Date().toISOString().slice(0, 10)}:${ip}`;
+      const n = Number(await env.FAM.get(rk)) || 0;
+      if (n >= 8) return reply({ error: 'limit' }, 429);
+      await env.FAM.put(rk, String(n + 1), { expirationTtl: 60 * 60 * 26 });
+    }
 
     const callClaude = async payload => {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
