@@ -40,6 +40,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => { load().then(s => { setAll(s); setReady(true); }); }, []);
   // Keep the Home Screen widget's streak and Bagha's mood up to date.
   useEffect(() => { if (ready) syncWidget(all); }, [ready, all]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { if (ready) syncWidget(all, true); }, [ready]); // refresh the widget every time the app opens
   const commit = useCallback((s: AppState) => { setAll(s); save(s); }, []);
 
   // Family save: push this phone's learners and pull everyone else's. Runs on open, when the app comes back,
@@ -73,7 +75,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(t);
   }, [ready, profilesKey, syncNow]);
   useEffect(() => {
-    const sub = RNAppState.addEventListener('change', st => { if (st === 'active') syncNow(); });
+    const sub = RNAppState.addEventListener('change', st => { if (st === 'active') { syncWidget(allRef.current, true); syncNow(); } });
     return () => sub.remove();
   }, [syncNow]);
 

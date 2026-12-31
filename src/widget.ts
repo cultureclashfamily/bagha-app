@@ -17,7 +17,8 @@ function phraseOfDay(track: 'kids' | 'adults', day: number) {
 }
 
 let last = '';
-export function syncWidget(s: AppState) {
+// force: write and refresh even if nothing changed (when the app opens), so a widget iOS hasn't refreshed catches up.
+export function syncWidget(s: AppState, force = false) {
   if (Platform.OS !== 'ios') return;
   const q = s.profiles.find((p) => p.id === s.active) || s.profiles[0];
   const day = realDay();
@@ -26,10 +27,11 @@ export function syncWidget(s: AppState) {
     ? { has: 1, lastDone: q.lastDone ?? -1, startDay: q.startDay, streak: q.streak, shields: q.shields, happy: q.happy, name: q.name, rom: ph.rom, en: ph.en }
     : { has: 0, lastDone: -1, startDay: day, streak: 0, shields: 0, happy: 70, name: '', rom: ph.rom, en: ph.en };
   const json = JSON.stringify(data);
-  if (json === last) return;
+  if (json === last && !force) return;
   last = json;
   try {
     new ExtensionStorage(GROUP).set('bagha', json);
+    ExtensionStorage.reloadWidget('BaghaWidget');
     ExtensionStorage.reloadWidget();
   } catch { /* the widget isn't in this build */ }
 }
