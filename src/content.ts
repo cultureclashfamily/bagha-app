@@ -142,14 +142,14 @@ export const PH: Record<string, Phrase> = {
     "track": "adults",
     "en": "Father-in-law",
     "when": "Talking about your in-laws",
-    "rom": "Hor",
+    "rom": "Howr",
     "checked": true
   },
   "a5": {
     "track": "adults",
     "en": "Mother-in-law",
     "when": "Talking about your in-laws",
-    "rom": "Hori",
+    "rom": "Howri",
     "checked": true
   },
   "a6": {
@@ -363,6 +363,18 @@ export const PH: Record<string, Phrase> = {
     "when": "Counting",
     "rom": "Shat"
   },
+  "k133": {
+    "track": "kids",
+    "en": "Eight",
+    "when": "Counting",
+    "rom": "At"
+  },
+  "k134": {
+    "track": "kids",
+    "en": "Nine",
+    "when": "Counting",
+    "rom": "Noy"
+  },
   "k44": {
     "track": "kids",
     "en": "Ten",
@@ -511,7 +523,7 @@ export const PH: Record<string, Phrase> = {
     "track": "adults",
     "en": "Children",
     "when": "Talking about your children",
-    "rom": "Fua-furi"
+    "rom": "Baicchain"
   },
   "a36": {
     "track": "adults",
@@ -925,7 +937,7 @@ export const PH: Record<string, Phrase> = {
     "track": "kids",
     "en": "Watching TV",
     "when": "After school",
-    "rom": "TV dekha"
+    "rom": "TV dekharam"
   },
   "k106": {
     "track": "kids",
@@ -991,7 +1003,7 @@ export const PH: Record<string, Phrase> = {
     "track": "kids",
     "en": "I made my bed",
     "when": "Being helpful",
-    "rom": "Ami bisna thik korsi"
+    "rom": "Ami bed thik korsi"
   },
   "k117": {
     "track": "kids",
@@ -1016,12 +1028,6 @@ export const PH: Record<string, Phrase> = {
     "en": "I'm ready!",
     "when": "Before leaving",
     "rom": "Ami tiyar"
-  },
-  "k121": {
-    "track": "kids",
-    "en": "Feed the dog",
-    "when": "Doing chores",
-    "rom": "Kuttare khani deo"
   },
   "k122": {
     "track": "kids",
@@ -1075,7 +1081,7 @@ export const PH: Record<string, Phrase> = {
     "track": "kids",
     "en": "Dad",
     "when": "Calling your dad",
-    "rom": "Baba"
+    "rom": "Abu"
   },
   "k131": {
     "track": "kids",
@@ -1190,12 +1196,6 @@ export const PH: Record<string, Phrase> = {
     "en": "Chef",
     "when": "Talking about jobs",
     "rom": "Baburshi"
-  },
-  "a69": {
-    "track": "adults",
-    "en": "Fisherman",
-    "when": "Talking about jobs",
-    "rom": "Maimal"
   },
   "a70": {
     "track": "adults",
@@ -1327,7 +1327,7 @@ export const PH: Record<string, Phrase> = {
     "track": "adults",
     "en": "These are my children",
     "when": "Introducing your children",
-    "rom": "Ita amar fua-furi"
+    "rom": "Ita amar bachian"
   },
   "a92": {
     "track": "adults",
@@ -1357,7 +1357,7 @@ export const PH: Record<string, Phrase> = {
     "track": "adults",
     "en": "I can do it",
     "when": "Being confident",
-    "rom": "Ami kora fari"
+    "rom": "Ami kor tha fari"
   },
   "a97": {
     "track": "adults",
@@ -1387,7 +1387,7 @@ export const PH: Record<string, Phrase> = {
     "track": "adults",
     "en": "I want tea",
     "when": "At someone's house",
-    "rom": "Ami sa khaitam sai"
+    "rom": "Ami sa khaitam"
   },
   "a102": {
     "track": "adults",
@@ -1695,6 +1695,8 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
             "k41",
             "k42",
             "k43",
+            "k133",
+            "k134",
             "k44"
           ]
         }
@@ -1907,7 +1909,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
         {
           "t": "Helping at home",
           "ids": [
-            "k121",
             "k122",
             "k123",
             "k124"
@@ -2116,7 +2117,6 @@ export const UNITS: Record<"kids" | "adults", Unit[]> = {
           "t": "Food and study",
           "ids": [
             "a68",
-            "a69",
             "a70",
             "a71"
           ]
