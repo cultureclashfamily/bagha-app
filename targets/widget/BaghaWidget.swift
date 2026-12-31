@@ -83,7 +83,9 @@ struct Provider: TimelineProvider {
         if let t = cal.date(byAdding: .hour, value: i, to: nextHour) { entries.append(entry(for: b, at: t)) }
       }
     }
-    completion(Timeline(entries: entries, policy: .atEnd))
+    // Re-read the app's data every hour too, so the streak can't go stale if iOS skips a refresh.
+    let again = cal.nextDate(after: now, matching: DateComponents(minute: 0), matchingPolicy: .nextTime) ?? now.addingTimeInterval(3600)
+    completion(Timeline(entries: entries, policy: .after(again)))
   }
 }
 
