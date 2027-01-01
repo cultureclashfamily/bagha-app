@@ -61,7 +61,7 @@ export default function Home() {
             </View>
             <View style={{ width: 104, height: 104, borderRadius: 52, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}><Image resizeMode="contain" source={IMAGES[pick('talk', 3)]} style={{ width: 88, height: 88 }} /></View>
           </View>
-          <Btn kind="yellow" title={sad ? 'Cheer him up' : 'Start lesson'} onPress={() => router.push('/intro')} />
+          <Btn kind="yellow" title={!(me.done || []).length ? 'Start first lesson' : sad ? 'Cheer him up' : 'Start lesson'} onPress={() => router.push('/intro')} />
         </>
       )}
 
