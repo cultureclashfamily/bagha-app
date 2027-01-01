@@ -86,7 +86,7 @@ export default function Paywall() {
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
-          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'week' ? 'READY FOR YOUR NEXT LESSON?' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
+          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'family' ? 'LEARN TOGETHER AS A FAMILY' : from === 'week' ? 'READY FOR YOUR NEXT LESSON?' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
           <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : 'Join Bagha on a Sylheti adventure!'}</T>
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
