@@ -1,6 +1,7 @@
 // App-wide state: the learners on this phone, onboarding answers and the lesson in progress.
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState as RNAppState } from 'react-native';
+import { updateOnResume } from './updates';
 import { createFamily, mergeLearners, syncFamily } from './family';
 import { AppState, Gender, Learner, Result, Track, load, newLearner, realDay, save } from './store';
 import type { Lesson } from './content';
@@ -70,7 +71,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(t);
   }, [ready, profilesKey, syncNow]);
   useEffect(() => {
-    const sub = RNAppState.addEventListener('change', st => { if (st === 'active') syncNow(); });
+    const sub = RNAppState.addEventListener('change', st => { if (st === 'active') { syncNow(); updateOnResume(); } });
     return () => sub.remove();
   }, [syncNow]);
 
