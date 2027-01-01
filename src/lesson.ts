@@ -37,7 +37,7 @@ export function startLesson(app: ReturnType<typeof useApp>, idx?: number, ahead 
   const me = app.me; if (!me) return;
   const practice = idx != null;
   const ls = LESSONS[me.track], n = practice ? idx! : lessonNo(me, app.today, ahead), lesson = forLearner(ls[n % ls.length], me);
-  // After the free week, new lessons need the family plan (practising old ones stays free).
+  // After the first lesson, new lessons need the free trial or a plan (practising old ones stays free).
   if (!practice && n >= FREE_LESSONS && paymentsOn() && !isPro()) { router.push({ pathname: '/paywall', params: { gate: 'entry', from: 'week' } }); return; }
   const pool = Object.keys(PH).filter(k => PH[k].track === me.track);
   const others = (id: string, key: 'en' | 'rom') => shuffle(pool.filter(k => k !== id && PH[k][key] !== PH[id][key])).slice(0, 2);

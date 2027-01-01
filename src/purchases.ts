@@ -6,8 +6,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeModules, Platform } from 'react-native';
 
 export const ENTITLEMENT = 'bagha_pro';
-/** The first week (one lesson a day) is free on every path. */
-export const FREE_LESSONS = 7;
+/** Only the first (taster) lesson is free: after it, the 7-day free trial or a plan is needed to keep going. */
+export const FREE_LESSONS = 1;
 export type PlanId = 'year' | 'month';
 
 const KEY = Platform.OS === 'ios' ? process.env.EXPO_PUBLIC_RC_APPLE_KEY : Platform.OS === 'android' ? process.env.EXPO_PUBLIC_RC_GOOGLE_KEY : undefined;
