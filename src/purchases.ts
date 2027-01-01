@@ -88,7 +88,7 @@ export function usePro() {
   return useSyncExternalStore(subscribe, () => pro, () => false);
 }
 
-export type StorePrices = { year?: string; month?: string; trial?: boolean };
+export type StorePrices = { year?: string; month?: string; trial?: boolean; yearPerMonth?: string; save?: number };
 
 /** Prices as the store shows them in the person's own currency. */
 export async function loadPrices(): Promise<StorePrices> {
@@ -96,7 +96,13 @@ export async function loadPrices(): Promise<StorePrices> {
   if (!P) return {};
   try {
     const o = (await P.getOfferings()).current;
-    return { year: o?.annual?.product.priceString, month: o?.monthly?.product.priceString, trial: !!o?.annual?.product.introPrice };
+    const y = o?.annual?.product, m = o?.monthly?.product;
+    let yearPerMonth: string | undefined, save: number | undefined;
+    try {
+      if (y?.price && y.currencyCode) yearPerMonth = new Intl.NumberFormat(undefined, { style: 'currency', currency: y.currencyCode }).format(Math.floor((y.price / 12) * 100) / 100);
+      if (y?.price && m?.price) save = Math.round((1 - y.price / (m.price * 12)) * 100);
+    } catch {}
+    return { year: y?.priceString, month: m?.priceString, trial: !!y?.introPrice, yearPerMonth, save };
   } catch { return {}; }
 }
 

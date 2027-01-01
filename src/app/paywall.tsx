@@ -62,14 +62,16 @@ export default function Paywall() {
     Alert.alert('Code accepted', 'Every lesson is now open on this phone.', [{ text: 'Let’s go', onPress: home }]);
   };
   const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£7.99';
-  const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string) => {
+  // Saving shown as a badge and a per-month line; the billed yearly price stays the biggest (Apple rule). UK prices until the store answers.
+  const yearPerMonth = prices.year ? prices.yearPerMonth : '£3.33', save = prices.year ? prices.save : 58;
+  const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string, per?: string) => {
     const on = plan === id;
     return (
       <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => setPlan(id)}
         style={{ flex: 1, backgroundColor: on ? C.mint : '#fff', borderWidth: 3, borderColor: on ? C.green : C.line, borderRadius: 20, padding: 12, gap: 1 }}>
         {badge && <View style={{ position: 'absolute', top: -11, right: 8, backgroundColor: C.orange, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3 }}>
           <Text style={{ color: '#fff', fontFamily: F.black, fontSize: 11, letterSpacing: 0.5 }}>{badge}</Text></View>}
-        <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink }}>{price}</Text>
+        <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink }}>{price}{per ? <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute }}>{per}</Text> : null}</Text>
         <Text style={{ fontFamily: F.black, fontSize: 16, color: C.ink }}>{title}</Text>
         <Text style={{ fontFamily: F.body, fontSize: 12.5, color: C.mute, lineHeight: 16 }}>{sub}</Text>
       </Pressable>
@@ -113,8 +115,10 @@ export default function Paywall() {
           <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
-          {planCard('year', 'Yearly', yearPrice, prices.year ? '7 days free, then billed yearly' : '7 days free, then £3.33 a month', 'BEST VALUE')}
-          {planCard('month', 'Monthly', monthPrice, 'No free trial')}
+          {yearPerMonth
+            ? planCard('year', 'Yearly', yearPrice, `Just ${yearPerMonth} a month · 7 days free`, save && save > 0 ? `SAVE ${save}%` : 'BEST VALUE', ' /year')
+            : planCard('year', 'Yearly', yearPrice, '7 days free, then billed yearly', 'BEST VALUE')}
+          {planCard('month', 'Monthly', monthPrice, 'No free trial', undefined, ' /month')}
         </View>
       </View>
       <View style={[s.footer, { gap: 8 }]}>
