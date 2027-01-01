@@ -116,7 +116,7 @@ export default function Paywall() {
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
           {yearPerMonth
-            ? planCard('year', 'Yearly', yearPrice, `Just ${yearPerMonth} a month · 7 days free`, save && save > 0 ? `SAVE ${save}%` : 'BEST VALUE', ' /year')
+            ? planCard('year', 'Yearly', yearPrice, `Just ${yearPerMonth} a month\n7 days free`, save && save > 0 ? `SAVE ${save}%` : 'BEST VALUE', ' /year')
             : planCard('year', 'Yearly', yearPrice, '7 days free, then billed yearly', 'BEST VALUE')}
           {planCard('month', 'Monthly', monthPrice, 'No free trial', undefined, ' /month')}
         </View>
