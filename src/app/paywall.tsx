@@ -6,7 +6,7 @@ import { LESSONS } from '../content';
 import { Hero } from '../Hero';
 import { IMAGES } from '../images';
 import { PCOL } from '../onboarding';
-import { buy, loadPrices, paymentsOn, PlanId, restore, StorePrices, tryReviewCode } from '../purchases';
+import { buy, isPro, loadPrices, paymentsOn, PlanId, restore, StorePrices, tryReviewCode } from '../purchases';
 import { useApp } from '../state';
 import type { Gender } from '../store';
 import { C, F } from '../theme';
@@ -81,11 +81,12 @@ export default function Paywall() {
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['bottom', 'left', 'right']}>
       <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
-        <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>
+        {/* No close button: after lesson 1 the free trial (or a plan) is needed to carry on. */}
+        {(!paymentsOn() || isPro()) && <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>}
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
-          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'week' ? 'YOUR FREE WEEK IS DONE' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
+          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'week' ? 'READY FOR YOUR NEXT LESSON?' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
           <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : 'Join Bagha on a Sylheti adventure!'}</T>
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
