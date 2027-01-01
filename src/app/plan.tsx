@@ -17,6 +17,7 @@ export default function Plan() {
   const short = useWindowDimensions().height < 760; // small phones: tighter so nothing scrolls
   if (!me) return null;
   const kids = me.track === 'kids', name = me.name;
+  const adding = !!app.all.pwSeen; // the first learner has already been through sign-up and the paywall
   const outs = WHY[me.track].filter(([v]) => ob.why.includes(v)).slice(0, 2).map(w => w[2])
     .concat(['know over 50 everyday phrases', kids ? 'make Nani smile every time they speak' : 'greet the family like a natural', 'keep Bagha happy with a daily streak']).slice(0, 4);
   const league: [string, Gender, number, ImgName, string, boolean?][] = [
@@ -25,7 +26,10 @@ export default function Plan() {
     [kids ? name : `${name} (you)`, me.gender || 'man', 0, 'waiting', 'Starting today', true],
   ];
   return (
-    <Screen scroll={false} style={{ gap: short ? 6 : 9 }} footer={<Btn kind="yellow" title="Learn with Bagha" style={{ minHeight: 60 }}
+    <Screen scroll={false} style={{ gap: short ? 6 : 9 }} footer={adding
+      // Adding a family member: go to their home screen; their first lesson starts from there when they're with you.
+      ? <Btn kind="yellow" title={`Go to ${name}’s lessons`} style={{ minHeight: 60 }} onPress={() => router.replace('/(tabs)')} />
+      : <Btn kind="yellow" title="Learn with Bagha" style={{ minHeight: 60 }}
       onPress={() => (kids ? router.push('/handover') : startTaster(app, false))} />}>
       <ObTop step={7} />
       <View style={[s.row, { gap: 12 }]}>
