@@ -7,6 +7,7 @@ import { IMAGES } from '../images';
 import { useApp } from '../state';
 import { complete, enOf, pick, sayOf } from '../store';
 import { C, F } from '../theme';
+import { lessonOpen } from '../updates';
 import { Bar, Btn, Card, IconBtn, Screen, T, s } from '../ui';
 
 function HearBtn({ id, label = 'Play', slow, ghost }: { id: string; label?: string; slow?: boolean; ghost?: boolean }) {
@@ -56,6 +57,7 @@ export default function Lesson() {
   const st = session?.steps[i];
   // New phrases play automatically when they appear.
   const autoId = st && (st.k === 'listen' || (st.k === 'chat' && st.who === 'them')) ? st.id : null;
+  useEffect(() => { lessonOpen.v = true; return () => { lessonOpen.v = false; }; }, []);
   useEffect(() => { if (autoId) playPhrase(autoId); }, [i, autoId]);
   if (!me || !session || !st) return null;
 
