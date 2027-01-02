@@ -29,13 +29,13 @@ export default function Setup() {
     if (p) return;
     const main = all.profiles[0];
     if (main) app.updateMe(main, { pending: [] });
-    router.replace('/(tabs)');
+    router.replace(all.profiles.length > 1 ? '/first' : '/(tabs)');
   }, [p]);
   if (!p) return null;
   const kid = p.k === 'child', she = g === 'girl' || g === 'woman', he = g === 'boy' || g === 'man';
   const pr = she ? 'she' : he ? 'he' : 'they';
   const track = kid ? 'kids' : 'adults';
-  const heroH = Math.min(width * 0.66, 320);
+  const heroH = Math.max(150, Math.min(width * 0.5, height * 0.26, 260));
   const t = Math.min(0.75, heroH / height), u = Math.max(0, Math.min(1, t / 0.48));
   const mix = (a: number, b: number) => Math.round(a + (b - a) * u).toString(16).padStart(2, '0');
   const fade = '#' + mix(0x0a, 0x0e) + mix(0x5f, 0x8a) + mix(0x43, 0x60);
@@ -45,15 +45,15 @@ export default function Setup() {
     app.addLearner({ ...emptyOb(), track, gender: g, name: p.n, age, level: lvl, goal: '3' });
     router.replace({ pathname: '/setup', params: { i: String(i + 1) } });
   };
-  const chip = (on: boolean) => ({ minHeight: 46, paddingHorizontal: 16, borderRadius: 14, justifyContent: 'center' as const, backgroundColor: on ? C.yellow : '#fff', borderWidth: 2, borderColor: on ? '#fff' : 'transparent' });
-  const lab = { fontFamily: F.black, fontSize: 13, color: '#fff', letterSpacing: 0.5, marginTop: 14, marginBottom: 7 } as const;
+  const chip = (on: boolean) => ({ minHeight: 42, paddingHorizontal: 8, borderRadius: 14, justifyContent: 'center' as const, backgroundColor: on ? C.yellow : '#fff', borderWidth: 2, borderColor: on ? '#fff' : 'transparent' });
+  const lab = { fontFamily: F.black, fontSize: 13, color: '#fff', letterSpacing: 0.5, marginTop: 10, marginBottom: 6 } as const;
   const Q = (s: string) => (pr === 'they' ? s.replace('IS PR', 'ARE THEY').replace('DOES PR', 'DO THEY') : s.replace('PR', pr.toUpperCase()));
   return (
     <View style={{ flex: 1, backgroundColor: '#0A5F43' }}>
       <Image source={BG} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, width, height: '100%' }} />
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
-        <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} height={heroH} focus={0.7} />
+        <ScrollView contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} height={heroH} focus={0.35} />
           <View style={{ paddingHorizontal: 20, marginTop: -10 }}>
             {list.length > 1 && <Text style={{ fontFamily: F.black, fontSize: 13, color: '#fff', opacity: 0.9, textAlign: 'center' }}>{i + 1} OF {list.length}</Text>}
             <Text style={{ fontFamily: F.head, fontSize: 30, lineHeight: 36, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>
@@ -71,28 +71,27 @@ export default function Setup() {
               ))}
             </View>
             <Text style={lab}>{Q('HOW OLD IS PR?')}</Text>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 6 }}>
               {AGES[track].map(a => (
-                <Pressable key={a} accessibilityRole="button" accessibilityState={{ selected: age === a }} onPress={() => { setAge(a); setErr(''); }} style={chip(age === a)}>
-                  <Text style={{ fontFamily: F.black, fontSize: 15, color: C.ink }}>{a}</Text>
+                <Pressable key={a} accessibilityRole="button" accessibilityState={{ selected: age === a }} onPress={() => { setAge(a); setErr(''); }} style={[chip(age === a), { flex: 1, paddingHorizontal: 0, alignItems: 'center' }]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: F.black, fontSize: 14, color: C.ink }}>{a}</Text>
                 </Pressable>
               ))}
             </View>
             <Text style={lab}>{Q('HOW MUCH SYLHETI DOES PR KNOW?')}</Text>
-            <View style={{ gap: 7 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6 }}>
               {LEVELS[track].map(([v, l]) => (
-                <Pressable key={v} accessibilityRole="button" accessibilityState={{ selected: lvl === v }} onPress={() => { setLvl(v); setErr(''); }} style={[chip(lvl === v), { minHeight: 48 }]}>
-                  <Text style={{ fontFamily: F.bold, fontSize: 15, color: C.ink }}>{l}</Text>
+                <Pressable key={v} accessibilityRole="button" accessibilityState={{ selected: lvl === v }} onPress={() => { setLvl(v); setErr(''); }} style={[chip(lvl === v), { minHeight: 52, width: '49%', paddingHorizontal: 10, alignItems: 'center' }]}>
+                  <Text style={{ fontFamily: F.bold, fontSize: 14, lineHeight: 17, color: C.ink, textAlign: 'center' }}>{l}</Text>
                 </Pressable>
               ))}
             </View>
-            <Text accessibilityLiveRegion="polite" style={{ minHeight: 20, marginTop: 8, fontFamily: F.bold, fontSize: 13, color: '#FFE08A', textAlign: 'center' }}>{err}</Text>
-          </View>
-          <View style={{ flexGrow: 1 }} />
-          <View style={{ paddingHorizontal: 18, paddingBottom: 10, paddingTop: 6 }}>
-            <Btn kind="yellow" title={next ? `Next: set up ${next.n}` : 'Done'} onPress={done} style={{ minHeight: 60, borderWidth: 3, borderColor: 'rgba(255,255,255,0.55)' }} />
+            <Text accessibilityLiveRegion="polite" style={{ minHeight: 18, marginTop: 4, fontFamily: F.bold, fontSize: 13, color: '#FFE08A', textAlign: 'center' }}>{err}</Text>
           </View>
         </ScrollView>
+        <View style={{ paddingHorizontal: 18, paddingBottom: 10, paddingTop: 6 }}>
+          <Btn kind="yellow" title={next ? `Next: set up ${next.n}` : 'Done'} onPress={done} style={{ minHeight: 60, borderWidth: 3, borderColor: 'rgba(255,255,255,0.55)' }} />
+        </View>
       </SafeAreaView>
     </View>
   );
