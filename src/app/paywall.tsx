@@ -9,7 +9,7 @@ import { PCOL } from '../onboarding';
 import { buy, isPro, loadPrices, paymentsOn, PlanId, restore, StorePrices, tryReviewCode } from '../purchases';
 import { useApp } from '../state';
 import type { Gender } from '../store';
-import { C, F } from '../theme';
+import { C, F, LEARNER_COLORS } from '../theme';
 import { Btn, IconBtn, T, s } from '../ui';
 
 const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Math.random() * 5) });
@@ -41,7 +41,6 @@ export default function Paywall() {
     const v = parseFloat(m[0].replace(',', '.')); if (!isFinite(v)) return undefined;
     return 'About ' + price.replace(m[0], (Math.round((v / names.length) * 100) / 100).toFixed(2)) + ' each';
   };
-  const happier = result ? Math.max(0, result.after - result.before) : 12;
 
   const gateOk = () => {
     if (!gate) return;
@@ -90,14 +89,14 @@ export default function Paywall() {
   };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['bottom', 'left', 'right']}>
-      <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
+      <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 500 }} />
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
         {/* No close button: after lesson 1 the free trial (or a plan) is needed to carry on. */}
         {((!paymentsOn() && Platform.OS !== 'web') || isPro()) && <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>}
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
-          <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'family' ? 'LEARN TOGETHER AS A FAMILY' : from === 'week' ? 'READY FOR YOUR NEXT LESSON?' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
+          {(from === 'family' || from === 'week') && <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'family' ? 'LEARN TOGETHER AS A FAMILY' : 'READY FOR YOUR NEXT LESSON?'}</T>}
           <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : names.length > 1 ? <>Are <Text style={{ color: C.green }}>{namesTxt}</Text> ready to join Bagha on their Sylheti adventure?</> : 'Join Bagha on a Sylheti adventure!'}</T>
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
@@ -112,19 +111,21 @@ export default function Paywall() {
             </View>
           ))}
         </ScrollView>}
-        <T kind="mute" style={{ fontSize: 13, textAlign: 'center' }}>
-          {ls.length} lessons on {me.track === 'kids' ? `${me.name}’s` : 'your'} path, <Text style={{ color: C.green, fontFamily: F.black }}>plus new ones every week</Text>.
-        </T>
         <View style={[s.row, { justifyContent: 'center', gap: 10 }]}>
           <View style={{ flexDirection: 'row' }}>
-            {(['self', 'woman', 'man', 'girl', 'boy', 'woman'] as const).map((g, i) => (
+            {(['self', 'woman', 'man', 'girl', 'boy', 'woman'] as const).map((g, i) => {
+              const who = fam.length ? names[i] : undefined;
+              return (
               <View key={i} style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 3, borderColor: '#fff', marginLeft: i ? -8 : 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
-                backgroundColor: g === 'self' ? PCOL[me.gender || 'boy'] : PCOL[g as Gender] }}>
-                {g === 'self' ? <Image resizeMode="contain" source={IMAGES.face} style={{ width: 26, height: 26 }} /> : <Text style={{ fontFamily: F.black, color: C.mute }}>+</Text>}
+                backgroundColor: who ? LEARNER_COLORS[i % LEARNER_COLORS.length] : g === 'self' ? PCOL[me.gender || 'boy'] : PCOL[g as Gender] }}>
+                {who ? <Text style={{ fontFamily: F.black, fontSize: 13, color: '#fff' }}>{who[0]?.toUpperCase()}</Text>
+                  : g === 'self' ? <Image resizeMode="contain" source={IMAGES.face} style={{ width: 26, height: 26 }} /> : <Text style={{ fontFamily: F.black, color: C.mute }}>+</Text>}
               </View>
-            ))}
+            ); })}
           </View>
-          <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>
+          {fam.length
+            ? <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>{fam.length} family member{fam.length > 1 ? 's' : ''} added</Text>{'\n'}{5 - fam.length > 0 ? `room for ${5 - fam.length} more, all on one plan.` : 'all on one plan.'}</Text>
+            : <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>}
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
           {yearPerMonth
