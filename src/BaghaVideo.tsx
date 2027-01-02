@@ -22,8 +22,8 @@ export const CLIPS = {
 };
 export type ClipName = keyof typeof CLIPS;
 const BY_MOOD: Partial<Record<Pool, ClipName>> = {
-  happy: 'happy', ready: 'hello', waiting: 'happy', sad: 'sad', tears: 'crying',
-  back: 'welcome', sleepy: 'sleeping', cheer: 'celebrate', talk: 'talking',
+  happy: 'welcome', ready: 'hello', waiting: 'welcome', sad: 'sad', tears: 'crying',
+  back: 'welcome', sleepy: 'sleeping', cheer: 'amazing', talk: 'talking',
 };
 
 function Clip({ clip, size, label }: { clip: ClipName; size: number; label: string }) {
