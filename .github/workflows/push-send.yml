@@ -1,0 +1,58 @@
+# Sends one notification to phones that have NOT started a free trial or plan (as they last told the server).
+# Dry run by default: it only counts who would get it. Set dry to 0 to really send. Nothing personal is printed.
+name: Send a nudge notification
+on:
+  workflow_dispatch:
+    inputs:
+      title: { description: 'Notification title', required: true, default: 'Bagha misses you! 🐯' }
+      body: { description: 'Notification text', required: true, default: 'He has been practising your phrase. Come and say it with him today.' }
+      audience: { description: 'not_pro (no trial or plan) or everyone', required: true, default: 'not_pro' }
+      dry: { description: '1 = count only, 0 = send', required: true, default: '1' }
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the phones and send
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TITLE: ${{ inputs.title }}
+          BODY: ${{ inputs.body }}
+          AUDIENCE: ${{ inputs.audience }}
+          DRY: ${{ inputs.dry }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          T, A = os.environ['CF_TOKEN'], os.environ['CF_ACCOUNT']
+          api = f'https://api.cloudflare.com/client/v4/accounts/{A}/storage/kv/namespaces'
+          def cf(path):
+              r = urllib.request.Request(api + path, headers={'Authorization': 'Bearer ' + T})
+              return urllib.request.urlopen(r).read()
+          kv = next(n['id'] for n in json.loads(cf('?per_page=100'))['result'] if n['title'] == 'bagha-family')
+          keys, cursor = [], ''
+          while True:
+              page = json.loads(cf(f'/{kv}/keys?prefix=push:&limit=1000' + (f'&cursor={cursor}' if cursor else '')))
+              keys += [k['name'] for k in page['result']]
+              cursor = (page.get('result_info') or {}).get('cursor') or ''
+              if not cursor: break
+          recs = []
+          for k in keys:
+              try: recs.append((k[5:], json.loads(cf(f'/{kv}/values/' + urllib.parse.quote(k, safe='')))))
+              except Exception: pass
+          want = [(t, r) for t, r in recs if os.environ['AUDIENCE'] == 'everyone' or not r.get('pro')]
+          print('Phones that can get notifications:', len(recs))
+          print('  iPhone:', sum(r.get('platform') == 'ios' for _, r in recs), ' Android:', sum(r.get('platform') == 'android' for _, r in recs))
+          print('  with a trial or plan:', sum(bool(r.get('pro')) for _, r in recs))
+          print('Would send to:', len(want), '(' + os.environ['AUDIENCE'] + ')')
+          if os.environ['DRY'] != '0':
+              print('Dry run: nothing sent.'); raise SystemExit
+          ok = bad = 0
+          for i in range(0, len(want), 100):
+              msgs = [{'to': t, 'title': os.environ['TITLE'], 'body': os.environ['BODY'], 'sound': 'default'} for t, _ in want[i:i + 100]]
+              req = urllib.request.Request('https://exp.host/--/api/v2/push/send', data=json.dumps(msgs).encode(),
+                                           headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
+              for d in json.loads(urllib.request.urlopen(req).read()).get('data', []):
+                  if d.get('status') == 'ok': ok += 1
+                  else: bad += 1
+          print('Sent:', ok, ' Failed:', bad)
+          PY
