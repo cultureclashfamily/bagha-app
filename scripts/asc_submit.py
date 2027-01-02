@@ -5,6 +5,14 @@ KEY = open(os.environ['ASC_KEY_PATH']).read()
 APP, VER = '6850563488', '1.2.1'
 NEW = ("Learn together as a family! Add everyone who's learning, and each person gets their own pet Bagha. "
        "A quicker start straight into your first lesson, plus brand-new Bagha videos all the way through.")
+NOTES = ("Bagha teaches Sylheti (a language spoken in Sylhet, Bangladesh and by the UK Bangladeshi community).\n"
+         "No account or sign-in is needed. Open the app, tap \"Let's go\" and follow the short setup, then the first lesson is free.\n"
+         "After the first lesson you can add family members, then the subscription screen appears (Bagha Pro yearly with a 7-day free trial, or monthly). "
+         "A subscription or free trial is needed to carry on; the sandbox free trial works for review.\n"
+         "A simple sum is shown before purchase as a grown-up check.\n"
+         "After the trial starts, each family member you added is set up, then you choose who learns first. Switch person any time from the top right of the home screen.\n"
+         "Ask Bagha answers questions about Sylheti words using our own phrase list, with an AI model for words not in the list; answers can be reported in the app.\n"
+         "Some later lessons are still being recorded; those phrases show as written text until audio is added.")
 DRY = os.environ.get('DRY') == '1'
 def tok():
     return jwt.encode({'iss': os.environ['ASC_ISSUER'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'},
@@ -44,9 +52,10 @@ print('build attached')
 for loc in call(f"/v1/appStoreVersions/{new['id']}/appStoreVersionLocalizations")['data']:
     call(f"/v1/appStoreVersionLocalizations/{loc['id']}", {'data': {'type': 'appStoreVersionLocalizations', 'id': loc['id'], 'attributes': {'whatsNew': NEW}}}, 'PATCH')
     print('whatsNew set', loc['attributes']['locale'])
-# 5. Review details (contact, notes, reviewer sign-in) copied from the live version
+# 5. Review details (contact, reviewer sign-in) copied from the live version, with up-to-date notes
 if rd:
     a = {k: v for k, v in rd['attributes'].items() if v is not None}
+    a['notes'] = NOTES
     have = call(f"/v1/appStoreVersions/{new['id']}/appStoreReviewDetail").get('data')
     if have: call(f"/v1/appStoreReviewDetails/{have['id']}", {'data': {'type': 'appStoreReviewDetails', 'id': have['id'], 'attributes': a}}, 'PATCH')
     else: call('/v1/appStoreReviewDetails', {'data': {'type': 'appStoreReviewDetails', 'attributes': a, 'relationships': {'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': new['id']}}}}})
