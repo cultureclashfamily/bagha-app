@@ -1,0 +1,25 @@
+# Builds the app for the browser and puts it on a private workers.dev link, for trying new screens before they go live.
+# Runs only for the family-flow branch; it never touches the live app or meetbagha.com.
+name: Browser demo
+on:
+  push:
+    branches: [family-flow]
+  workflow_dispatch:
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx expo export -p web --output-dir dist-web
+      - name: Keep it out of search engines
+        run: printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
+      - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: cd demo-web && npx --yes wrangler@4 deploy 2>&1 | tee ../deploy.log
+      - name: Link
+        run: grep -o 'https://[a-z0-9.-]*workers.dev' deploy.log | head -1

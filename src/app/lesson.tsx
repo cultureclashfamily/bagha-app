@@ -69,7 +69,7 @@ export default function Lesson() {
     if (session.taster && !app.all.pwSeen) {
       // Onboarding taster: a child hands the phone back first; then the paywall while Bagha celebrates.
       app.updateMe(learner, { pwSeen: true });
-      router.replace(session.handed ? '/handback' : '/paywall');
+      router.replace(session.handed ? '/handback' : '/whoelse');
       return;
     }
     app.updateMe(learner);

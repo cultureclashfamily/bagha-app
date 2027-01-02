@@ -1,0 +1,7 @@
+# Private browser demo of the app (family-flow branch). Not linked anywhere; not indexed.
+name = "bagha-demo-6aa922"
+compatibility_date = "2026-06-01"
+
+[assets]
+directory = "../dist-web"
+not_found_handling = "single-page-application"

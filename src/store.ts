@@ -17,7 +17,10 @@ export type Learner = {
   gender?: Gender; why?: string[]; level?: string; goal?: string; remind?: string;
   upd?: number; // when this learner last changed (for syncing between phones)
 };
-export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean; asks?: { day: number; n: number }; fam?: string };
+export type Pending = { n: string; k: 'child' | 'adult' };
+export type AppState = { offset: number; active: string | null; profiles: Learner[]; pwSeen?: boolean; asks?: { day: number; n: number }; fam?: string;
+  /** Family members named on "Who else is learning?", set up after the trial starts. */
+  pending?: Pending[] };
 
 const KEY = 'bagha-v1';
 export const realDay = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);

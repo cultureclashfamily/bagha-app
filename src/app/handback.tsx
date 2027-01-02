@@ -9,6 +9,6 @@ export default function Handback() {
   return (
     <HeroPage bg="#E3F4EA" title="Amazing," em={me.name} after="!" text="You just spoke Sylheti with Bagha. Now give the phone back to a grown-up."
       hero={<Hero clip="amazing" label="Bagha cheering with his arms up" fade="#E3F4EA" />}
-      buttons={[{ title: 'I’m the grown-up', onPress: () => router.push({ pathname: '/paywall', params: { gate: 'entry' } }) }]} />
+      buttons={[{ title: 'I’m the grown-up', onPress: () => router.push({ pathname: '/whoelse', params: { gate: 'entry' } }) }]} />
   );
 }
