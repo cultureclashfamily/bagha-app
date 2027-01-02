@@ -17,6 +17,11 @@ jobs:
       - name: Keep it out of search engines
         run: |
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
+          python3 - <<'PY'
+          p='dist-web/index.html'; s=open(p).read()
+          css='<style>@media (min-width:520px){html{background:#1d2622!important}body{width:390px!important;height:min(844px,calc(100vh - 32px))!important;margin:16px auto!important;border-radius:44px;overflow:hidden!important;border:10px solid #0b0f0d;box-shadow:0 20px 60px rgba(0,0,0,.5)}#root{height:100%!important}}</style>'
+          open(p,'w').write(s.replace('</head>',css+'</head>',1))
+          PY
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
