@@ -19,8 +19,8 @@ jobs:
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
           python3 - <<'PY'
           p='dist-web/index.html'; s=open(p).read()
-          css='<style>@media (min-width:520px){html{background:#1d2622!important;overflow:hidden}body{box-sizing:border-box;width:410px!important;height:864px!important;margin:12px auto!important;border-radius:48px;overflow:hidden!important;border:10px solid #0b0f0d;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center;transform:scale(var(--k,1))}#root{height:100%!important}}</style><script>function fit(){document.documentElement.style.setProperty("--k",Math.min(1,(innerHeight-24)/864))}fit();addEventListener("resize",fit)</script>'
-          open(p,'w').write(s.replace('</head>',css+'</head>',1))
+          css='<script>if(innerWidth>=520&&window===top){window.stop();document.documentElement.innerHTML='"'"'<head><meta name=viewport content="width=device-width"><style>html,body{margin:0;height:100%;background:#1d2622;overflow:hidden}iframe{display:block;width:410px;height:864px;margin:12px auto;border:10px solid #0b0f0d;border-radius:48px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center;transform:scale(var(--k,1))}</style></head><body><iframe title="Bagha app" src="'"'"'+location.pathname+location.hash+'"'"'"></iframe></body>'"'"';var f=function(){document.documentElement.style.setProperty("--k",Math.min(1,(innerHeight-24)/864))};f();addEventListener("resize",f)}</script>'
+          open(p,'w').write(s.replace('<head>','<head>'+css,1))
           PY
       - name: Deploy
         env:
