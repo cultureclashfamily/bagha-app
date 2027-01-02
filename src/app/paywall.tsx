@@ -18,9 +18,10 @@ const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Mat
 // Payments go through RevenueCat; prices show in the person's own currency once the store answers.
 export default function Paywall() {
   const { me, result, all } = useApp();
-  const { gate: gateParam, from } = useLocalSearchParams<{ gate?: string; from?: string }>();
+  const { from } = useLocalSearchParams<{ gate?: string; from?: string }>();
   const [plan, setPlan] = useState<PlanId>('year');
-  const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(gateParam === 'entry' ? { ...sum(), entry: true } : null);
+  // No grown-up sum: the store's own payment sheet (Face ID or password) already guards purchases.
+  const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(null);
   const [ans, setAns] = useState('');
   const [prices, setPrices] = useState<StorePrices>({});
   const [busy, setBusy] = useState(false);
@@ -158,7 +159,7 @@ export default function Paywall() {
       </View>
       <View style={[s.footer, { gap: 8 }]}>
         {busy ? <View style={{ minHeight: 60, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator size="large" color={C.green} /></View>
-          : <Btn kind="yellow" title={yr ? 'Start 7-day free trial' : `Subscribe for ${monthPrice} a month`} style={{ minHeight: 60 }} onPress={() => setGate({ ...sum(), entry: false })} />}
+          : <Btn kind="yellow" title={yr ? 'Start 7-day free trial' : `Subscribe for ${monthPrice} a month`} style={{ minHeight: 60 }} onPress={purchase} />}
         <T kind="mute" style={{ fontSize: 12, textAlign: 'center', lineHeight: 16 }}>
           {yr ? `Free for 7 days, then ${yearPrice} a year.` : `${monthPrice} a month.`} Renews automatically until you cancel. Cancel any time in your phone’s subscription settings.
         </T>
