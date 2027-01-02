@@ -48,12 +48,14 @@ export function Hero({ clip, label, fade: fadeIn = C.bg, deepGreen, children, st
           contentFit="cover" nativeControls={false} allowsPictureInPicture={false} />
       )}
       {size > 0 && Array.from({ length: STRIPS }, (_, k) => {
-        // The fade is drawn as thin strips of the page colour, each a little more solid, so it always
-        // ends fully solid at the bottom edge (a tinted image didn't in some browsers, leaving a line).
-        // Whole-pixel edges so strips never overlap (no bright bands); eases in and out so the end is seamless.
-        const y0 = Math.round(bottom - fadeH + (k * fadeH) / STRIPS), y1 = Math.round(bottom - fadeH + ((k + 1) * fadeH) / STRIPS);
-        const x = (k + 1) / STRIPS, a = x * x * (3 - 2 * x);
-        return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top: y0, height: Math.max(0, y1 - y0), backgroundColor: fade, opacity: a }} />;
+        // The fade is stacked layers of the page colour, each starting a little lower and running to the
+        // bottom edge, so there are no gaps or bands and it always ends fully solid (a tinted image didn't in
+        // some browsers, leaving a line). Each layer adds just enough to reach a smooth ease-in-out curve.
+        const ease = (x: number) => x * x * (3 - 2 * x);
+        const prev = ease(k / STRIPS), cur = ease((k + 1) / STRIPS);
+        const op = k === STRIPS - 1 ? 1 : (cur - prev) / (1 - prev);
+        const top = bottom - fadeH + (k * fadeH) / STRIPS;
+        return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top, height: bottom - top + 1, backgroundColor: fade, opacity: op }} />;
       })}
       {/* A solid strip on the bottom edge, so no line of video shows through where the fade meets the page. */}
       {size > 0 && <View style={{ position: 'absolute', left: 0, right: 0, top: bottom - 3, height: 6, backgroundColor: fade }} />}
