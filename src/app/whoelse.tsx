@@ -33,13 +33,13 @@ export default function WhoElse() {
     app.updateMe(me, { pending: list });
     router.replace({ pathname: '/paywall', params: gate ? { gate } : {} });
   };
-  const card = { backgroundColor: '#fff', borderRadius: 14, height: 40, paddingLeft: 6, paddingRight: 4, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 7, width: '48.9%' as const };
-  const row = (n: string, i: number, rm?: () => void) => (
+  const card = { backgroundColor: '#fff', borderRadius: 14, height: 40, paddingLeft: 8, paddingRight: 4, flexDirection: 'row' as const, alignItems: 'center' as const, gap: 7 };
+  const row = (n: string, sub: string, i: number, rm?: () => void) => (
     <View key={i} style={card}>
       <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: LEARNER_COLORS[i % LEARNER_COLORS.length], alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontFamily: F.black, color: '#fff', fontSize: 14 }}>{n[0]?.toUpperCase()}</Text>
       </View>
-      <Text numberOfLines={1} style={{ flex: 1, fontFamily: F.bold, fontSize: 15, color: C.ink }}>{n}</Text>
+      <Text numberOfLines={1} style={{ flex: 1, fontFamily: F.bold, fontSize: 16, color: C.ink }}>{n} <Text style={{ fontFamily: F.body, fontSize: 14, color: C.mute }}>· {sub}</Text></Text>
       {rm ? <Pressable accessibilityRole="button" accessibilityLabel={`Remove ${n}`} onPress={rm} hitSlop={6} style={{ width: 32, height: 32, alignItems: 'center', justifyContent: 'center' }}>
         <Text style={{ fontFamily: F.black, fontSize: 16, color: '#9AA8A1' }}>✕</Text></Pressable>
         : <Text style={{ fontFamily: F.black, fontSize: 17, color: C.green, paddingHorizontal: 8 }}>✓</Text>}
@@ -58,9 +58,9 @@ export default function WhoElse() {
             <Text style={{ fontFamily: F.bold, fontSize: 16, color: '#fff', textAlign: 'center', opacity: 0.95 }}>You can add up to 6 users. Each gets their own pet Bagha to learn with.</Text>
           </View>
           <View style={{ paddingHorizontal: 18, gap: 8, marginTop: 14 }}>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 6 }}>
-              {row(`${me.name} (you)`, 0)}
-              {people.map((p, i) => row(p.n, i + 1, () => setPeople(people.filter((_, j) => j !== i))))}
+            <View style={{ gap: 6 }}>
+              {row(me.name, 'You', 0)}
+              {people.map((p, i) => row(p.n, p.k === 'child' ? 'Child' : 'Grown-up', i + 1, () => setPeople(people.filter((_, j) => j !== i))))}
             </View>
             {adding && (
               <View style={{ backgroundColor: '#fff', borderWidth: 2.5, borderColor: C.yellow, borderRadius: 18, paddingVertical: 6, paddingLeft: 12, paddingRight: 6, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
