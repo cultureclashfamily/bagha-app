@@ -1,11 +1,11 @@
 // A big, full-width video of Bagha that fills the space it's given and fades into the page below.
 import { useState } from 'react';
-import { StyleProp, View, ViewStyle, useWindowDimensions } from 'react-native';
+import { PixelRatio, StyleProp, View, ViewStyle, useWindowDimensions } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { CLIPS, ClipName, useWebAutoplay } from './BaghaVideo';
 import { C } from './theme';
 
-const STRIPS = 36;
+const STRIPS = 48;
 
 // The deep-green page background (bg-green-deep.png) is a gradient down the whole screen:
 // #0A5F43 at the top, #0E8A60 at 48%, #3FA876 at the bottom. This gives its colour at a point, so a
@@ -54,7 +54,7 @@ export function Hero({ clip, label, fade: fadeIn = C.bg, deepGreen, children, st
         const ease = (x: number) => x * x * (3 - 2 * x);
         const prev = ease(k / STRIPS), cur = ease((k + 1) / STRIPS);
         const op = k === STRIPS - 1 ? 1 : (cur - prev) / (1 - prev);
-        const top = bottom - fadeH + (k * fadeH) / STRIPS;
+        const top = PixelRatio.roundToNearestPixel(bottom - fadeH + (k * fadeH) / STRIPS);
         return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top, height: bottom - top + 1, backgroundColor: fade, opacity: op }} />;
       })}
       {/* A solid strip on the bottom edge, so no line of video shows through where the fade meets the page. */}
