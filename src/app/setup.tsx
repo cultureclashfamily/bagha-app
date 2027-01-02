@@ -35,7 +35,7 @@ export default function Setup() {
   const kid = p.k === 'child', she = g === 'girl' || g === 'woman', he = g === 'boy' || g === 'man';
   const pr = she ? 'she' : he ? 'he' : 'they';
   const track = kid ? 'kids' : 'adults';
-  const heroH = Math.min(width * 0.5, 260);
+  const heroH = Math.min(width * 0.66, 320);
   const t = Math.min(0.75, heroH / height), u = Math.max(0, Math.min(1, t / 0.48));
   const mix = (a: number, b: number) => Math.round(a + (b - a) * u).toString(16).padStart(2, '0');
   const fade = '#' + mix(0x0a, 0x0e) + mix(0x5f, 0x8a) + mix(0x43, 0x60);
@@ -53,7 +53,7 @@ export default function Setup() {
       <Image source={BG} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, width, height: '100%' }} />
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }}>
-          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} height={heroH} />
+          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} height={heroH} focus={0.7} />
           <View style={{ paddingHorizontal: 20, marginTop: -10 }}>
             {list.length > 1 && <Text style={{ fontFamily: F.black, fontSize: 13, color: '#fff', opacity: 0.9, textAlign: 'center' }}>{i + 1} OF {list.length}</Text>}
             <Text style={{ fontFamily: F.head, fontSize: 30, lineHeight: 36, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>
