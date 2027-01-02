@@ -1,6 +1,6 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Linking, Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, Image, Linking, Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LESSONS } from '../content';
 import { Hero } from '../Hero';
@@ -27,6 +27,13 @@ export default function Paywall() {
   const [codeOpen, setCodeOpen] = useState(false);
   const [code, setCode] = useState('');
   useEffect(() => { loadPrices().then(setPrices); }, []);
+  // After the free lesson there's no way round the paywall: no swipe back, and Android's back button does nothing.
+  const locked = paymentsOn() && !isPro();
+  useEffect(() => {
+    if (!locked) return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => true);
+    return () => sub.remove();
+  }, [locked]);
   const short = useWindowDimensions().height < 760; // small phones: skip the lesson strip so Bagha's face shows
   if (!me) return null;
   const ls = LESSONS[me.track], yr = plan === 'year';
@@ -93,6 +100,7 @@ export default function Paywall() {
   };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }} edges={['bottom', 'left', 'right']}>
+      <Stack.Screen options={{ gestureEnabled: !locked }} />
       <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 500 }} />
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
         {/* No close button: after lesson 1 the free trial (or a plan) is needed to carry on. */}
