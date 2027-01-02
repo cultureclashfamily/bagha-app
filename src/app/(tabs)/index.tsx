@@ -42,7 +42,7 @@ export default function Home() {
           <View style={[s.row, { backgroundColor: C.yellow, borderRadius: 24, padding: 16 }]}>
             <View style={{ flex: 1, gap: 6 }}>
               <T kind="label" style={{ color: '#5A3A10' }}>BONUS ROUND</T>
-              <T kind="h3" style={{ color: '#3B2314' }}>{me.lastScore != null && me.lastScore < (me.lastQs || 4) ? `Can you get ${me.lastQs || 4} out of ${me.lastQs || 4}?` : 'Keep the fun going!'}</T>
+              <T kind="h3" style={{ color: '#3B2314' }}>{me.lastScore != null && me.lastScore < (me.lastQs || 4) ? `Can you get ${me.lastQs || 4}\u00A0out\u00A0of\u00A0${me.lastQs || 4}?` : 'Keep the fun going!'}</T>
               <T kind="bold" style={{ fontSize: 14, color: '#3B2314' }}>{me.lastScore != null ? `Last time: ${me.lastScore} of ${me.lastQs || 4} right` : 'A quick replay of today’s words'}</T>
               <Pill title="+5% happiness for Bagha" bg={C.green} color="#fff" />
             </View>
