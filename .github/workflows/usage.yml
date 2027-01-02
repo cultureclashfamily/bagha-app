@@ -37,4 +37,13 @@ jobs:
           print('Total lessons (sum of lessons counters):',sum(sum((p.get('lessons') or {}).values()) for p in L))
           print('Streak 3+:',sum((p.get('streak') or 0)>=3 for p in L))
           fam_multi=sum(len(f.get('profiles') or [])>1 for f in fams); print('Families with 2+ learners:',fam_multi)
+          print()
+          print('--- 12 most recently changed phones (times UTC, no names) ---')
+          def ts(ms): return time.strftime('%d %b %H:%M', time.gmtime(ms/1000)) if ms else '-'
+          fams.sort(key=lambda f: max([(p.get('upd') or 0) for p in (f.get('profiles') or [])] or [0]), reverse=True)
+          for f in fams[:12]:
+              ps=f.get('profiles') or []
+              print(ts(max([(p.get('upd') or 0) for p in ps] or [0])), '|', len(ps), 'learner(s)')
+              for p in ps:
+                  print('    ', p.get('track'), p.get('age'), 'level', p.get('level'), 'goal', p.get('goal'), 'why' if p.get('why') else 'no-why', 'lesson days', done(p), 'changed', ts(p.get('upd')), 'keys', len(p))
           PY
