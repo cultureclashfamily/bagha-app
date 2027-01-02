@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Linking, Modal, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Linking, Modal, Platform, Pressable, ScrollView, Text, TextInput, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LESSONS } from '../content';
 import { Hero } from '../Hero';
@@ -17,7 +17,7 @@ const sum = () => ({ a: 3 + Math.floor(Math.random() * 6), b: 4 + Math.floor(Mat
 // The paywall at the end of onboarding, while Bagha is celebrating lesson 1.
 // Payments go through RevenueCat; prices show in the person's own currency once the store answers.
 export default function Paywall() {
-  const { me, result } = useApp();
+  const { me, result, all } = useApp();
   const { gate: gateParam, from } = useLocalSearchParams<{ gate?: string; from?: string }>();
   const [plan, setPlan] = useState<PlanId>('year');
   const [gate, setGate] = useState<null | { a: number; b: number; entry: boolean }>(gateParam === 'entry' ? { ...sum(), entry: true } : null);
@@ -31,6 +31,16 @@ export default function Paywall() {
   if (!me) return null;
   const ls = LESSONS[me.track], yr = plan === 'year';
   const home = () => router.replace('/(tabs)');
+  // Family named on "Who else is learning?": set them up once the trial has started.
+  const fam = all.pending || [];
+  const after = () => (fam.length ? router.replace('/setup') : home());
+  const names = [me.name, ...fam.map(f => f.n)];
+  const namesTxt = names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : names[0];
+  const each = (price: string) => {
+    const m = price.match(/[\d.,]+/); if (!m || names.length < 2) return undefined;
+    const v = parseFloat(m[0].replace(',', '.')); if (!isFinite(v)) return undefined;
+    return 'About ' + price.replace(m[0], (Math.round((v / names.length) * 100) / 100).toFixed(2)) + ' each';
+  };
   const happier = result ? Math.max(0, result.after - result.before) : 12;
 
   const gateOk = () => {
@@ -40,18 +50,18 @@ export default function Paywall() {
     if (!entry) purchase();
   };
   const purchase = async () => {
-    if (!paymentsOn()) { Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet. Everything is free while we test.', [{ text: 'OK', onPress: home }]); return; }
+    if (!paymentsOn()) { if (Platform.OS === 'web') { after(); return; } Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet. Everything is free while we test.', [{ text: 'OK', onPress: after }]); return; }
     setBusy(true);
     const r = await buy(plan);
     setBusy(false);
-    if (r === 'bought') Alert.alert('Welcome to the family plan!', 'Bagha is over the moon. Every lesson is now open for your whole family.', [{ text: 'Let’s go', onPress: home }]);
+    if (r === 'bought') Alert.alert('Welcome to the family plan!', 'Bagha is over the moon. Every lesson is now open for your whole family.', [{ text: 'Let’s go', onPress: after }]);
     else if (typeof r === 'object') Alert.alert('Payment didn’t go through', r.error);
   };
   const doRestore = async () => {
     setBusy(true);
     const r = await restore();
     setBusy(false);
-    if (r === 'found') Alert.alert('Plan restored', 'Your family plan is back on.', [{ text: 'OK', onPress: home }]);
+    if (r === 'found') Alert.alert('Plan restored', 'Your family plan is back on.', [{ text: 'OK', onPress: after }]);
     else if (r === 'none') Alert.alert('Nothing to restore', 'We couldn’t find a Bagha plan on this Apple or Google account.');
     else if (r === 'off') Alert.alert('Coming soon', 'Subscriptions aren’t switched on in this version yet.');
     else Alert.alert('Couldn’t restore', r.error);
@@ -59,12 +69,12 @@ export default function Paywall() {
   const useCode = () => {
     if (!tryReviewCode(code)) { Alert.alert('Code not recognised', 'Please check the code and try again.'); return; }
     setCodeOpen(false); setCode('');
-    Alert.alert('Code accepted', 'Every lesson is now open on this phone.', [{ text: 'Let’s go', onPress: home }]);
+    Alert.alert('Code accepted', 'Every lesson is now open on this phone.', [{ text: 'Let’s go', onPress: after }]);
   };
   const yearPrice = prices.year || '£39.99', monthPrice = prices.month || '£7.99';
   // Saving shown as a badge and a per-month line; the billed yearly price stays the biggest (Apple rule). UK prices until the store answers.
   const yearPerMonth = prices.year ? prices.yearPerMonth : '£3.33', save = prices.year ? prices.save : 58;
-  const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string, per?: string) => {
+  const planCard = (id: PlanId, title: string, price: string, sub: string, badge?: string, per?: string, eachTxt?: string) => {
     const on = plan === id;
     return (
       <Pressable key={id} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => setPlan(id)}
@@ -74,6 +84,7 @@ export default function Paywall() {
         <Text style={{ fontFamily: F.head, fontSize: 24, color: C.ink }}>{price}{per ? <Text style={{ fontFamily: F.bold, fontSize: 13, color: C.mute }}>{per}</Text> : null}</Text>
         <Text style={{ fontFamily: F.black, fontSize: 16, color: C.ink }}>{title}</Text>
         <Text style={{ fontFamily: F.body, fontSize: 12.5, color: C.mute, lineHeight: 16 }}>{sub}</Text>
+        {eachTxt ? <Text style={{ fontFamily: F.black, fontSize: 12.5, color: C.green, marginTop: 2 }}>{eachTxt}</Text> : null}
       </Pressable>
     );
   };
@@ -82,12 +93,12 @@ export default function Paywall() {
       <Hero clip="adventure" focus={0.55} label="Bagha waving, then the view opens up over the jungle valley" style={{ marginBottom: short ? -10 : -24, maxHeight: 420 }} />
       <SafeAreaView edges={['top']} style={{ position: 'absolute', top: 0, right: 14 }}>
         {/* No close button: after lesson 1 the free trial (or a plan) is needed to carry on. */}
-        {(!paymentsOn() || isPro()) && <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>}
+        {((!paymentsOn() && Platform.OS !== 'web') || isPro()) && <View style={{ backgroundColor: 'rgba(255,255,255,.85)', borderRadius: 22, marginTop: 6 }}><IconBtn label="Close" glyph="✕" onPress={home} /></View>}
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
           <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'family' ? 'LEARN TOGETHER AS A FAMILY' : from === 'week' ? 'READY FOR YOUR NEXT LESSON?' : `LESSON 1 DONE · BAGHA IS ${happier}% HAPPIER`}</T>
-          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : 'Join Bagha on a Sylheti adventure!'}</T>
+          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : names.length > 1 ? <>Are <Text style={{ color: C.green }}>{namesTxt}</Text> ready to join Bagha on their Sylheti adventure?</> : 'Join Bagha on a Sylheti adventure!'}</T>
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
           {ls.slice(0, 6).map((l, i) => (
@@ -117,9 +128,9 @@ export default function Paywall() {
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
           {yearPerMonth
-            ? planCard('year', 'Yearly', yearPerMonth, `${yearPrice} billed yearly\n7 days free`, save && save > 0 ? `SAVE ${save}%` : 'BEST VALUE', ' /month')
+            ? planCard('year', 'Yearly', yearPerMonth, `${yearPrice} billed yearly\n7 days free`, save && save > 0 ? `SAVE ${save}%` : 'BEST VALUE', ' /month', each(yearPerMonth))
             : planCard('year', 'Yearly', yearPrice, '7 days free, then billed yearly', 'BEST VALUE')}
-          {planCard('month', 'Monthly', monthPrice, 'No free trial', undefined, ' /month')}
+          {planCard('month', 'Monthly', monthPrice, 'No free trial', undefined, ' /month', each(monthPrice))}
         </View>
       </View>
       <View style={[s.footer, { gap: 8 }]}>
