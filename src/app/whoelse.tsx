@@ -21,9 +21,6 @@ export default function WhoElse() {
   const [name, setName] = useState('');
   if (!me) return null;
   const heroH = Math.min(width * 0.56, 300);
-  const t = Math.min(0.75, heroH / height), u = Math.max(0, Math.min(1, t / 0.48));
-  const mix = (a: number, b: number) => Math.round(a + (b - a) * u).toString(16).padStart(2, '0');
-  const fade = '#' + mix(0x0a, 0x0e) + mix(0x5f, 0x8a) + mix(0x43, 0x60);
   const left = MAX_LEARNERS - 1 - people.length;
   const add = () => {
     const n = name.trim(); if (!n || !adding) return;
@@ -50,7 +47,7 @@ export default function WhoElse() {
       <Image source={BG} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, width, height: '100%' }} />
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
-          <Hero clip="hello" label="Bagha waving hello" fade={fade} height={heroH} focus={0.55} />
+          <Hero clip="hello" label="Bagha waving hello" deepGreen height={heroH} focus={0.55} />
           <View style={{ paddingHorizontal: 20, marginTop: -14, gap: 4 }}>
             <Text style={{ fontFamily: F.head, fontSize: 32, lineHeight: 38, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>
               Who else is <Text style={{ color: C.yellow }}>learning?</Text>
