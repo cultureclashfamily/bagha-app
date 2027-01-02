@@ -1,11 +1,11 @@
 // A big, full-width video of Bagha that fills the space it's given and fades into the page below.
 import { useState } from 'react';
-import { Image, StyleProp, View, ViewStyle, useWindowDimensions } from 'react-native';
+import { StyleProp, View, ViewStyle, useWindowDimensions } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { CLIPS, ClipName, useWebAutoplay } from './BaghaVideo';
 import { C } from './theme';
 
-const FADE = require('../assets/img/fade.png');
+const STRIPS = 36;
 
 // The deep-green page background (bg-green-deep.png) is a gradient down the whole screen:
 // #0A5F43 at the top, #0E8A60 at 48%, #3FA876 at the bottom. This gives its colour at a point, so a
@@ -47,7 +47,12 @@ export function Hero({ clip, label, fade: fadeIn = C.bg, deepGreen, children, st
         <VideoView player={player} style={{ position: 'absolute', top: -Math.max(0, size - box.h) * focus, left: (box.w - size) / 2, width: size, height: size }}
           contentFit="cover" nativeControls={false} allowsPictureInPicture={false} />
       )}
-      {size > 0 && <Image source={FADE} resizeMode="stretch" style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + 1, width: '100%', height: fadeH, tintColor: fade }} />}
+      {size > 0 && Array.from({ length: STRIPS }, (_, k) => {
+        // The fade is drawn as thin strips of the page colour, each a little more solid, so it always
+        // ends fully solid at the bottom edge (a tinted image didn't in some browsers, leaving a line).
+        const h = fadeH / STRIPS, a = Math.pow((k + 1) / STRIPS, 1.6);
+        return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + k * h, height: h + 1, backgroundColor: fade, opacity: k === STRIPS - 1 ? 1 : a }} />;
+      })}
       {/* A solid strip on the bottom edge, so no line of video shows through where the fade meets the page. */}
       {size > 0 && <View style={{ position: 'absolute', left: 0, right: 0, top: bottom - 3, height: 6, backgroundColor: fade }} />}
       {children}
