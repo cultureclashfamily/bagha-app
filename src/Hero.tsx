@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Image, StyleProp, View, ViewStyle } from 'react-native';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { CLIPS, ClipName } from './BaghaVideo';
+import { CLIPS, ClipName, useWebAutoplay } from './BaghaVideo';
 import { C } from './theme';
 
 const FADE = require('../assets/img/fade.png');
@@ -20,6 +20,7 @@ export function Hero({ clip, label, fade = C.bg, children, style, height, focus 
     p.audioMixingMode = 'mixWithOthers';
     p.play();
   });
+  useWebAutoplay(player);
   const [box, setBox] = useState({ w: 0, h: 0 });
   // The clips are square. Fit them to the screen width (zooming in at most 5%, so they stay sharp),
   // pinned to the top so Bagha's head never gets cut off. Any space left below is the page colour.
