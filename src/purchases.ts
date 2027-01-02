@@ -16,6 +16,8 @@ type RC = typeof import('react-native-purchases').default;
 let rc: RC | null = null;
 let ready = false;
 let pro = false;
+/** True once the store has told us whether this phone has a plan (so we never nudge someone who's on a trial). */
+let known = false;
 const listeners = new Set<() => void>();
 
 function lib(): RC | null {
@@ -35,7 +37,8 @@ const fnv = (t: string) => { let h = 0x811c9dc5; for (const b of new TextEncoder
 
 function setPro(v: boolean) {
   v = v || reviewer;
-  if (v === pro) return;
+  const first = !known; known = true;
+  if (v === pro && !first) return;
   pro = v;
   listeners.forEach(f => f());
 }
@@ -86,6 +89,10 @@ export function initPurchases() {
 const subscribe = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
 export function usePro() {
   return useSyncExternalStore(subscribe, () => pro, () => false);
+}
+/** Whether the plan status has been checked yet. */
+export function useProKnown() {
+  return useSyncExternalStore(subscribe, () => known, () => false);
 }
 
 export type StorePrices = { year?: string; month?: string; trial?: boolean; yearPerMonth?: string; save?: number };

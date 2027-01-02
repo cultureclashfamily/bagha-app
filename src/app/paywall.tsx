@@ -34,7 +34,11 @@ export default function Paywall() {
   // Family named on "Who else is learning?": set them up once the trial has started.
   const fam = all.pending || [];
   const after = () => (fam.length ? router.replace('/setup') : home());
-  const names = [me.name, ...fam.map(f => f.n)];
+  // Coming back after the free lesson (from a lesson tap): name the family already on this phone, if any.
+  const week = from === 'week';
+  const others = all.profiles.filter(p => p.id !== me.id).map(p => p.name);
+  const names = week && others.length ? [me.name, ...others] : [me.name, ...fam.map(f => f.n)];
+  const pron = me.gender === 'man' || me.gender === 'boy' ? 'his' : me.gender === 'woman' || me.gender === 'girl' ? 'her' : 'their';
   const namesTxt = names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : names[0];
   const each = (price: string) => {
     const m = price.match(/[\d.,]+/); if (!m || names.length < 2) return undefined;
@@ -96,8 +100,11 @@ export default function Paywall() {
       </SafeAreaView>
       <View style={{ paddingHorizontal: 18, gap: short ? 5 : 7 }}>
         <View style={s.center}>
-          {(from === 'family' || from === 'week') && <T kind="label" style={{ color: C.green, textAlign: 'center' }}>{from === 'family' ? 'LEARN TOGETHER AS A FAMILY' : 'READY FOR YOUR NEXT LESSON?'}</T>}
-          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{from === 'week' ? 'Keep the adventure going!' : names.length > 1 ? <>Are <Text style={{ color: C.green }}>{namesTxt}</Text> ready to join Bagha on their Sylheti adventure?</> : 'Join Bagha on a Sylheti adventure!'}</T>
+          {from === 'family' && <T kind="label" style={{ color: C.green, textAlign: 'center' }}>LEARN TOGETHER AS A FAMILY</T>}
+          <T kind="h1" style={{ fontSize: short ? 23 : 26, lineHeight: short ? 27 : 30, textAlign: 'center' }}>{week ? (names.length > 1
+            ? <>Are <Text style={{ color: C.green }}>{namesTxt}</Text> ready to carry on their Sylheti adventure?</>
+            : <>Is <Text style={{ color: C.green }}>{me.name}</Text> ready to carry on {pron} Sylheti adventure?</>) : names.length > 1 ? <>Are <Text style={{ color: C.green }}>{namesTxt}</Text> ready to join Bagha on their Sylheti adventure?</> : 'Join Bagha on a Sylheti adventure!'}</T>
+          {week && <Text style={{ fontFamily: F.bold, fontSize: 14, lineHeight: 19, color: C.mute, textAlign: 'center', marginTop: 2 }}>Your free lesson is done. Start your 7 days free to keep going.</Text>}
         </View>
         {!short && <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingVertical: 4 }}>
           {ls.slice(0, 6).map((l, i) => (
@@ -114,7 +121,7 @@ export default function Paywall() {
         <View style={[s.row, { justifyContent: 'center', gap: 10 }]}>
           <View style={{ flexDirection: 'row' }}>
             {(['self', 'woman', 'man', 'girl', 'boy', 'woman'] as const).map((g, i) => {
-              const who = fam.length ? names[i] : undefined;
+              const who = names.length > 1 ? names[i] : undefined;
               return (
               <View key={i} style={{ width: 32, height: 32, borderRadius: 16, borderWidth: 3, borderColor: '#fff', marginLeft: i ? -8 : 0, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
                 backgroundColor: who ? LEARNER_COLORS[i % LEARNER_COLORS.length] : g === 'self' ? PCOL[me.gender || 'boy'] : PCOL[g as Gender] }}>
@@ -123,7 +130,14 @@ export default function Paywall() {
               </View>
             ); })}
           </View>
-          {fam.length
+          {week && names.length > 1
+            ? <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>{names.length - 1} family member{names.length > 2 ? 's' : ''} included</Text>{'\n'}all on one plan.</Text>
+            : week
+            ? <Pressable accessibilityRole="link" onPress={() => router.push({ pathname: '/whoelse' })} hitSlop={6} style={{ flexShrink: 1 }}>
+                <Text style={{ fontFamily: F.black, fontSize: 13.5, color: C.green }}>+ Add family, it’s free</Text>
+                <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink }}>Up to 6 of you on one plan.</Text>
+              </Pressable>
+            : fam.length
             ? <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>{fam.length} family member{fam.length > 1 ? 's' : ''} added</Text>{'\n'}{5 - fam.length > 0 ? `room for ${5 - fam.length} more on one plan.` : 'all on one plan.'}</Text>
             : <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>}
         </View>

@@ -22,6 +22,7 @@ if (typeof window !== 'undefined' && window.location?.hash === '#start-again') {
   window.history.replaceState(null, '', window.location.pathname);
 }
 
+
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Baloo2_700Bold, Baloo2_800ExtraBold, Nunito_600SemiBold, Nunito_800ExtraBold, Nunito_900Black });
   if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
