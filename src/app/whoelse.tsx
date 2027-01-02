@@ -88,7 +88,6 @@ export default function WhoElse() {
           <View style={{ paddingHorizontal: 18, paddingBottom: 10, paddingTop: 8, gap: 10 }}>
             <Btn kind="yellow" title={people.length ? `Continue with ${people.length + 1} of us` : 'Continue'} onPress={() => go(people)}
               style={{ minHeight: 60, borderWidth: 3, borderColor: 'rgba(255,255,255,0.55)' }} />
-            <Btn kind="ghost" title="Just me for now" onPress={() => go([])} style={{ minHeight: 56, backgroundColor: 'rgba(255,255,255,0.92)', borderColor: '#fff' }} />
           </View>
         </ScrollView>
       </SafeAreaView>
