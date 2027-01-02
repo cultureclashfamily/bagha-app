@@ -15,7 +15,8 @@ jobs:
       - run: npm ci
       - run: npx expo export -p web --output-dir dist-web
       - name: Keep it out of search engines
-        run: printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
