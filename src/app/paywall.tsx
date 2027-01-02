@@ -124,7 +124,7 @@ export default function Paywall() {
             ); })}
           </View>
           {fam.length
-            ? <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>{fam.length} family member{fam.length > 1 ? 's' : ''} added</Text>{'\n'}{5 - fam.length > 0 ? `room for ${5 - fam.length} more, all on one plan.` : 'all on one plan.'}</Text>
+            ? <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>{fam.length} family member{fam.length > 1 ? 's' : ''} added</Text>{'\n'}{5 - fam.length > 0 ? `room for ${5 - fam.length} more on one plan.` : 'all on one plan.'}</Text>
             : <Text style={{ fontFamily: F.body, fontSize: 13.5, color: C.ink, flexShrink: 1 }}><Text style={{ fontFamily: F.black }}>Add up to 5 family</Text>{'\n'}<Text style={{ fontFamily: F.black }}>members</Text>, all on one plan.</Text>}
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
