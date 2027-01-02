@@ -59,7 +59,7 @@ export default function WhoElse() {
           </View>
           <View style={{ paddingHorizontal: 18, gap: 8, marginTop: 14 }}>
             <View style={{ gap: 6 }}>
-              {row(me.name, 'You', 0)}
+              {row(me.name, me.track === 'kids' ? 'Child' : 'Grown-up', 0)}
               {people.map((p, i) => row(p.n, p.k === 'child' ? 'Child' : 'Grown-up', i + 1, () => setPeople(people.filter((_, j) => j !== i))))}
             </View>
             {adding && (
