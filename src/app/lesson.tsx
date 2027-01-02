@@ -66,8 +66,9 @@ export default function Lesson() {
     if (!last) { setI(i + 1); setTaps(0); setPick(null); return; }
     const { learner, result } = complete(me, today, session.lesson.t, score, session.qs, session.practice, session.ahead);
     app.setResult({ ...result, score, qs: session.qs, title: session.lesson.t });
-    if (session.taster && !app.all.pwSeen) {
-      // Onboarding taster: a child hands the phone back first; then the paywall while Bagha celebrates.
+    if (!session.practice && !app.all.pwSeen) {
+      // Their first lesson (the sign-up taster, or lesson 1 if they closed the app part way and came back):
+      // a child hands the phone back first; then "Who else is learning?" and the paywall while Bagha celebrates.
       app.updateMe(learner, { pwSeen: true });
       router.replace(session.handed ? '/handback' : '/whoelse');
       return;
