@@ -50,8 +50,10 @@ export function Hero({ clip, label, fade: fadeIn = C.bg, deepGreen, children, st
       {size > 0 && Array.from({ length: STRIPS }, (_, k) => {
         // The fade is drawn as thin strips of the page colour, each a little more solid, so it always
         // ends fully solid at the bottom edge (a tinted image didn't in some browsers, leaving a line).
-        const h = fadeH / STRIPS, a = Math.pow((k + 1) / STRIPS, 1.6);
-        return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + k * h, height: h + 1, backgroundColor: fade, opacity: k === STRIPS - 1 ? 1 : a }} />;
+        // Whole-pixel edges so strips never overlap (no bright bands); eases in and out so the end is seamless.
+        const y0 = Math.round(bottom - fadeH + (k * fadeH) / STRIPS), y1 = Math.round(bottom - fadeH + ((k + 1) * fadeH) / STRIPS);
+        const x = (k + 1) / STRIPS, a = x * x * (3 - 2 * x);
+        return <View key={k} style={{ position: 'absolute', left: 0, right: 0, top: y0, height: Math.max(0, y1 - y0), backgroundColor: fade, opacity: a }} />;
       })}
       {/* A solid strip on the bottom edge, so no line of video shows through where the fade meets the page. */}
       {size > 0 && <View style={{ position: 'absolute', left: 0, right: 0, top: bottom - 3, height: 6, backgroundColor: fade }} />}
