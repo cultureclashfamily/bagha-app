@@ -21,6 +21,7 @@ export const CLIPS = {
   waterfall: require('../assets/vid/waterfall.mp4'),
   rainbow: require('../assets/vid/rainbow.mp4'),
   jumping: require('../assets/vid/jumping.mp4'),
+  sitting: require('../assets/vid/sitting.mp4'),
 };
 export type ClipName = keyof typeof CLIPS;
 const BY_MOOD: Partial<Record<Pool, ClipName>> = {
