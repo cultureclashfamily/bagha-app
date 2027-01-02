@@ -19,7 +19,7 @@ jobs:
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
           python3 - <<'PY'
           p='dist-web/index.html'; s=open(p).read()
-          css='<script>if(innerWidth>=520&&window===top){window.stop();document.documentElement.innerHTML='"'"'<head><meta name=viewport content="width=device-width"><style>html,body{margin:0;height:100%;background:#1d2622;overflow:hidden}iframe{display:block;width:410px;height:864px;margin:12px auto;border:10px solid #0b0f0d;border-radius:48px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center;transform:scale(var(--k,1))}</style></head><body><iframe title="Bagha app" src="'"'"'+location.pathname+location.hash+'"'"'"></iframe></body>'"'"';var f=function(){document.documentElement.style.setProperty("--k",Math.min(1,(innerHeight-24)/864))};f();addEventListener("resize",f)}</script>'
+          css='<script>if(innerWidth>=520&&window===top){window.stop();document.documentElement.innerHTML='"'"'<head><meta name=viewport content="width=device-width"><style>html,body{margin:0;height:100%;background:#1d2622;overflow:hidden}iframe{display:block;width:410px;height:864px;margin:12px auto;border:10px solid #0b0f0d;border-radius:48px;box-sizing:border-box;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center;transform:scale(var(--k,1))}</style></head><body><iframe title="Bagha app" src="'"'"'+location.pathname+location.search+location.hash+'"'"'"></iframe></body>'"'"';var f=function(){document.documentElement.style.setProperty("--k",Math.min(1,(innerHeight-24)/864))};f();addEventListener("resize",f)}</script>'
           open(p,'w').write(s.replace('<head>','<head>'+css,1))
           PY
       - name: Deploy

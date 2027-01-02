@@ -8,6 +8,10 @@ import { useApp } from './state';
 import { C, F } from './theme';
 import { Btn } from './ui';
 
+// On the browser test link there are no payments, so it only shows when the link ends in ?nudge (to preview it).
+// Read once at start, before the app's navigation changes the address.
+const PREVIEW = Platform.OS === 'web' && typeof location !== 'undefined' && /[?&]nudge/.test(location.search);
+
 // Shown on the home screen, at most once a day, to people who have tried Bagha but haven't started
 // the free trial or a plan. Never shown to anyone on a trial or a paid plan, or before the store
 // has told us which they are. Also lets the server know this phone can get a notification later.
@@ -25,10 +29,8 @@ export function TrialNudge() {
   }, [known, pro, today]);
 
   useEffect(() => {
-    // On the browser test link there are no payments, so it only shows when the link ends in ?nudge (to preview it).
-    const preview = Platform.OS === 'web' && typeof location !== 'undefined' && /[?&]nudge/.test(location.search);
-    if (!me || (!preview && (!known || pro || !paymentsOn()))) return;
-    if (!me.done.length || all.nudgeDay === today) return;
+    if (!me || (!PREVIEW && (!known || pro || !paymentsOn()))) return;
+    if (!me.done.length || (all.nudgeDay === today && !PREVIEW)) return;
     const t = setTimeout(() => setOpen(true), 900);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
