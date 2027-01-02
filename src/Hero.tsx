@@ -34,6 +34,8 @@ export function Hero({ clip, label, fade = C.bg, children, style, height, focus 
           contentFit="cover" nativeControls={false} allowsPictureInPicture={false} />
       )}
       {size > 0 && <Image source={FADE} resizeMode="stretch" style={{ position: 'absolute', left: 0, right: 0, top: bottom - fadeH + 1, width: '100%', height: fadeH, tintColor: fade }} />}
+      {/* A solid strip on the bottom edge, so no line of video shows through where the fade meets the page. */}
+      {size > 0 && <View style={{ position: 'absolute', left: 0, right: 0, top: bottom - 3, height: 6, backgroundColor: fade }} />}
       {children}
     </View>
   );
