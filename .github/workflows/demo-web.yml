@@ -19,7 +19,7 @@ jobs:
           printf '/*\n  X-Robots-Tag: noindex, nofollow\n' > dist-web/_headers
           python3 - <<'PY'
           p='dist-web/index.html'; s=open(p).read()
-          css='<style>@media (min-width:520px){html{background:#1d2622!important;overflow:hidden}body{box-sizing:border-box;transform:translateZ(0);width:390px!important;height:min(844px,calc(100vh - 32px))!important;margin:16px auto!important;border-radius:44px;overflow:hidden!important;border:10px solid #0b0f0d;box-shadow:0 20px 60px rgba(0,0,0,.5)}#root{height:100%!important}}</style>'
+          css='<style>@media (min-width:520px){html{background:#1d2622!important;overflow:hidden}body{box-sizing:border-box;width:410px!important;height:864px!important;margin:12px auto!important;border-radius:48px;overflow:hidden!important;border:10px solid #0b0f0d;box-shadow:0 20px 60px rgba(0,0,0,.5);transform-origin:top center;transform:scale(var(--k,1))}#root{height:100%!important}}</style><script>function fit(){document.documentElement.style.setProperty("--k",Math.min(1,(innerHeight-24)/864))}fit();addEventListener("resize",fit)</script>'
           open(p,'w').write(s.replace('</head>',css+'</head>',1))
           PY
       - name: Deploy
