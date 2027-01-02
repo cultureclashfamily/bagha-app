@@ -37,6 +37,8 @@ jobs:
           print('Total lessons (sum of lessons counters):',sum(sum((p.get('lessons') or {}).values()) for p in L))
           print('Streak 3+:',sum((p.get('streak') or 0)>=3 for p in L))
           fam_multi=sum(len(f.get('profiles') or [])>1 for f in fams); print('Families with 2+ learners:',fam_multi)
+          print('New learners started today:',sum(p.get('startDay')==today for p in L),' yesterday:',sum(p.get('startDay')==today-1 for p in L),' 2 days ago:',sum(p.get('startDay')==today-2 for p in L))
+          print('New phones today (first learner started today):',sum(min([(p.get('startDay') or 10**9) for p in (f.get('profiles') or [])] or [10**9])==today for f in fams))
           print()
           print('--- 12 most recently changed phones (times UTC, no names) ---')
           def ts(ms): return time.strftime('%d %b %H:%M', time.gmtime(ms/1000)) if ms else '-'
