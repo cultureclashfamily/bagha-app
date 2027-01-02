@@ -11,7 +11,7 @@ export default function Handover() {
   const him = me.gender === 'girl' ? 'her' : 'him';
   return (
     <HeroPage bg="#E3F4EA" title="Give the phone to" em={me.name} after="!" text={`Bagha wants to meet ${him}. Stay close and help with the questions if needed.`}
-      hero={<Hero clip="happy" label="Bagha sitting and waiting" fade="#E3F4EA" />}
+      hero={<Hero clip="welcome" label="Bagha waving hello" fade="#E3F4EA" />}
       buttons={[
         { title: `${me.name}’s here!`, onPress: () => router.push('/kidhello') },
         { title: `${me.name}’s not with me, I’ll try it`, ghost: true, onPress: () => startTaster(app, false) },
