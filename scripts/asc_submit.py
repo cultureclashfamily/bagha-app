@@ -1,10 +1,10 @@
-# Creates App Store version 1.2.0, attaches the newest 1.2.0 build, copies the review details from the
-# live version, sets "What's new" and sends it to App Review (manual release).
+# Creates App Store version 1.2.1, attaches the newest 1.2.1 build, copies the review details from the
+# live version, sets "What's new" and sends it to App Review (released automatically once approved).
 import json, os, sys, time, urllib.request, urllib.error, jwt
 KEY = open(os.environ['ASC_KEY_PATH']).read()
-APP, VER = '6850563488', '1.2.0'
-NEW = ("Bagha now lives on your Home Screen! Add the new widget to see how he's feeling through the day, keep your streak going "
-       "and get a new Sylheti phrase every day. He's on your Lock Screen too. Plus, say each phrase 3 times to really remember it.")
+APP, VER = '6850563488', '1.2.1'
+NEW = ("Learn together as a family! Add everyone who's learning, and each person gets their own pet Bagha. "
+       "A quicker start straight into your first lesson, plus brand-new Bagha videos all the way through.")
 DRY = os.environ.get('DRY') == '1'
 def tok():
     return jwt.encode({'iss': os.environ['ASC_ISSUER'], 'iat': int(time.time()), 'exp': int(time.time()) + 900, 'aud': 'appstoreconnect-v1'},
@@ -31,13 +31,13 @@ print('review detail from', live['attributes']['versionString'], {k: (v if k not
 if DRY: sys.exit(0)
 new = next((v for v in vers if v['attributes']['versionString'] == VER), None)
 if not new:
-    new = call('/v1/appStoreVersions', {'data': {'type': 'appStoreVersions', 'attributes': {'platform': 'IOS', 'versionString': VER, 'releaseType': 'MANUAL'},
+    new = call('/v1/appStoreVersions', {'data': {'type': 'appStoreVersions', 'attributes': {'platform': 'IOS', 'versionString': VER, 'releaseType': 'AFTER_APPROVAL'},
                'relationships': {'app': {'data': {'type': 'apps', 'id': APP}}}}})['data']
     print('created version', new['id'])
 # 3. Build, encryption answer
 if build['attributes'].get('usesNonExemptEncryption') is None:
     call(f"/v1/builds/{build['id']}", {'data': {'type': 'builds', 'id': build['id'], 'attributes': {'usesNonExemptEncryption': False}}}, 'PATCH')
-call(f"/v1/appStoreVersions/{new['id']}", {'data': {'type': 'appStoreVersions', 'id': new['id'], 'attributes': {'releaseType': 'MANUAL'},
+call(f"/v1/appStoreVersions/{new['id']}", {'data': {'type': 'appStoreVersions', 'id': new['id'], 'attributes': {'releaseType': 'AFTER_APPROVAL'},
      'relationships': {'build': {'data': {'type': 'builds', 'id': build['id']}}}}}, 'PATCH')
 print('build attached')
 # 4. What's new, every language
