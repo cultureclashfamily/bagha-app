@@ -4,18 +4,23 @@ import { ObTop } from '../components';
 import { GOALS, REMIND, remindHour } from '../onboarding';
 import { Chips, Opt } from '../obui';
 import { scheduleDailyReminder } from '../reminders';
+import { startTaster } from '../lesson';
 import { useApp } from '../state';
 import { Btn, Screen, T } from '../ui';
 
 export default function Goal() {
-  const { ob, setOb, addLearner } = useApp();
+  const app = useApp();
+  const { ob, setOb, addLearner } = app;
   const kids = ob.track === 'kids';
   const go = () => {
     const p = addLearner(ob);
     setOb({ ...ob, pid: p.id });
     // Ask for notifications and set the daily reminder at the time they picked.
     scheduleDailyReminder(p.name, remindHour(ob.remind, p.track), 0, ob.goal);
-    router.push('/plan');
+    // Straight on: a family member added later goes to their home screen; a child is handed over; a grown-up starts lesson 1.
+    if (app.all.pwSeen) router.replace('/(tabs)');
+    else if (p.track === 'kids') router.push('/handover');
+    else startTaster(app, false, p);
   };
   return (
     <Screen scroll={false} footer={<Btn kind="yellow" title="Continue" disabled={!ob.goal || !ob.remind} onPress={go} />}>

@@ -2,7 +2,7 @@
 import type { Gender, Track } from './store';
 import type { ImgName } from './images';
 
-export const OBSTEPS = 7; // who, name, age, why, level, goal, plan
+export const OBSTEPS = 6; // who, name, age, why, level, goal
 
 export const WHO: { v: Gender; t: string; img: ImgName }[] = [
   { v: 'man', t: 'A man', img: 'p_smile2' },
