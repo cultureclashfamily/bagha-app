@@ -1,7 +1,7 @@
 // Bagha's animated clips, by mood, playing silently inside the white circle.
 import { useEffect } from 'react';
 import { useVideoPlayer, VideoPlayer, VideoView } from 'expo-video';
-import { Platform, View } from 'react-native';
+import { AppState, Platform, View } from 'react-native';
 import type { Pool } from './store';
 import { Pet, s } from './ui';
 import { pick } from './store';
@@ -31,6 +31,11 @@ const BY_MOOD: Partial<Record<Pool, ClipName>> = {
 
 // In a browser the first play() can fire before the video is on the page, so keep nudging it until it runs.
 export function useWebAutoplay(player: VideoPlayer) {
+  // Phones pause videos when you leave the app; start Bagha moving again as soon as you come back.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', st => { if (st === 'active') { try { player.play(); } catch {} } });
+    return () => sub.remove();
+  }, [player]);
   useEffect(() => {
     if (Platform.OS !== 'web') return;
     let n = 0;
