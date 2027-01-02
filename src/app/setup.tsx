@@ -53,7 +53,7 @@ export default function Setup() {
       <Image source={BG} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, width, height: '100%' }} />
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
-          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} height={heroH} focus={0.35} />
+          <Hero key={i} clip="talking" label="Bagha waving hello" fade={fade} focus={0.3} style={{ maxHeight: width * 1.05 }} />
           <View style={{ paddingHorizontal: 20, marginTop: -10 }}>
             {list.length > 1 && <Text style={{ fontFamily: F.black, fontSize: 13, color: '#fff', opacity: 0.9, textAlign: 'center' }}>{i + 1} OF {list.length}</Text>}
             <Text style={{ fontFamily: F.head, fontSize: 30, lineHeight: 36, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>
