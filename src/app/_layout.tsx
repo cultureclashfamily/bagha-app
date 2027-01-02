@@ -22,6 +22,11 @@ if (typeof window !== 'undefined' && window.location?.hash === '#start-again') {
   window.history.replaceState(null, '', window.location.pathname);
 }
 
+// Browser demo only: a link with ?nudge or #nudge previews the "start your free trial" pop-up on the home screen.
+if (typeof window !== 'undefined' && /nudge/.test((window.location?.search || '') + (window.location?.hash || ''))) {
+  (globalThis as { baghaNudgePreview?: boolean }).baghaNudgePreview = true;
+}
+
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Baloo2_700Bold, Baloo2_800ExtraBold, Nunito_600SemiBold, Nunito_800ExtraBold, Nunito_900Black });
   if (!fontsLoaded) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
