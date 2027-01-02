@@ -7,6 +7,7 @@ import { C, F } from '../../theme';
 import { BaghaVideo } from '../../BaghaVideo';
 import { Avatar, Bar, Btn, Card, Pill, Screen, T, s } from '../../ui';
 import { WidgetCard } from '../../WidgetCard';
+import { TrialNudge } from '../../TrialNudge';
 
 const dayName = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 const dow = (d: number) => new Date(d * 864e5).toLocaleDateString('en-GB', { weekday: 'narrow', timeZone: 'UTC' });
@@ -26,6 +27,7 @@ export default function Home() {
 
   return (
     <Screen>
+      <TrialNudge />
       <View style={s.between}>
         <Pressable onLongPress={() => router.push('/demo')} delayLongPress={1200} accessibilityHint="Tester tools"><T kind="h2">Hi {me.name}</T><T kind="mute" style={{ fontSize: 13 }}>{dayName(today)}{all.offset ? ' (test)' : ''}</T></Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel="Switch learner" onPress={() => router.push('/learners')} style={[s.row, { backgroundColor: '#fff', borderRadius: 999, padding: 4, paddingRight: 12, gap: 0 }]}>

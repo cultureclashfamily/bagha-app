@@ -87,6 +87,17 @@ export default {
     if (wl) return wl;
     const fam = await familyRoute(request, url, env, reply);
     if (fam) return fam;
+    // A phone saying it can get notifications: its Expo notification address, whether it has a plan, its
+    // platform and app version. No names. Kept 60 days from its last visit, for friendly nudges later.
+    if (request.method === 'POST' && url.pathname === '/push') {
+      if (!env.FAM) return reply({ error: 'not_set_up' }, 503);
+      let b; try { b = await request.json(); } catch { return reply({ error: 'bad_request' }, 400); }
+      const token = String((b && b.token) || '');
+      if (!/^Expo(nent)?PushToken\[[A-Za-z0-9_-]{10,80}\]$/.test(token)) return reply({ error: 'bad_token' }, 400);
+      const rec = { pro: !!b.pro, platform: b.platform === 'android' ? 'android' : 'ios', v: clip(b.v || '', 12), seen: new Date().toISOString().slice(0, 10) };
+      await env.FAM.put('push:' + token, JSON.stringify(rec), { expirationTtl: 60 * 60 * 24 * 60 });
+      return reply({ ok: true });
+    }
     if (request.method !== 'POST' || url.pathname !== '/ask') return reply({ error: 'not_found' }, 404);
     if (!env.ANTHROPIC_API_KEY) return reply({ error: 'not_set_up' }, 503);
 
