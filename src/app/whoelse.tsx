@@ -50,7 +50,7 @@ export default function WhoElse() {
       <Image source={BG} resizeMode="stretch" style={{ position: 'absolute', top: 0, left: 0, width, height: '100%' }} />
       <SafeAreaView style={{ flex: 1 }} edges={['bottom', 'left', 'right']}>
         <ScrollView contentContainerStyle={{ flexGrow: 1 }} keyboardShouldPersistTaps="handled">
-          <Hero clip="hello" label="Bagha waving hello" fade={fade} height={heroH} />
+          <Hero clip="hello" label="Bagha waving hello" fade={fade} height={heroH} focus={0.55} />
           <View style={{ paddingHorizontal: 20, marginTop: -14, gap: 4 }}>
             <Text style={{ fontFamily: F.head, fontSize: 32, lineHeight: 38, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 10 }}>
               Who else is <Text style={{ color: C.yellow }}>learning?</Text>
